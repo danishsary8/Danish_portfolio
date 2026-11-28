@@ -59,11 +59,11 @@ function StackChips({ stack }: { stack: string[] }) {
       {stack.map((s) => (
         <li
           key={s}
-          className="squircle [--r:8px] inline-flex h-8 items-center gap-1.5 border border-[var(--line-strong)] bg-surface-1 px-3 text-[13.5px] font-medium text-fg transition-colors duration-150 hover:border-[color-mix(in_oklab,var(--chip)_35%,var(--line-strong))] hover:text-fg"
+          className="squircle [--r:8px] inline-flex h-7 items-center gap-1.5 border border-[var(--line-strong)] bg-surface-1 px-2.5 text-[12.5px] font-medium text-fg transition-colors duration-150 hover:border-[color-mix(in_oklab,var(--chip)_35%,var(--line-strong))] hover:text-fg"
           style={{ "--chip": themedSkillColor(s) } as CSSProperties}
         >
           {hasSkillIcon(s) ? (
-            <SkillIcon name={s} className="h-4 w-4" style={{ color: themedSkillColor(s) }} />
+            <SkillIcon name={s} className="h-3.5 w-3.5" style={{ color: themedSkillColor(s) }} />
           ) : null}
           {s}
         </li>
@@ -106,23 +106,6 @@ function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) =
           className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover/details:translate-x-0.5"
         />
       </button>
-      {project.apiDocsUrl ? (
-        <a
-          href={project.apiDocsUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${project.title} API docs (opens in a new tab)`}
-          className={`btn-apple btn-apple-secondary group/docs inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
-        >
-          <FileText aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
-          API docs
-          <ArrowUpRight
-            aria-hidden="true"
-            strokeWidth={1.75}
-            className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover/docs:-translate-y-px group-hover/docs:translate-x-px"
-          />
-        </a>
-      ) : null}
     </div>
   );
 }
