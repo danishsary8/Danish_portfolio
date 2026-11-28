@@ -12,6 +12,13 @@ import {
   Layers,
   LayoutDashboard,
   Rocket,
+  LayoutGrid,
+  Briefcase,
+  Tag,
+  Award,
+  Wallet,
+  Radio,
+  UserRound,
   ShieldCheck,
   ShieldAlert,
   Clock,
@@ -187,6 +194,38 @@ function LinkKey({
   );
 }
 
+/** Icon and calm accent for each fact card, picked from its label. */
+const FACT_HUES = ["#4338ca", "#047857", "#0369a1", "#b45309"];
+function factLook(label: string, i: number): { icon: Icon; hue: string } {
+  const l = label.toLowerCase();
+  const icon: Icon = l.includes("role")
+    ? UserRound
+    : l.includes("status")
+      ? Radio
+      : l.includes("language")
+        ? Languages
+        : l.includes("payment")
+          ? Wallet
+          : l.includes("award")
+            ? Award
+            : l.includes("engine")
+              ? Cpu
+              : l.includes("platform")
+                ? Smartphone
+                : l.includes("exam")
+                  ? ClipboardCheck
+                  : l.includes("business") || l.includes("store")
+                    ? Store
+                    : l.includes("sign")
+                      ? KeyRound
+                      : l.includes("start")
+                        ? Rocket
+                        : l.includes("works")
+                          ? WifiOff
+                          : Tag;
+  return { icon, hue: FACT_HUES[i % FACT_HUES.length]! };
+}
+
 function Hero({ project, cs }: { project: Project; cs: CaseStudy }) {
   const repos = project.repos ?? [{ label: "Source", url: project.githubUrl }];
   return (
@@ -212,16 +251,38 @@ function Hero({ project, cs }: { project: Project; cs: CaseStudy }) {
       </Rise>
 
       <Rise delay={0.1}>
-        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[var(--edge)] sm:grid-cols-4">
-          {cs.facts.map((f, i) => (
-            <div
-              key={f.label}
-              className={`bg-surface-1/50 px-4 py-3.5 ${i % 2 === 0 ? "border-r" : "sm:border-r"} ${i < 2 ? "border-b sm:border-b-0" : ""} ${i === 3 ? "sm:border-r-0" : ""} border-[var(--edge)]`}
-            >
-              <dt className="text-[12px] text-fg-subtle">{f.label}</dt>
-              <dd className="mt-1 text-[14.5px] font-medium text-fg">{f.value}</dd>
-            </div>
-          ))}
+        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {cs.facts.map((f, i) => {
+            const { icon: I, hue } = factLook(f.label, i);
+            return (
+              <div
+                key={f.label}
+                className="relative overflow-hidden rounded-2xl border border-[var(--edge)] bg-surface-2 p-4 shadow-[var(--elev-1)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px]"
+                  style={{ background: hue }}
+                />
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="grid h-7 w-7 place-items-center rounded-lg"
+                    style={{
+                      color: hue,
+                      background: `color-mix(in oklab, ${hue} 12%, transparent)`,
+                    }}
+                  >
+                    <I className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <dt className="text-[12.5px] font-medium text-fg-muted">{f.label}</dt>
+                </div>
+                <dd className="mt-2.5 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-fg">
+                  {f.value}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
       </Rise>
 
@@ -398,37 +459,32 @@ function SlideImage({ src, alt, dir, k }: { src: string; alt: string; dir: numbe
   );
 }
 
-// Each screen gets its own calm accent, so the change of page is easy to notice.
-const SCREEN_HUES = [
-  "#4f46e5",
-  "#0284c7",
-  "#0d9488",
-  "#059669",
-  "#d97706",
-  "#e11d48",
-  "#7c3aed",
-  "#2563eb",
-];
-
 const GROUP = {
-  Customer: { label: "Customer", hue: "#6366f1" },
-  Staff: { label: "Staff", hue: "#0ea5e9" },
-  Admin: { label: "Admin", hue: "#f59e0b" },
-  Patient: { label: "Patient", hue: "#0d9488" },
-  Doctor: { label: "Doctor", hue: "#2563eb" },
-  Plan: { label: "Plan", hue: "#15803d" },
-  Focus: { label: "Focus", hue: "#ea580c" },
-  Review: { label: "Review", hue: "#7c3aed" },
-  Account: { label: "Account", hue: "#0284c7" },
-  Learn: { label: "Learn", hue: "#15803d" },
-  Exam: { label: "Exam", hue: "#dc2626" },
-  Practice: { label: "Practice", hue: "#d97706" },
-  Booking: { label: "Booking", hue: "#15803d" },
-  Owner: { label: "Owner", hue: "#2563eb" },
-  Shop: { label: "Shop", hue: "#e11d48" },
-  "Back office": { label: "Back office", hue: "#2563eb" },
-  Atelier: { label: "Atelier", hue: "#7c3aed" },
-  "After you buy": { label: "After you buy", hue: "#0d9488" },
+  Customer: { label: "Customer", hue: "#4338ca", kind: "user" },
+  Staff: { label: "Staff", hue: "#0f766e", kind: "work" },
+  Admin: { label: "Admin", hue: "#334155", kind: "admin" },
+  Patient: { label: "Patient", hue: "#0f766e", kind: "user" },
+  Doctor: { label: "Doctor", hue: "#1d4ed8", kind: "work" },
+  Plan: { label: "Plan", hue: "#15803d", kind: "list" },
+  Focus: { label: "Focus", hue: "#c2410c", kind: "list" },
+  Review: { label: "Review", hue: "#6d28d9", kind: "list" },
+  Account: { label: "Account", hue: "#0369a1", kind: "user" },
+  Learn: { label: "Learn", hue: "#15803d", kind: "list" },
+  Exam: { label: "Exam", hue: "#b91c1c", kind: "list" },
+  Practice: { label: "Practice", hue: "#b45309", kind: "list" },
+  Booking: { label: "Booking", hue: "#15803d", kind: "user" },
+  Owner: { label: "Owner", hue: "#1d4ed8", kind: "work" },
+  Shop: { label: "Shop", hue: "#be123c", kind: "user" },
+  "Back office": { label: "Back office", hue: "#334155", kind: "work" },
+  Atelier: { label: "Atelier", hue: "#6d28d9", kind: "list" },
+  "After you buy": { label: "After you buy", hue: "#0f766e", kind: "list" },
+} as const;
+
+const GROUP_ICON = {
+  user: UserRound,
+  work: Briefcase,
+  admin: ShieldCheck,
+  list: LayoutGrid,
 } as const;
 
 function Arrow({ dir, onClick }: { dir: -1 | 1; onClick: () => void }) {
@@ -474,7 +530,8 @@ function Features({
 
   const s: Screen = screens[index]!;
   const g = GROUP[s.group];
-  const hue = SCREEN_HUES[index % SCREEN_HUES.length]!;
+  const hue: string = g.hue;
+  const GI = GROUP_ICON[g.kind];
 
   // Phone-only apps: details and a screen list on the left, one large phone on the right.
   if (!s.desktop) {
@@ -498,21 +555,14 @@ function Features({
             >
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-medium"
-                  style={{
-                    color: g.hue,
-                    background: `color-mix(in oklab, ${g.hue} 14%, transparent)`,
-                  }}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.5)]"
+                  style={{ background: g.hue }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ background: g.hue }}
-                  />
+                  <GI aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
                   {g.label}
                 </span>
                 <span className="font-mono text-[12px] tabular-nums text-fg-subtle">
-                  <span style={{ color: hue }} className="font-semibold">
+                  <span className="font-semibold text-fg">
                     {String(index + 1).padStart(2, "0")}
                   </span>{" "}
                   / {screens.length}
@@ -526,10 +576,7 @@ function Features({
                   exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -14 }}
                   transition={{ duration: 0.3, ease: EASE }}
                 >
-                  <h5
-                    className="mt-2 text-[21px] font-semibold tracking-[-0.02em]"
-                    style={{ color: hue }}
-                  >
+                  <h5 className="mt-2.5 text-[21px] font-semibold tracking-[-0.02em] text-fg">
                     {s.title}
                   </h5>
                   <p className="mt-1 text-[15px] leading-[1.55] text-fg">{s.text}</p>
@@ -623,21 +670,14 @@ function Features({
             >
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-medium"
-                  style={{
-                    color: g.hue,
-                    background: `color-mix(in oklab, ${g.hue} 14%, transparent)`,
-                  }}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.5)]"
+                  style={{ background: g.hue }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ background: g.hue }}
-                  />
+                  <GI aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
                   {g.label} view
                 </span>
                 <span className="font-mono text-[12px] tabular-nums text-fg-subtle">
-                  <span style={{ color: hue }} className="font-semibold">
+                  <span className="font-semibold text-fg">
                     {String(index + 1).padStart(2, "0")}
                   </span>{" "}
                   / {screens.length}
@@ -651,10 +691,7 @@ function Features({
                   exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -14 }}
                   transition={{ duration: 0.3, ease: EASE }}
                 >
-                  <h5
-                    className="mt-2 text-[19px] font-semibold tracking-[-0.02em]"
-                    style={{ color: hue }}
-                  >
+                  <h5 className="mt-2.5 text-[21px] font-semibold tracking-[-0.02em] text-fg">
                     {s.title}
                   </h5>
                   <p className="mt-1 text-[15px] leading-[1.55] text-fg">{s.text}</p>
