@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Award, Check, FileText, Github, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Check, FileText, Github, Sparkles } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -59,11 +59,11 @@ function StackChips({ stack }: { stack: string[] }) {
       {stack.map((s) => (
         <li
           key={s}
-          className="squircle [--r:8px] inline-flex h-7 items-center gap-1.5 border border-[var(--line-strong)] bg-surface-1 px-2.5 text-[12.5px] font-medium text-fg-muted transition-colors duration-150 hover:border-[color-mix(in_oklab,var(--chip)_35%,var(--line-strong))] hover:text-fg"
+          className="squircle [--r:8px] inline-flex h-8 items-center gap-1.5 border border-[var(--line-strong)] bg-surface-1 px-3 text-[13.5px] font-medium text-fg transition-colors duration-150 hover:border-[color-mix(in_oklab,var(--chip)_35%,var(--line-strong))] hover:text-fg"
           style={{ "--chip": themedSkillColor(s) } as CSSProperties}
         >
           {hasSkillIcon(s) ? (
-            <SkillIcon name={s} className="h-3.5 w-3.5" style={{ color: themedSkillColor(s) }} />
+            <SkillIcon name={s} className="h-4 w-4" style={{ color: themedSkillColor(s) }} />
           ) : null}
           {s}
         </li>
@@ -74,7 +74,7 @@ function StackChips({ stack }: { stack: string[] }) {
 
 function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-2">
       <a
         href={project.liveUrl}
         target="_blank"
@@ -84,7 +84,7 @@ function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) =
             ? `${project.title} source on GitHub`
             : `Visit ${project.title} (live site)`
         }
-        className={`btn-apple btn-apple-secondary group/live inline-flex h-11 items-center sm:h-10 gap-1.5 rounded-full px-4 text-[13.5px] font-medium ${FOCUS}`}
+        className={`btn-apple btn-apple-secondary group/live inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
       >
         {project.notLive ? "GitHub" : "Live site"}
         <ArrowUpRight
@@ -97,10 +97,32 @@ function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) =
         type="button"
         onClick={() => onOpen(project)}
         aria-label={`${project.title}: view details`}
-        className={`btn-apple btn-apple-primary inline-flex h-11 items-center rounded-full px-4 sm:h-10 text-[13.5px] font-medium ${FOCUS}`}
+        className={`btn-apple btn-apple-primary group/details inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
       >
-        Details
+        View details
+        <ArrowRight
+          aria-hidden="true"
+          strokeWidth={2}
+          className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover/details:translate-x-0.5"
+        />
       </button>
+      {project.apiDocsUrl ? (
+        <a
+          href={project.apiDocsUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.title} API docs (opens in a new tab)`}
+          className={`btn-apple btn-apple-secondary group/docs inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
+        >
+          <FileText aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
+          API docs
+          <ArrowUpRight
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover/docs:-translate-y-px group-hover/docs:translate-x-px"
+          />
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -108,7 +130,7 @@ function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) =
 function ProjectTitle({ project, size }: { project: Project; size: "lg" | "md" }) {
   return (
     <div>
-      <p className="text-[13px] text-fg-subtle">{project.kind}</p>
+      <p className="text-[14.5px] font-medium text-fg-muted">{project.kind}</p>
       <h3
         className={`mt-2 flex flex-wrap items-center gap-3 font-semibold tracking-[-0.03em] text-fg ${
           size === "lg" ? "text-[30px] leading-[1.1] lg:text-[34px]" : "text-[24px] leading-[1.15]"
@@ -179,12 +201,12 @@ function DeckCard({
           <div className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>
             <ProjectTitle project={project} size="lg" />
             {project.ai ? (
-              <p className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3 py-1 text-[12.5px] font-medium text-[#6d4fd6] dark:text-[#b9a6ff]">
-                <Sparkles aria-hidden="true" strokeWidth={1.75} className="h-3.5 w-3.5" />
+              <p className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3 py-1.5 text-[14px] font-semibold text-[#6d4fd6] dark:text-[#b9a6ff]">
+                <Sparkles aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
                 {project.ai}
               </p>
             ) : null}
-            <p className="mt-4 text-pretty text-[15.5px] leading-[1.65] text-fg-muted">
+            <p className="mt-4 text-pretty text-[16.5px] leading-[1.65] text-fg/85">
               {project.summary}
             </p>
             <div className="mt-6">
@@ -192,8 +214,8 @@ function DeckCard({
             </div>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
               <Actions project={project} onOpen={onOpen} />
-              <span className="inline-flex items-center gap-2 font-mono text-[12px] text-fg-subtle">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
+              <span className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-fg-muted">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
                 {project.notLive ? project.hosting : `Live · ${project.hosting}`}
               </span>
             </div>
