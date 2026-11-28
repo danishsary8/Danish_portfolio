@@ -139,11 +139,13 @@ function DeckCard({
   project,
   index,
   last,
+  total,
   onOpen,
 }: {
   project: Project;
   index: number;
   last: boolean;
+  total: number;
   onOpen: (p: Project) => void;
 }) {
   const flip = index % 2 === 1;
@@ -153,11 +155,21 @@ function DeckCard({
     top: `calc(104px + ${index * 18}px)`,
     ...(index > 0 ? { viewTimeline: `--deck-${index - 1} block` } : {}),
   } as CSSProperties;
-  const cardStyle = (last ? {} : { "--deck-tl": `--deck-${index}` }) as CSSProperties;
+  // Card N fades out while card N+3 rises (N+3's timeline is --deck-(N+2)), so only two card
+  // edges show behind the active one and the browser stops drawing cards nobody can see.
+  const buries = !last && index + 3 < total;
+  const cardStyle = (
+    last
+      ? {}
+      : {
+          "--deck-tl": `--deck-${index}`,
+          ...(buries ? { "--deck-tl-bury": `--deck-${index + 2}` } : {}),
+        }
+  ) as CSSProperties;
   return (
     <li className={`lg:sticky ${last ? "" : "pb-10 lg:pb-[16vh]"}`} style={slotStyle}>
       <article
-        className={`${last ? "" : "deck-card"} group tactile frame-float squircle [--r:28px] bg-surface-2 p-5 sm:p-7 lg:p-9`}
+        className={`${last ? "" : "deck-card"} ${buries ? "deck-buries" : ""} group tactile frame-float squircle [--r:28px] bg-surface-2 p-5 sm:p-7 lg:p-9`}
         style={cardStyle}
       >
         <Reveal className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
@@ -337,6 +349,7 @@ export function Projects() {
             project={byId(id)}
             index={i}
             last={i === ORDER.length - 1}
+            total={ORDER.length}
             onOpen={openProject}
           />
         ))}

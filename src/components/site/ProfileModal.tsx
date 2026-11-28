@@ -1,6 +1,19 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type AnchorHTMLAttributes,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import Lanyard from "@/components/ui/Lanyard";
+// three.js (~600 KB) is only needed inside this modal, so it loads on demand instead of
+// shipping with the home page. It starts loading as soon as the modal opens.
+const loadLanyard = () => import("@/components/ui/Lanyard");
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const Lanyard = lazy(loadLanyard) as unknown as ComponentType<any>;
 import {
   drawBadgeBack,
   drawBadgeFront,
@@ -129,6 +142,7 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
       return;
     }
     setMobileTab("profile");
+    loadLanyard().catch(() => {});
     preloadBadgeFaces()
       .then(setFaces)
       .catch(() => {});
@@ -207,25 +221,27 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
             {open && faces && lanyardVisible ? (
               // The badge drops straight down from the clip and the strap catches it, in view.
               <div className="relative h-full w-full cursor-grab active:cursor-grabbing motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
-                <Lanyard
-                  frontImage={faces.front}
-                  backImage={faces.back}
-                  cardColor="#0c1527"
-                  finish="satin"
-                  holder
-                  // Holder frame contrasts with the stage: frosted white on dark, cool slate on light.
-                  holderColor={dark ? "#dfe6f2" : "#8e98a8"}
-                  strapLength={0.55}
-                  strapColor="#141416"
-                  strapWidth={0.55}
-                  metal={dark ? "gold" : "silver"}
-                  gravity={1.1}
-                  damping={0.48}
-                  elasticity={0.45}
-                  breeze={0.35}
-                  interactive={true}
-                  intro="drop"
-                />
+                <Suspense fallback={null}>
+                  <Lanyard
+                    frontImage={faces.front}
+                    backImage={faces.back}
+                    cardColor="#0c1527"
+                    finish="satin"
+                    holder
+                    // Holder frame contrasts with the stage: frosted white on dark, cool slate on light.
+                    holderColor={dark ? "#dfe6f2" : "#8e98a8"}
+                    strapLength={0.55}
+                    strapColor="#141416"
+                    strapWidth={0.55}
+                    metal={dark ? "gold" : "silver"}
+                    gravity={1.1}
+                    damping={0.48}
+                    elasticity={0.45}
+                    breeze={0.35}
+                    interactive={true}
+                    intro="drop"
+                  />
+                </Suspense>
               </div>
             ) : null}
 
