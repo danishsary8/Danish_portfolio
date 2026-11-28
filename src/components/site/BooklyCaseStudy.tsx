@@ -42,7 +42,6 @@ import {
 } from "lucide-react";
 import {
   SiCloudflare,
-  SiGooglegemini,
   SiLaravel,
   SiPostgresql,
   SiReact,
@@ -785,8 +784,8 @@ const LANES: Lane[] = [
     hue: "#f43f5e",
     nodes: [
       { name: "Laravel API", note: "REST /api/v1", icon: SiLaravel, color: "#ff2d20" },
-      { name: "Auth", note: "Sanctum · OTP · 2FA", icon: Lock, color: "#f59e0b" },
-      { name: "Jobs", note: "Emails, payments", icon: Cpu, color: "#8b5cf6" },
+      { name: "Sanctum auth", note: "OTP · Google · 2FA", icon: SiLaravel, color: "#ff2d20" },
+      { name: "Queue jobs", note: "Emails, payments", icon: Timer, color: "#7c3aed" },
     ],
   },
   {
@@ -796,7 +795,7 @@ const LANES: Lane[] = [
     hue: "#10b981",
     nodes: [
       { name: "PostgreSQL", note: "Books, orders, users", icon: SiPostgresql, color: "#4f8cc9" },
-      { name: "pgvector", note: "Similar books", icon: Layers, color: "#10b981" },
+      { name: "pgvector", note: "Similar books", icon: SiPostgresql, color: "#336791" },
       { name: "Cloudflare R2", note: "Covers, ebooks", icon: SiCloudflare, color: "#f38020" },
     ],
   },
@@ -806,7 +805,6 @@ const SERVICES: Node[] = [
   { name: "Bakong KHQR", note: "Payments", icon: QrCode, color: "#e11d48" },
   { name: "Resend", note: "Email", icon: SiResend, color: "currentColor" },
   { name: "Telegram", note: "Order updates", icon: SiTelegram, color: "#26a5e4" },
-  { name: "Gemini", note: "Embeddings", icon: SiGooglegemini, color: "#8e75ff" },
   { name: "Turnstile", note: "Bot check", icon: SiCloudflare, color: "#f38020" },
 ];
 
@@ -1134,7 +1132,19 @@ function Lane({ lane }: { lane: Lane }) {
           const I = n.icon;
           return (
             <li key={n.name} className="flex items-center gap-2.5 rounded-xl px-2 py-1.5">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-surface-1">
+              <span
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg"
+                style={{
+                  background:
+                    n.color === "currentColor"
+                      ? "var(--surface-1)"
+                      : `color-mix(in oklab, ${n.color} 13%, transparent)`,
+                  boxShadow:
+                    n.color === "currentColor"
+                      ? undefined
+                      : `inset 0 0 0 1px color-mix(in oklab, ${n.color} 22%, transparent)`,
+                }}
+              >
                 <I
                   aria-hidden="true"
                   className="h-4 w-4"
