@@ -115,6 +115,8 @@ export type CaseStudy = {
     title: string;
     points: { label: string; brand?: "cloudflare" | "google" }[];
   }[];
+  /** "Add to your home screen" guide for installable web apps. */
+  install?: { url: string; name: string };
   /** "Tech highlights": how the hardest parts work. */
   highlights?: {
     icon: "ai" | "qr" | "shield" | "live" | "offline" | "sync" | "timer" | "lang" | "exam";
@@ -387,6 +389,7 @@ export const PROJECTS: Project[] = [
     bannerImage: ASSETS.projects.loomoraShot("cover-banner"),
     imageAlt: "Loomora week view on a laptop and the Today screen on a phone",
     caseStudy: {
+      install: { url: "https://loomora-craft.vercel.app/", name: "Loomora" },
       pitch:
         "Your to-dos and your weekly routine on one screen. Focus on what's next, then see how the week really went.",
       facts: [

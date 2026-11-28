@@ -12,6 +12,12 @@ import {
   Layers,
   LayoutDashboard,
   Rocket,
+  Download,
+  EllipsisVertical,
+  Chrome,
+  SquarePlus,
+  Share,
+  Compass,
   LayoutGrid,
   Briefcase,
   Tag,
@@ -70,6 +76,7 @@ import {
   SiVercel,
 } from "react-icons/si";
 import CountUp from "@/components/ui/CountUp";
+import { LOOMORA_QR } from "@/assets/loomora-qr";
 import { GlareHover } from "@/components/ui/GlareHover";
 import type { CaseStudy, Project } from "@/content/portfolio";
 import { ProjectCover } from "./ProjectCover";
@@ -1499,6 +1506,119 @@ function TryIt({ cs }: { cs: CaseStudy }) {
   );
 }
 
+/* ---------------- Install on your phone ---------------- */
+
+const INSTALL_STEPS = {
+  iphone: [
+    { icon: Compass, text: "Open it in Safari" },
+    { icon: Share, text: "Tap Share at the bottom" },
+    { icon: SquarePlus, text: "Choose Add to Home Screen" },
+    { icon: Check, text: "Tap Add. It opens like an app" },
+  ],
+  android: [
+    { icon: Chrome, text: "Open it in Chrome" },
+    { icon: EllipsisVertical, text: "Tap the ⋮ menu, top right" },
+    { icon: Download, text: "Choose Install app" },
+    { icon: Check, text: "Tap Install. It opens like an app" },
+  ],
+} as const;
+
+function InstallApp({ url, name }: { url: string; name: string }) {
+  const [os, setOs] = useState<"iphone" | "android">("iphone");
+  useEffect(() => {
+    if (/android/i.test(navigator.userAgent)) setOs("android");
+  }, []);
+  const steps = INSTALL_STEPS[os];
+  return (
+    <Rise>
+      <div className="grid gap-6 rounded-2xl border border-[var(--edge)] bg-surface-2 p-5 shadow-[var(--elev-1)] sm:p-6 md:grid-cols-[minmax(0,1fr)_200px] md:items-center">
+        <div className="min-w-0">
+          <p className="text-[15px] leading-[1.55] text-fg-muted">
+            {name} is an installable web app. Add it to your home screen and it opens full screen,
+            works offline and needs no app store.
+          </p>
+
+          <div
+            role="tablist"
+            aria-label="Choose your phone"
+            className="mt-4 inline-flex rounded-full border border-[var(--line-strong)] bg-surface-1 p-1"
+          >
+            {(["iphone", "android"] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={os === k}
+                onClick={() => setOs(k)}
+                className={`h-9 rounded-full px-4 text-[13.5px] font-semibold transition-colors duration-150 ${os === k ? "bg-fg text-bg" : "text-fg-muted hover:text-fg"} ${FOCUS}`}
+              >
+                {k === "iphone" ? "iPhone" : "Android"}
+              </button>
+            ))}
+          </div>
+
+          <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+            {steps.map((st, i) => {
+              const I = st.icon;
+              return (
+                <li
+                  key={st.text}
+                  className="flex items-center gap-3 rounded-xl border border-[var(--edge)] bg-surface-1/60 px-3 py-2.5"
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#15803d]/12 text-[#15803d] dark:text-[#4ade80]">
+                    <I aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+                  </span>
+                  <span className="text-[14px] leading-snug text-fg">
+                    <span className="mr-1 font-mono text-[12px] text-fg-subtle">{i + 1}.</span>
+                    {st.text}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className={`btn-apple btn-apple-primary mt-5 inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold ${FOCUS}`}
+          >
+            <Smartphone aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+            Open {name} to install
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+          </a>
+        </div>
+
+        <figure className="hidden flex-col items-center gap-2 md:flex">
+          <div className="rounded-2xl border border-[var(--edge)] bg-white p-3 shadow-[var(--elev-1)]">
+            <svg
+              viewBox={`-1 -1 ${LOOMORA_QR.size + 2} ${LOOMORA_QR.size + 2}`}
+              className="h-[150px] w-[150px]"
+              role="img"
+              aria-label={`QR code for ${url}`}
+              shapeRendering="crispEdges"
+            >
+              <rect
+                x="-1"
+                y="-1"
+                width={LOOMORA_QR.size + 2}
+                height={LOOMORA_QR.size + 2}
+                fill="#fff"
+              />
+              <path d={LOOMORA_QR.path} fill="#0f2722" />
+            </svg>
+          </div>
+          <figcaption className="text-center text-[12.5px] leading-snug text-fg-muted">
+            On a laptop? Scan with
+            <br />
+            your phone camera
+          </figcaption>
+        </figure>
+      </div>
+    </Rise>
+  );
+}
+
 export function BooklyCaseStudy({ project, header }: { project: Project; header: ReactNode }) {
   const cs = project.caseStudy!;
   return (
@@ -1524,6 +1644,16 @@ export function BooklyCaseStudy({ project, header }: { project: Project; header:
           base={BASE[project.id] ?? "#0b1147"}
         />
       </Block>
+      {cs.install ? (
+        <Block
+          id="cs-install"
+          title="Put it on your phone"
+          icon={Smartphone}
+          hue={HUE.architecture}
+        >
+          <InstallApp url={cs.install.url} name={cs.install.name} />
+        </Block>
+      ) : null}
       <Block
         id="cs-architecture"
         title="How it fits together"
