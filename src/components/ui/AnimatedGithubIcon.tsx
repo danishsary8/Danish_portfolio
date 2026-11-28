@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, type ComponentType } from "react";
+import { useEffect, useRef, useState, useMemo, type ComponentType } from "react";
 import { SiGithub } from "react-icons/si";
 import githubLottieData from "@/assets/github-lottie.json";
 import { useTheme } from "@/lib/use-theme";
@@ -15,10 +15,26 @@ export function AnimatedGithubIcon({
   "aria-hidden": ariaHidden = true,
 }: AnimatedGithubIconProps) {
   const [LottieComponent, setLottieComponent] = useState<ComponentType<any> | null>(null);
+  const [inView, setInView] = useState(false);
+  const probe = useRef<HTMLSpanElement>(null);
   const { dark: contextDark } = useTheme();
   const isDark = propDark !== undefined ? propDark : contextDark;
 
+  // Performance: the Lottie loop repaints its SVG on every frame, forever. It only runs while
+  // the icon is on screen (and never under reduced motion); otherwise the static mark shows.
   useEffect(() => {
+    const el = probe.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver((entries) =>
+      setInView(entries.some((e) => e.isIntersecting)),
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || LottieComponent) return;
     let active = true;
     import("lottie-react")
       .then((mod) => {
@@ -32,7 +48,7 @@ export function AnimatedGithubIcon({
     return () => {
       active = false;
     };
-  }, []);
+  }, [inView, LottieComponent]);
 
   // Adapt the Lottie fill color according to theme
   // In dark theme: bright white [1, 1, 1, 1]
@@ -53,26 +69,29 @@ export function AnimatedGithubIcon({
     }
   }, [isDark]);
 
-  if (!LottieComponent) {
-    return <SiGithub className={className} aria-hidden={ariaHidden} />;
-  }
-
   const Lottie = LottieComponent;
+  const live = Boolean(Lottie && inView);
 
+  // One stable wrapper, so the observer keeps watching the same element when the icon swaps.
   return (
     <span
-      className={`inline-flex items-center justify-center animated-github-lottie pointer-events-none ${
-        className || "h-5 w-5"
+      ref={probe}
+      className={`inline-flex items-center justify-center pointer-events-none ${
+        live ? `animated-github-lottie ${className || "h-5 w-5"}` : ""
       }`}
       aria-hidden={ariaHidden}
     >
-      <Lottie
-        src={animationData}
-        loop={true}
-        autoplay={true}
-        style={{ width: "100%", height: "100%" }}
-        rendererSettings={{ preserveAspectRatio: "xMidYMid meet" }}
-      />
+      {live && Lottie ? (
+        <Lottie
+          src={animationData}
+          loop={true}
+          autoplay={true}
+          style={{ width: "100%", height: "100%" }}
+          rendererSettings={{ preserveAspectRatio: "xMidYMid meet" }}
+        />
+      ) : (
+        <SiGithub className={className} aria-hidden={ariaHidden} />
+      )}
     </span>
   );
 }

@@ -190,7 +190,6 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -1629,18 +1628,61 @@
 }
 
 /* Project deck: earlier cards recede as the next one slides over them.
-   Scroll-driven (off the main thread); plain sticky stacking where unsupported. */
+   Scroll-driven (off the main thread); plain sticky stacking where unsupported.
+   Performance: the card only scales (compositor). The dimming is a dark overlay whose
+   opacity fades in; animating `filter: brightness()` on the whole card re-painted every
+   card with all its images on each scroll frame. */
 @keyframes deck-recede {
   to {
     transform: scale(0.94);
-    filter: brightness(var(--deck-dim));
+  }
+}
+@keyframes deck-bury {
+  0% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes deck-dim {
+  to {
+    opacity: calc(1 - var(--deck-dim));
   }
 }
 @supports (animation-timeline: view()) {
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .deck-card {
+      position: relative;
       transform-origin: 50% 0%;
       animation: deck-recede linear both;
+      animation-timeline: var(--deck-tl);
+      animation-range: entry 0% entry 100%;
+    }
+    .deck-card.deck-buries {
+      animation:
+        deck-recede linear both,
+        deck-bury linear both;
+      animation-timeline: var(--deck-tl), var(--deck-tl-bury);
+      animation-range:
+        entry 0% entry 100%,
+        entry 0% entry 100%;
+    }
+    .deck-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      border-radius: inherit;
+      corner-shape: inherit;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      animation: deck-dim linear both;
       animation-timeline: var(--deck-tl);
       animation-range: entry 0% entry 100%;
     }

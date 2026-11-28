@@ -6,7 +6,6 @@ import { useTheme } from "@/lib/use-theme";
 import { PillNav } from "@/components/ui/PillNav";
 import { SlingButton } from "@/components/ui/SlingButton";
 import { MobileBottomNav } from "./MobileBottomNav";
-import { GradualBlur } from "@/components/ui/GradualBlur";
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.href.slice(1));
 
@@ -83,26 +82,10 @@ export function SiteNav() {
 
   return (
     <>
-      {/* Progressive Stepped Gradual Blur underneath the top nav bar (Desktop only) */}
-      <div className="hidden md:block">
-        <GradualBlur
-          position="top"
-          target="page"
-          height="6.5rem"
-          strength={4.5}
-          layers={10}
-          curve="linear"
-          exponential
-          tint="var(--nav-tint)"
-          autoHide
-          zIndex={40}
-        />
-      </div>
-
       <header
-        className={`absolute md:fixed inset-x-0 top-0 z-50 px-4 py-3 sm:px-6 sm:py-3.5 md:px-4 lg:px-8 transition-all duration-200 pointer-events-none ${
+        className={`absolute md:fixed inset-x-0 top-0 z-50 px-4 py-3 sm:px-6 sm:py-3.5 md:px-4 lg:px-8 transition-[background-color,border-color,box-shadow] duration-200 pointer-events-none ${
           scrolled
-            ? "bg-transparent md:bg-bg/85 md:backdrop-blur-xl md:border-b md:border-line/40 md:shadow-xs"
+            ? "bg-transparent md:bg-bg/85 md:backdrop-blur-md md:border-b md:border-line/40 md:shadow-xs"
             : "bg-transparent"
         }`}
       >

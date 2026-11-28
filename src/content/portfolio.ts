@@ -767,9 +767,8 @@ export const PROJECTS: Project[] = [
       "Every payment is checked again with Bakong or ABA PayWay",
     ],
     stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
-    hosting: "Demo store · not live yet",
-    notLive: true,
-    liveUrl: "https://github.com/danishsary8/sport-heaven",
+    hosting: "Vercel · Render",
+    liveUrl: "https://sport-castle.vercel.app/",
     githubUrl: "https://github.com/danishsary8/sport-heaven",
     repos: [
       { label: "Shop", url: "https://github.com/danishsary8/sport-heaven" },
@@ -784,7 +783,7 @@ export const PROJECTS: Project[] = [
         "A sports shop for Phnom Penh: pick your boots or your national-team jersey, print your name on it, pay with any Cambodian bank app, and collect it at one of three stores.",
       facts: [
         { label: "Role", value: "Solo, full-stack" },
-        { label: "Status", value: "Demo store, not live yet" },
+        { label: "Status", value: "Live demo store" },
         { label: "Payments", value: "KHQR · Card · Cash" },
         { label: "Stores", value: "3 for pickup" },
       ],
@@ -938,7 +937,7 @@ export const PROJECTS: Project[] = [
       future: [
         {
           when: "Next",
-          title: "Go live",
+          title: "Real payments",
           text: "Connect the real payment accounts and open the shop on its own domain.",
         },
         {
