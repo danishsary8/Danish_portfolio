@@ -15,12 +15,12 @@ import { ProjectGallery } from "./ProjectGallery";
 import { ProjectCover } from "./ProjectCover";
 import { BooklyCaseStudy } from "./BooklyCaseStudy";
 
-// Deck order: flagship first, award second, then the two lighter apps.
+// Deck order (owner): the two shops first, then the award, then the lighter apps.
 const ORDER: Project["id"][] = [
   "bookly",
+  "sport",
   "diabetes",
   "loomora",
-  "sport",
   "pitchkh",
   "driving",
   "silou",
@@ -172,7 +172,7 @@ function DeckCard({
         }
   ) as CSSProperties;
   return (
-    <li className={`lg:sticky ${last ? "" : "pb-10 lg:pb-[16vh]"}`} style={slotStyle}>
+    <li className={`lg:sticky ${last ? "" : "pb-10 lg:pb-[48vh]"}`} style={slotStyle}>
       <article
         className={`${last ? "" : "deck-card"} ${buries ? "deck-buries" : ""} group tactile frame-float squircle [--r:28px] bg-surface-2 p-5 sm:p-7 lg:p-9`}
         style={cardStyle}

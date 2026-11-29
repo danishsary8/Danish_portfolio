@@ -315,9 +315,11 @@ function Hero({ project, cs }: { project: Project; cs: CaseStudy }) {
               key={r.url}
               href={r.url}
               label={
-                i === 0
-                  ? `${project.title} source on GitHub`
-                  : `${project.title} ${r.label} source on GitHub`
+                r.label === "Team repo"
+                  ? `${project.title} team repo on GitHub`
+                  : i === 0 || r.label === "Source"
+                    ? `${project.title} source on GitHub`
+                    : `${project.title} ${r.label} source on GitHub`
               }
             >
               <Github aria-hidden="true" strokeWidth={1.5} className="h-4 w-4" />

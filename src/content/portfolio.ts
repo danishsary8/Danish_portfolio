@@ -586,8 +586,8 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://diabetes-expert-system-chi.vercel.app/",
     githubUrl: "https://github.com/danishsary8/diabetes_expert_system",
     repos: [
-      { label: "Source", url: "https://github.com/danishsary8/diabetes_expert_system" },
       { label: "Team repo", url: "https://github.com/dev-vichea/diabetes-expert-system-v2" },
+      { label: "Source", url: "https://github.com/danishsary8/diabetes_expert_system" },
     ],
     award: "Award Winner · AI Expert System and Innovation 2026",
     team: true,
@@ -788,7 +788,7 @@ export const PROJECTS: Project[] = [
         { label: "Role", value: "Solo, full-stack" },
         { label: "Status", value: "Live demo store" },
         { label: "Payments", value: "KHQR · Card · Cash" },
-        { label: "Stores", value: "3 for pickup" },
+        { label: "Custom kits", value: "Name & number print" },
       ],
       problem:
         "Small sports shops here sell through social media posts. Customers can't see which sizes are in stock at which store, prices change by chat, and payments are checked by hand from screenshots.",
