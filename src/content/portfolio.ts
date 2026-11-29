@@ -76,6 +76,8 @@ export type CaseStudy = {
   solution: string;
   /** "How I built it" (no longer shown). */
   steps?: { title: string; text: string }[];
+  /** Laptop screenshot ratio (width/height), default "1440/900". */
+  desktopRatio?: string;
   /** One screen shown on the laptop and the phone at the same time. */
   screens: {
     group:
@@ -782,6 +784,7 @@ export const PROJECTS: Project[] = [
     bannerImage: ASSETS.projects.sportShot("cover-banner"),
     imageAlt: "Sport Heaven home page on a laptop and a football boot product page on a phone",
     caseStudy: {
+      desktopRatio: "1904/912",
       pitch:
         "A sports shop for Phnom Penh: pick your boots or your national-team jersey, print your name on it, pay with any Cambodian bank app, and collect it at one of three stores.",
       facts: [
@@ -804,31 +807,52 @@ export const PROJECTS: Project[] = [
         },
         {
           group: "Shop",
-          title: "Shop all",
-          text: "Filter 80 products by brand, size and price.",
-          desktop: ASSETS.projects.sportShot("shop"),
-          phone: ASSETS.projects.sportShot("m-shop"),
+          title: "Home in Khmer",
+          text: "One tap on ខ្មែរ switches banners, buttons and product details to Khmer.",
+          desktop: ASSETS.projects.sportShot("kh-home"),
+          phone: ASSETS.projects.sportShot("m-kh-home"),
+        },
+        {
+          group: "Shop",
+          title: "Search",
+          text: "Results show as you type: matching products with prices, plus categories.",
+          desktop: ASSETS.projects.sportShot("search"),
+          phone: ASSETS.projects.sportShot("m-search"),
+        },
+        {
+          group: "Shop",
+          title: "Best sellers",
+          text: "The most-bought jerseys and boots, then shop by category.",
+          desktop: ASSETS.projects.sportShot("best-sellers"),
+          phone: ASSETS.projects.sportShot("m-best-sellers"),
         },
         {
           group: "Shop",
           title: "Product page",
-          text: "Sizes with live stock, delivery and pickup info before you buy.",
+          text: "Pick a size and see the price and a clear Grade A replica note before adding to the bag.",
           desktop: ASSETS.projects.sportShot("product"),
           phone: ASSETS.projects.sportShot("m-product"),
         },
         {
           group: "Shop",
-          title: "Name and number printing",
-          text: "Pick a jersey and add your own name and number.",
-          desktop: ASSETS.projects.sportShot("custom"),
-          phone: ASSETS.projects.sportShot("m-custom"),
+          title: "You may also like",
+          text: "Similar items under every product, so customers keep browsing.",
+          desktop: ASSETS.projects.sportShot("also-like"),
+          phone: ASSETS.projects.sportShot("m-also-like"),
         },
         {
           group: "Shop",
-          title: "Bag",
-          text: "The server works out every price, discount and delivery fee.",
-          desktop: ASSETS.projects.sportShot("bag"),
-          phone: ASSETS.projects.sportShot("m-bag"),
+          title: "Product page in Khmer",
+          text: "Sizes, stock, delivery, free store pickup and returns, all in Khmer.",
+          desktop: ASSETS.projects.sportShot("kh-product"),
+          phone: ASSETS.projects.sportShot("m-kh-product"),
+        },
+        {
+          group: "Shop",
+          title: "Sign in",
+          text: "A phone number with a texted code, or Google. Points, addresses and orders are saved.",
+          desktop: ASSETS.projects.sportShot("sign-in"),
+          phone: ASSETS.projects.sportShot("m-sign-in"),
         },
         {
           group: "Shop",
@@ -836,6 +860,20 @@ export const PROJECTS: Project[] = [
           text: "Delivery or pickup, then KHQR, card or cash on pickup.",
           desktop: ASSETS.projects.sportShot("checkout"),
           phone: ASSETS.projects.sportShot("m-checkout"),
+        },
+        {
+          group: "Shop",
+          title: "Pay with KHQR",
+          text: "Any Cambodian bank app can scan it. Items are held for 30 minutes and the page updates once the bank confirms.",
+          desktop: ASSETS.projects.sportShot("khqr"),
+          phone: ASSETS.projects.sportShot("m-khqr"),
+        },
+        {
+          group: "Shop",
+          title: "Order details",
+          text: "Items, totals in $ and ៛, and a progress timeline for the order.",
+          desktop: ASSETS.projects.sportShot("order"),
+          phone: ASSETS.projects.sportShot("m-order"),
         },
         {
           group: "Back office",

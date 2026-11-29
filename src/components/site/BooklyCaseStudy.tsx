@@ -1,4 +1,11 @@
-import { useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  type ComponentType,
+  type CSSProperties,
+  type ReactNode,
+  useRef,
+} from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -370,7 +377,15 @@ type Screen = CaseStudy["screens"][number];
 const SLIDE_MS = 4000;
 
 /** Browser window frame around a desktop screenshot. */
-function Browser({ children, url }: { children: ReactNode; url: string }) {
+function Browser({
+  children,
+  url,
+  ratio = "1440/900",
+}: {
+  children: ReactNode;
+  url: string;
+  ratio?: string | undefined;
+}) {
   return (
     <div className="w-full overflow-hidden rounded-[10px] bg-white shadow-[0_24px_48px_-18px_rgba(0,0,0,0.7)]">
       <div className="flex h-5 items-center gap-1 border-b border-black/5 bg-[#f4f4f6] px-2">
@@ -382,7 +397,9 @@ function Browser({ children, url }: { children: ReactNode; url: string }) {
           {url}
         </span>
       </div>
-      <div className="relative aspect-[1440/900] overflow-hidden bg-white">{children}</div>
+      <div className="relative overflow-hidden bg-white" style={{ aspectRatio: ratio }}>
+        {children}
+      </div>
     </div>
   );
 }
@@ -526,15 +543,35 @@ function Features({
   const screens = cs.screens;
   const [[index, dir], setState] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const go = (next: number, d: number) => setState([(next + screens.length) % screens.length, d]);
+
+  // Autoplay only while the showcase is on screen; each time it comes into view it starts at screen 1.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const v = !!e && e.isIntersecting;
+        setInView((was) => {
+          if (v && !was) setState([0, 1]);
+          return v;
+        });
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // One timer drives both screens, so the laptop and the phone always change together.
   useEffect(() => {
-    if (reduce || paused) return;
+    if (reduce || paused || !inView) return;
     const t = window.setTimeout(() => go(index + 1, 1), SLIDE_MS);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, paused, reduce]);
+  }, [index, paused, reduce, inView]);
 
   const s: Screen = screens[index]!;
   const g = GROUP[s.group];
@@ -546,6 +583,7 @@ function Features({
     return (
       <Rise>
         <div
+          ref={rootRef}
           role="region"
           aria-roledescription="carousel"
           aria-label={`${name} screens`}
@@ -657,6 +695,7 @@ function Features({
   return (
     <Rise>
       <div
+        ref={rootRef}
         role="region"
         aria-roledescription="carousel"
         aria-label={`${name} screens`}
@@ -716,7 +755,7 @@ function Features({
                 background: `radial-gradient(90% 90% at 30% 10%, color-mix(in oklab, ${hue} 70%, ${base}), ${base})`,
               }}
             >
-              <Browser url={url}>
+              <Browser url={url} ratio={cs.desktopRatio}>
                 <SlideImage
                   src={s.desktop}
                   alt={`${s.title}, on a laptop`}
@@ -743,12 +782,15 @@ function Features({
                     <span className="absolute inset-0" style={{ background: hue }} />
                   ) : i === index ? (
                     <motion.span
-                      key={`${index}-${paused}`}
+                      key={`${index}-${paused || !inView}`}
                       className="absolute inset-y-0 left-0"
                       style={{ background: hue }}
-                      initial={{ width: paused ? "100%" : "0%" }}
+                      initial={{ width: paused || !inView ? "100%" : "0%" }}
                       animate={{ width: "100%" }}
-                      transition={{ duration: paused ? 0 : SLIDE_MS / 1000, ease: "linear" }}
+                      transition={{
+                        duration: paused || !inView ? 0 : SLIDE_MS / 1000,
+                        ease: "linear",
+                      }}
                     />
                   ) : null}
                 </span>
