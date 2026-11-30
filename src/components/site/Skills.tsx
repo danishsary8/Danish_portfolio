@@ -218,13 +218,7 @@ export function Skills() {
         <GroupCell title="Back-End" i={2} className="col-span-12 lg:col-span-4" />
         <GroupCell title="Databases" i={3} className="col-span-12 lg:col-span-3" />
         <GroupCell title="Tools & DevOps" i={4} className="col-span-12 lg:col-span-3" />
-        <GroupCell
-          title="Also used"
-          i={5}
-          className="col-span-12 lg:col-span-4"
-          note="Learned at uni, used in projects."
-        />
-        <Cell i={6} className="col-span-12 lg:col-span-5">
+        <Cell i={5} className="col-span-12 lg:col-span-5">
           <h3 className="text-[15px] font-medium tracking-[-0.01em] text-fg">Soft skills</h3>
           {/* div list (not ul/li): the Skills test counts one svg per tech skill li */}
           <div role="list" className="mt-3 flex flex-wrap gap-2">
@@ -246,6 +240,12 @@ export function Skills() {
             ))}
           </div>
         </Cell>
+        <GroupCell
+          title="Also used"
+          i={6}
+          className="col-span-12 lg:col-span-4"
+          note="Learned at uni, used in projects."
+        />
       </Reveal>
     </section>
   );
