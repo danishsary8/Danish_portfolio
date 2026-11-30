@@ -351,7 +351,7 @@ export function Projects() {
       <SectionHeader
         id="projects-title"
         title="Projects"
-        lede="Live products I designed, built and shipped, from full e-commerce platforms to an award-winning clinical assistant."
+        lede="Products I designed, built and shipped, from full e-commerce platforms to an award-winning clinical assistant."
       />
 
       <ol
