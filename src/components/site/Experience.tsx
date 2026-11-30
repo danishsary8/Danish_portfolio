@@ -286,18 +286,6 @@ export function Experience() {
                 {AWARD.summary}
               </p>
 
-              <ul className="mt-3 grid gap-1.5">
-                {AWARD.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-[14px] leading-[1.5] text-fg">
-                    <span
-                      aria-hidden="true"
-                      className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-                    />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-
               <div className="mt-4 flex flex-1 flex-col">
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
                   <span className="text-[13px] text-fg-subtle">Team project · 4 members</span>

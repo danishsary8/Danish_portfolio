@@ -1556,12 +1556,8 @@ export const EXPERIENCE = [
     org: "1st Place · Team of 4",
     period: "Sep 2026",
     detail: "Norton University · Department of Computer Studies",
-    summary: "My team of four built the Diabetes Expert System, entered it in the competition and won 1st place.",
-    points: [
-      "A bilingual (Khmer/English) clinical assistant that screens for early signs of diabetes.",
-      "A health check-up: users enter their health details, see their possible risk level and get a personal care plan.",
-      "Every result is explained by the rules behind it, so users understand and trust the outcome.",
-    ],
+    summary:
+      "My team of four built the Diabetes Expert System, a bilingual app that screens for early signs of diabetes and explains every result, and won 1st place.",
   },
 ] as const;
 
@@ -1575,8 +1571,8 @@ export const EDUCATION = [
   {
     title: "General English Program",
     org: "Australian Centre for Education (ACE)",
-    period: "2024 – 2026",
-    detail: "Completes 2026",
+    period: "Jan 2024 – Nov 2026",
+    detail: "Completed",
   },
 ] as const;
 
@@ -1598,7 +1594,7 @@ export const CERTIFICATES: Certificate[] = [
   {
     title: "Backend Development",
     issuer: "ETEC Center",
-    date: "Oct 2025 – Mar 2026",
+    date: "Nov 2025 – Mar 2026",
     topics: "PHP and Laravel",
   },
 ];
