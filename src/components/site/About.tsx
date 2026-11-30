@@ -12,18 +12,18 @@ const STATEMENT =
 
 // CV professional summary, condensed (the Hero pitch and modal goal say different things).
 const SUMMARY =
-  "As a 4th-year Software Development student at Norton University, I build complete full-stack web apps with React, Laravel, and PostgreSQL — from secure REST APIs (JWT, OTP, Google OAuth, Cloudflare) and Bakong payments to clean, responsive interfaces built to scale. I’m ready to join an engineering team as a Web Developer, contribute from day one, and keep growing with new tools.";
+  "I’m a 4th-year Software Development student at Norton University who builds full-stack web apps end to end, mostly with React and Laravel on PostgreSQL. My apps handle real sign-ins, KHQR payments, chatbots and English/Khmer screens. I’m ready to join a team as a Web Developer or in a more focused developer role, and to contribute from day one.";
 
 const INTERNSHIP_STEPS = [
   {
     stage: "Frontend",
-    detail: "Shipped UI dashboards wired to live REST APIs",
+    detail: "Shipped UI dashboards integrated with live REST APIs",
     period: "Jul – Oct 2026",
     active: false,
   },
   {
     stage: "Backend",
-    detail: "Developing server-side APIs, databases & auth",
+    detail: "Building server APIs and databases with the backend team",
     period: "Nov 2026 – Present",
     active: true,
   },
@@ -141,7 +141,7 @@ export function About() {
                   <span lang="km" className="font-khmer font-medium text-fg">
                     ខ្មែរ
                   </span>{" "}
-                  <span className="font-medium text-fg">Khmer</span> · fluent
+                  <span className="font-medium text-fg">Khmer</span> · native
                 </dd>
                 <dd className="text-fg-muted">
                   <span className="font-medium text-fg">English</span> · good working proficiency
@@ -268,7 +268,7 @@ export function About() {
                         {period}
                       </time>
                     </div>
-                    <p className="pl-6 text-[13px] text-fg-muted sm:order-3 sm:truncate sm:pl-0">
+                    <p className="pl-6 text-[13px] text-fg-muted sm:order-3 sm:leading-snug sm:pl-0">
                       {detail}
                     </p>
                   </li>

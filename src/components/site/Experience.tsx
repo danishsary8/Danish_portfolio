@@ -20,8 +20,8 @@ const [INTERN, AWARD] = EXPERIENCE;
 const MILESTONES = [
   { at: 0, date: "Jul 2026", label: "Internship starts · Frontend" },
   { at: 45, date: "Sep 2026", label: "AI competition · 1st place", gold: true },
-  { at: 72, date: "Oct 2026", label: "Frontend certified · Backend begins" },
-  { at: 100, date: "Now", label: "Building REST APIs", live: true },
+  { at: 72, date: "Oct 2026", label: "Frontend certified" },
+  { at: 100, date: "Now", label: "Backend · building REST APIs", live: true },
 ] as const;
 
 const WORKED_WITH = ["React", "Laravel", "REST APIs", "Git & GitHub", "Pull requests", "Teamwork"];
@@ -217,7 +217,7 @@ export function Experience() {
                   </span>
                 </div>
                 <p className="mt-1.5 font-mono text-[12px] tabular-nums text-fg-subtle">
-                  Oct 2026 – now
+                  Nov 2026 – now
                 </p>
                 <ul className="mb-4 mt-3 grid gap-2">
                   {INTERN.backend.map((p) => (
