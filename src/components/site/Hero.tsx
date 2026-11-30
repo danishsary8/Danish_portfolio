@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
-import { ArrowRight, FileText, GraduationCap, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, FileText, GraduationCap, Mail } from "lucide-react";
 import { AnimatedGithubIcon } from "@/components/ui/AnimatedGithubIcon";
 import { PROFILE } from "@/content/portfolio";
 import { CV_HREF, getCvLinkProps } from "@/lib/cv-link";
@@ -274,9 +274,18 @@ export function Hero() {
               ) : null}
             </div>
 
-            <p className="enter mt-5 text-[14.5px] font-medium text-fg-muted" style={step(5.2)}>
+            <a
+              href="#projects"
+              className={`enter group mt-5 inline-flex items-center gap-1 text-[13px] font-medium text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-fg ${FOCUS}`}
+              style={step(5.2)}
+            >
               <span className="font-semibold text-fg tabular-nums">7</span> projects
-            </p>
+              <ArrowDown
+                aria-hidden="true"
+                strokeWidth={1.75}
+                className="h-3.5 w-3.5 transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-y-0.5 motion-reduce:transition-none"
+              />
+            </a>
 
             {/* Core stack: React Bits LogoLoop of brand chips */}
             <div className="enter mt-4 sm:mt-5 max-w-[560px]" style={step(5.5)}>
@@ -319,8 +328,8 @@ export function Hero() {
                 >
                   “
                 </span>
-                I build React apps on Laravel APIs, PostgreSQL, Bakong &amp; Cloudflare — secured
-                with JWT, OTP, and OAuth.
+                I build complete web apps, from a secure API to a clean screen, and I adapt fast to
+                any new technology my team uses.
                 <span
                   aria-hidden="true"
                   className="font-serif text-[16px] leading-none text-gold font-normal ml-0.5 select-none"
