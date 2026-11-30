@@ -15,11 +15,21 @@ import { ProjectGallery } from "./ProjectGallery";
 import { ProjectCover } from "./ProjectCover";
 import { BooklyCaseStudy } from "./BooklyCaseStudy";
 
-// Deck order (owner): the two shops first, then the award, then the lighter apps.
+// Deck order (owner).
+// Each card's accent, taken from its cover colour: a thin tinted rim and a top light line.
+const ACCENT: Record<Project["id"], string> = {
+  bookly: "#3b4fd8",
+  diabetes: "#2f86c8",
+  sport: "#e11d48",
+  loomora: "#3f9d80",
+  pitchkh: "#22a05a",
+  driving: "#d24a33",
+  silou: "#ff5a48",
+};
 const ORDER: Project["id"][] = [
   "bookly",
-  "sport",
   "diabetes",
+  "sport",
   "loomora",
   "pitchkh",
   "driving",
@@ -171,13 +181,18 @@ function DeckCard({
           ...(buries ? { "--deck-tl-bury": `--deck-${index + 2}` } : {}),
         }
   ) as CSSProperties;
+  (cardStyle as Record<string, string>)["--accent"] = ACCENT[project.id];
+  // Every card ends 24px above the screen bottom, so no card is cut and none peeks out below another.
+  (cardStyle as Record<string, string>)["--card-h"] =
+    `min(640px, calc(100dvh - ${104 + index * 18 + 24}px))`;
   return (
     <li className={`lg:sticky ${last ? "" : "pb-10 lg:pb-[48vh]"}`} style={slotStyle}>
       <article
-        className={`${last ? "" : "deck-card"} ${buries ? "deck-buries" : ""} group tactile frame-float squircle [--r:28px] bg-surface-2 p-5 sm:p-7 lg:p-9`}
+        className={`${last ? "" : "deck-card"} ${buries ? "deck-buries" : ""} group project-card tactile frame-float squircle [--r:28px] bg-surface-2 p-5 sm:p-7 lg:flex lg:h-[var(--card-h)] lg:items-center lg:p-9`}
         style={cardStyle}
       >
-        <Reveal className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        <span aria-hidden="true" className="project-card-line" />
+        <Reveal className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
           <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
             <ProjectVisual project={project} onOpen={onOpen} />
           </div>
@@ -189,7 +204,7 @@ function DeckCard({
                 {project.ai}
               </p>
             ) : null}
-            <p className="mt-4 text-pretty text-[16.5px] leading-[1.65] text-fg/85">
+            <p className="mt-4 text-pretty text-[16.5px] leading-[1.65] text-fg/85 lg:line-clamp-4">
               {project.summary}
             </p>
             <div className="mt-6">
