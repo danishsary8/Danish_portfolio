@@ -2372,6 +2372,14 @@
 .dark .project-card {
   border-color: color-mix(in oklab, var(--accent) 34%, var(--line));
 }
+@media (hover: hover) and (pointer: fine) {
+  .project-card {
+    transition: border-color 200ms var(--ease-out);
+  }
+  .project-card:hover {
+    border-color: color-mix(in oklab, var(--accent) 48%, var(--line));
+  }
+}
 .project-card-line {
   position: absolute;
   inset: 0 12% auto;

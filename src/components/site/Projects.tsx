@@ -135,10 +135,9 @@ function ProjectTitle({ project, size }: { project: Project; size: "lg" | "md" }
             role="img"
             aria-label="Award winner"
             title={project.award}
-            className="icon-tile-gold squircle [--r:8px] inline-flex h-7 items-center gap-1.5 px-2.5 text-[12px] font-medium tracking-normal"
+            className="icon-tile-gold squircle [--r:8px] inline-grid h-7 w-7 place-items-center"
           >
-            <Award aria-hidden="true" strokeWidth={1.75} className="h-3.5 w-3.5" />
-            <span aria-hidden="true">Award 2026</span>
+            <Award aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
           </span>
         ) : null}
       </h3>
@@ -204,7 +203,7 @@ function DeckCard({
                 {project.ai}
               </p>
             ) : null}
-            <p className="mt-4 text-pretty text-[16.5px] leading-[1.65] text-fg/85 lg:line-clamp-4">
+            <p className="mt-4 text-pretty text-[16.5px] leading-[1.65] text-fg/85">
               {project.summary}
             </p>
             <div className="mt-6">
@@ -214,7 +213,9 @@ function DeckCard({
               <Actions project={project} onOpen={onOpen} />
               <span className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-fg-muted">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
-                {project.notLive ? project.hosting : `Live · ${project.hosting}`}
+                {project.notLive
+                  ? project.hosting
+                  : `${project.status ?? "Live"} · ${project.hosting}`}
               </span>
             </div>
           </div>
@@ -355,6 +356,7 @@ export function Projects() {
 
       <ol
         aria-label="Projects"
+        className="lg:after:block lg:after:h-[34vh] lg:after:content-['']"
         style={
           {
             timelineScope: ORDER.slice(0, -1)

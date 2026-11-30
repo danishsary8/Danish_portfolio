@@ -19,6 +19,7 @@ import {
   Layers,
   LayoutDashboard,
   Rocket,
+  Bell,
   Download,
   EllipsisVertical,
   Chrome,
@@ -1550,6 +1551,34 @@ function TryIt({ cs }: { cs: CaseStudy }) {
   );
 }
 
+/* ---------------- Emails and staff alerts ---------------- */
+
+function Alerts({ items }: { items: NonNullable<CaseStudy["alerts"]> }) {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
+      {items.map((a, i) => (
+        <Rise key={a.title} delay={i * 0.06}>
+          <figure className="flex h-full flex-col gap-4 rounded-2xl border border-[var(--edge)] bg-surface-2 p-4 shadow-[var(--elev-1)] sm:p-5">
+            <div className="mx-auto w-full max-w-[250px] overflow-hidden rounded-[26px] border-[5px] border-[#1c1c1e] bg-black shadow-[0_18px_36px_-16px_rgba(0,0,0,0.55)]">
+              <img
+                src={a.image}
+                alt={`${a.title}: a real message from Bookly on a phone`}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </div>
+            <figcaption>
+              <p className="text-[16px] font-semibold tracking-[-0.01em] text-fg">{a.title}</p>
+              <p className="mt-1 text-[14.5px] leading-[1.55] text-fg-muted">{a.text}</p>
+            </figcaption>
+          </figure>
+        </Rise>
+      ))}
+    </div>
+  );
+}
+
 /* ---------------- Install on your phone ---------------- */
 
 const INSTALL_STEPS = {
@@ -1688,6 +1717,11 @@ export function BooklyCaseStudy({ project, header }: { project: Project; header:
           base={BASE[project.id] ?? "#0b1147"}
         />
       </Block>
+      {cs.alerts ? (
+        <Block id="cs-alerts" title="Emails and staff alerts" icon={Bell} hue={HUE.lessons}>
+          <Alerts items={cs.alerts} />
+        </Block>
+      ) : null}
       {cs.install ? (
         <Block
           id="cs-install"

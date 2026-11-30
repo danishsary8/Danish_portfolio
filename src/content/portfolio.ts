@@ -41,6 +41,8 @@ export type Project = {
   title: string;
   kind: string;
   summary: string;
+  /** Status word before the hosting line; defaults to "Live". */
+  status?: string;
   highlights: string[];
   stack: string[];
   hosting: string;
@@ -76,6 +78,8 @@ export type CaseStudy = {
   solution: string;
   /** "How I built it" (no longer shown). */
   steps?: { title: string; text: string }[];
+  /** Phone screenshots of messages the app sends (emails, staff alerts). */
+  alerts?: { title: string; text: string; image: string }[];
   /** Laptop screenshot ratio (width/height), default "1440/900". */
   desktopRatio?: string;
   /** One screen shown on the laptop and the phone at the same time. */
@@ -142,7 +146,7 @@ export const PROJECTS: Project[] = [
     kind: "Online bookstore · E-commerce",
     ai: "AI-powered search by meaning and similar-book picks",
     summary:
-      "A full online bookstore for Cambodia in English and Khmer: OTP and Google login, cart, checkout with cash on delivery or Bakong KHQR, order tracking, reviews, an admin dashboard, and Telegram order updates.",
+      "A full online bookstore for Cambodia in English and Khmer: OTP and Google login, cart, cash on delivery or KHQR, order tracking, a bilingual help chatbot, order emails and Telegram alerts for staff.",
     highlights: [
       "Laravel REST API with role-based access and staff two-factor login",
       "React + TypeScript storefront and admin, in English and Khmer",
@@ -162,6 +166,18 @@ export const PROJECTS: Project[] = [
     imageAlt: "Bookly storefront showing the book catalogue",
     coverLine: "Books delivered across Cambodia",
     caseStudy: {
+      alerts: [
+        {
+          title: "Order email",
+          text: "Every customer gets a confirmation email with the books, totals and delivery address.",
+          image: ASSETS.projects.booklyShot("alert-email"),
+        },
+        {
+          title: "Staff alerts on Telegram",
+          text: "Staff get each new order and a daily report in English and Khmer: orders, revenue, low stock and open chats.",
+          image: ASSETS.projects.booklyShot("alert-telegram"),
+        },
+      ],
       pitch:
         "A bookshop made for Cambodia. Khmer on every page, prices in riel or dollars, AI search that understands what you mean, and you pay the way people here pay.",
       facts: [
@@ -370,9 +386,9 @@ export const PROJECTS: Project[] = [
     title: "Loomora",
     coverLine: "Plan your day. Focus. See how it went.",
     kind: "Day & focus planner · PWA",
-    ai: "Works offline, no account needed, syncs on sign-up",
+    ai: "AI planning assistant · works offline, no account needed",
     summary:
-      "A mobile-first planner that puts your to-dos and your weekly routine on one Today screen, with a focus timer, notes and insights that show how the week really went. I built the React frontend and the Laravel API on my own.",
+      "A day planner that puts your to-dos and weekly routine on one Today screen, with a focus timer, reminders on your phone, notes, weekly insights and Ask Loomora, an AI assistant that helps you plan.",
     highlights: [
       "Laravel REST API with 56 endpoints on PostgreSQL",
       "Installable React app that works offline, no sign-up needed",
@@ -522,6 +538,18 @@ export const PROJECTS: Project[] = [
       practices: ["OpenAPI contract", "Pest + Larastan", "Playwright E2E", "CI on every push"],
       highlights: [
         {
+          icon: "ai",
+          tag: "Gemini · checked actions",
+          title: "Ask Loomora, the AI assistant",
+          text: "Chat to plan your day. It suggests to-dos and blocks, and each suggestion passes the same checks as the app before it is saved.",
+        },
+        {
+          icon: "live",
+          tag: "Web Push · scheduled job",
+          title: "Reminders on your phone",
+          text: "Turn on reminders and they arrive even when the app is closed, sent by a scheduled job on the API.",
+        },
+        {
           icon: "offline",
           tag: "PWA · IndexedDB",
           title: "Use it without an account",
@@ -553,11 +581,6 @@ export const PROJECTS: Project[] = [
           text: "Every screen in Khmer, so more people here can use it.",
         },
         {
-          when: "Next",
-          title: "Push reminders",
-          text: "Reminders that arrive even when the app is closed.",
-        },
-        {
           when: "Later",
           title: "Quick add by typing",
           text: "Type \u201cGym tomorrow 6pm\u201d and the item is ready.",
@@ -577,7 +600,7 @@ export const PROJECTS: Project[] = [
     kind: "Clinical assistant · Team project",
     ai: "Expert system: 59 rules that explain every result",
     summary:
-      "A bilingual English/Khmer system for early diabetes screening. Patients answer simple questions, a rule engine explains its result, and doctors review it and send a care plan. I contributed Google sign-in, UI improvements and testing.",
+      "A bilingual English/Khmer tool for early diabetes screening: patients answer simple questions, a rule engine explains the result, doctors send a care plan, and a chat assistant answers questions. I added Google sign-in, UI work and tests.",
     highlights: [
       "Explainable rule engine: 59 rules, each result shows why",
       "Patient, doctor and admin apps in English and Khmer",
@@ -763,9 +786,8 @@ export const PROJECTS: Project[] = [
     title: "Sport Heaven",
     coverLine: "Boots, jerseys and match gear",
     kind: "Sports shop · E-commerce",
-    ai: "A Node.js commerce API that can't oversell or lose a payment",
     summary:
-      "An online shop for a demo sports store in Phnom Penh: football boots, national-team jerseys and match gear, with name and number printing, KHQR and card payments, and pickup at three stores. I built the React shop and the Node.js API that runs it, including the back office.",
+      "A sports shop for Phnom Penh: boots and jerseys with name and number printing, KHQR and card payments, pickup at three stores, order emails and Telegram updates, plus a back office for staff.",
     highlights: [
       "The server prices every cart; prices from the browser are ignored",
       "Stock per store that can't oversell, load-tested at 50 checkouts at once",
@@ -993,6 +1015,11 @@ export const PROJECTS: Project[] = [
         },
         {
           when: "Later",
+          title: "Staff bot on Telegram",
+          text: "New-order alerts and a daily sales summary for staff, like Bookly's.",
+        },
+        {
+          when: "Later",
           title: "Loyalty app",
           text: "Points, member prices and order history in a phone app.",
         },
@@ -1006,7 +1033,7 @@ export const PROJECTS: Project[] = [
     kind: "Pitch booking · Telegram Mini App",
     ai: "Runs inside Telegram as a Mini App",
     summary:
-      "A booking app for a demo sports business with three branches in Phnom Penh. Customers pick a time and a pitch on a map of the venue and send their name and phone, with no account. The owner gets each request on Telegram, confirms it in one tap and sees every pitch on a timeline.",
+      "Book a football, volleyball or tennis pitch at three branches in Phnom Penh: pick a time and a pitch on a venue map, no account needed. The owner gets each request in Telegram and confirms it in one tap.",
     highlights: [
       "Book in about a minute: day, time, pitch on a map, name and phone",
       "Staff are recognised by Telegram, no passwords",
@@ -1188,7 +1215,6 @@ export const PROJECTS: Project[] = [
     title: "Driving Rules",
     coverLine: "Pass the driving theory exam",
     kind: "Driving theory app · Flutter",
-    ai: "Practice exam with the real pass rules, offline",
     summary:
       "An offline, bilingual Khmer/English app for Cambodia's driving theory exam: lessons for all 249 questions, road-sign flashcards, a timed practice exam with the real pass rules, a speed quiz and a mistakes bank.",
     highlights: [
@@ -1327,12 +1353,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "silou",
+    status: "Demo",
     title: "SILOU",
     coverLine: "Fashion & streetwear, from first look to doorstep",
     kind: "Fashion shopping app · Flutter",
-    ai: "Built API-ready: swap the mock for a real backend",
     summary:
-      "A fashion and streetwear shopping app built in Flutter for iOS, Android and the web. Shoppers browse, search, try pieces on, personalise them, check out and track the order. The frontend is complete and runs on demo data; the backend comes next.",
+      "A fashion and streetwear app in Flutter for iOS, Android and the web: browse, search, try pieces on, personalise them, check out and track the order. It runs on demo data; the backend comes next.",
     highlights: [
       "Full shopping flow: home, search, product, bag, checkout, tracking",
       "Premium extras: 360° view, monogram studio, salon booking, VIP club",
@@ -1501,7 +1527,7 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Also used",
-    skills: ["Python", "Java", "Flutter", "Flask"],
+    skills: ["Python", "Java", "Flutter", "Flask", "Node.js", "Next.js"],
   },
 ] as const;
 

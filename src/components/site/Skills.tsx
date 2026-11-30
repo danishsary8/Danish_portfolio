@@ -41,6 +41,8 @@ const LOGO: Record<string, string> = {
   Bootstrap: "bootstrap/bootstrap-original",
   "Framer Motion": "framermotion/framermotion-original",
   Flutter: "flutter/flutter-original",
+  "Node.js": "nodejs/nodejs-original",
+  "Next.js": "nextjs/nextjs-original",
   PostgreSQL: "postgresql/postgresql-original",
   Supabase: "supabase/supabase-original",
   Oracle: "oracle/oracle-original",
@@ -51,7 +53,7 @@ const LOGO: Record<string, string> = {
   "VS Code": "vscode/vscode-original",
 };
 // Black marks that need flipping to stay visible on the dark theme.
-const INVERT_IN_DARK = new Set(["Flask", "GitHub"]);
+const INVERT_IN_DARK = new Set(["Flask", "GitHub", "Next.js"]);
 
 /** Real logo when Devicon has one; the brand-coloured icon otherwise or if the image fails. */
 function Logo({ name, size }: { name: string; size: string }) {
@@ -95,6 +97,8 @@ const SOURCE: Record<string, string> = {
   Java: "Uni",
   Flutter: "Driving app",
   Flask: "Expert system",
+  "Node.js": "Sport shop",
+  "Next.js": "PitchKH",
 };
 
 const group = (title: string) => SKILL_GROUPS.find((g) => g.title === title)!;
@@ -210,11 +214,11 @@ export function Skills() {
         <GroupCell title="Front-End" i={1} className="col-span-12 lg:col-span-7" />
         <GroupCell title="Back-End" i={2} className="col-span-12 lg:col-span-4" />
         <GroupCell title="Databases" i={3} className="col-span-12 lg:col-span-3" />
-        <GroupCell title="Tools & DevOps" i={4} className="col-span-12 lg:col-span-4" />
+        <GroupCell title="Tools & DevOps" i={4} className="col-span-12 lg:col-span-3" />
         <GroupCell
           title="Also used"
           i={5}
-          className="col-span-12 lg:col-span-3"
+          className="col-span-12 lg:col-span-4"
           note="Learned at uni, used in projects."
         />
         <Cell i={6} className="col-span-12 lg:col-span-5">

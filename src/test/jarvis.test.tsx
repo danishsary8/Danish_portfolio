@@ -152,7 +152,7 @@ describe("Jarvis knowledge", () => {
     ]) {
       expect(JARVIS_SYSTEM_PROMPT, s).toContain(s);
     }
-    expect(JARVIS_SYSTEM_PROMPT).toMatch(/currently four projects/);
+    expect(JARVIS_SYSTEM_PROMPT).toMatch(/currently seven projects/);
     expect(JARVIS_SYSTEM_PROMPT).not.toMatch(/undefined|\[object Object\]/);
     expect(PLAYBOOK_SIZE).toBeGreaterThanOrEqual(60);
     expect(LOCAL_FALLBACK_QA.length).toBeGreaterThanOrEqual(30);
