@@ -160,7 +160,7 @@ export function About() {
           </Reveal>
           <Reveal
             index={2}
-            className="slide-from-left mt-2 flex w-full justify-center overflow-visible"
+            className="slide-from-left mt-2 flex w-full flex-col items-center overflow-visible"
           >
             <div className="flex h-[240px] sm:h-[350px] items-center justify-center">
               <div className="scale-[0.64] sm:scale-100 origin-center transition-transform">
@@ -180,6 +180,9 @@ export function About() {
                 />
               </div>
             </div>
+            <p className="-mt-2 text-center text-[13px] font-medium text-fg-subtle sm:-mt-4">
+              Tools I use every day
+            </p>
           </Reveal>
         </div>
 
