@@ -21,9 +21,8 @@ describe("Hero", () => {
   it("renders the name, role, and calls to action", () => {
     render(<Hero />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sary Danish");
-    // Role line under the name (Junior Full-Stack Web Developer), plus the portrait card's role capsule (Junior Web Developer).
-    expect(screen.getByText("Junior Full-Stack Web Developer")).toBeInTheDocument();
-    expect(screen.getByText("Junior Web Developer")).toBeInTheDocument();
+    // Role line under the name plus the portrait card's role capsule (owner: same title in both).
+    expect(screen.getAllByText("Junior Full-Stack Web Developer")).toHaveLength(2);
     expect(screen.getByRole("link", { name: /Telegram: @sarydanish/ })).toHaveAttribute(
       "href",
       "https://t.me/sarydanish",

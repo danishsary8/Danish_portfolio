@@ -17,6 +17,7 @@ import { PortraitCard } from "./PortraitCard";
 const CORE_STACK = [
   "React",
   "JavaScript",
+  "TypeScript",
   "Laravel",
   "PHP",
   "PostgreSQL",
@@ -273,9 +274,13 @@ export function Hero() {
               ) : null}
             </div>
 
+            <p className="enter mt-5 text-[14.5px] font-medium text-fg-muted" style={step(5.2)}>
+              <span className="font-semibold text-fg tabular-nums">7</span> projects
+            </p>
+
             {/* Core stack: React Bits LogoLoop of brand chips */}
-            <div className="enter mt-7 sm:mt-8 max-w-[560px]" style={step(5.5)}>
-              <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.12em] text-fg-subtle">
+            <div className="enter mt-4 sm:mt-5 max-w-[560px]" style={step(5.5)}>
+              <div className="flex items-center gap-2 text-[13px] font-medium text-fg-subtle">
                 <span>Core stack</span>
                 <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
               </div>
