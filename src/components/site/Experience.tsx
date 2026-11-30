@@ -165,7 +165,7 @@ export function Experience() {
                 </p>
                 <ul className="mb-4 mt-3 grid gap-2">
                   {INTERN.frontend.map((p) => (
-                    <li key={p} className="flex gap-3 text-[15px] leading-[1.55] text-fg">
+                    <li key={p} className="flex gap-3 text-[14px] leading-[1.5] text-fg">
                       <span
                         aria-hidden="true"
                         className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-fg-subtle"
@@ -245,17 +245,17 @@ export function Experience() {
 
         {/* Competition: evidence left, story right */}
         <Reveal as="li" index={1} className="slide-from-right">
-          <article className="exp-card exp-award tactile squircle [--r:28px] relative grid overflow-hidden bg-surface-2 lg:grid-cols-[300px_minmax(0,1fr)]">
+          <article className="exp-card exp-award tactile squircle [--r:28px] relative grid overflow-hidden bg-surface-2 lg:grid-cols-[220px_minmax(0,1fr)]">
             <div
               aria-hidden="true"
               className="exp-award-wash pointer-events-none absolute inset-0"
             />
-            <aside className="relative order-2 flex flex-col items-center justify-center gap-3 border-t border-line bg-surface-1 p-5 sm:p-8 lg:order-none lg:border-r lg:border-t-0">
+            <aside className="relative order-2 flex flex-col items-center justify-center gap-2 border-t border-line bg-surface-1 p-4 sm:p-5 lg:order-none lg:border-r lg:border-t-0">
               <CertificateThumb
                 src={certAward}
                 width={1200}
                 height={1911}
-                size={176}
+                size={120}
                 tilt={3}
                 title="Certificate of Achievement: 1st Place"
                 caption="AI Expert System and Innovation 2026 · Norton University, Department of Computer Studies · September 26, 2026"
@@ -265,7 +265,7 @@ export function Experience() {
               </p>
             </aside>
 
-            <div className="relative flex flex-col p-5 sm:p-8">
+            <div className="relative flex flex-col p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <span className="icon-tile-gold squircle [--r:14px] grid h-11 w-11 sm:h-12 sm:w-12 shrink-0 place-items-center">
@@ -289,7 +289,7 @@ export function Experience() {
                 </span>
               </div>
 
-              <h3 className="mt-5 sm:mt-7 text-[26px] sm:text-[34px] font-semibold leading-[1.12] sm:leading-[1.08] tracking-[-0.035em] text-fg">
+              <h3 className="mt-4 text-[22px] sm:text-[26px] font-semibold leading-[1.15] tracking-[-0.035em] text-fg">
                 Joined a project competition, won{" "}
                 <span className="text-gold-ink dark:text-gold">1st place</span>
               </h3>
@@ -297,24 +297,24 @@ export function Experience() {
                 <span className="text-fg-subtle">Competition · </span>
                 <span className="font-medium text-fg">{AWARD.title}</span>
               </p>
-              <p className="mt-3 max-w-[60ch] text-pretty text-[16px] leading-[1.6] text-fg-muted">
+              <p className="mt-2 max-w-[60ch] text-pretty text-[15px] leading-[1.55] text-fg-muted">
                 {AWARD.summary}
               </p>
 
-              <ul className="mt-5 grid gap-2.5">
+              <ul className="mt-3 grid gap-1.5">
                 {AWARD.points.map((p) => (
                   <li key={p} className="flex gap-3 text-[15px] leading-[1.55] text-fg">
                     <span
                       aria-hidden="true"
-                      className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                      className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
                     />
                     {p}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-1 flex-col">
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <div className="mt-4 flex flex-1 flex-col">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
                   <span className="text-[13px] text-fg-subtle">Team project · 4 members</span>
                   <a
                     href="#projects"

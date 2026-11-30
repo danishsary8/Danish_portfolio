@@ -7,7 +7,7 @@ import norton from "@/assets/logos/norton.webp";
 const LOGOS = {
   norton: { src: norton, name: "Norton University" },
   etec: { src: etec, name: "ETEC Center" },
-  kru: { src: kru, name: "KruITSolution" },
+  kru: { src: kru, name: "KRU IT Solution" },
   ace: { src: ace, name: "Australian Centre for Education" },
 } as const;
 

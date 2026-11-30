@@ -228,7 +228,7 @@ export function About() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[17px] font-semibold leading-tight tracking-[-0.015em] text-fg">
-                    Developer Internship Trainee
+                    Web Developer Intern
                   </p>
                   <p className="mt-0.5 text-[13px] text-fg-muted">ETEC &amp; KRU IT Solution</p>
                 </div>

@@ -105,8 +105,8 @@ describe("Projects", () => {
 describe("Experience and education", () => {
   it("shows the internship and the award", () => {
     render(<Experience />);
-    expect(screen.getByText("Web Developer Internship")).toBeInTheDocument();
-    expect(screen.getByText(/ETEC & KruITSolution/)).toBeInTheDocument();
+    expect(screen.getByText("Web Developer Intern")).toBeInTheDocument();
+    expect(screen.getAllByText(/ETEC & KRU IT Solution/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Building REST APIs alongside/)).toBeInTheDocument();
     expect(screen.getByText("AI Expert System and Innovation 2026")).toBeInTheDocument();
   });

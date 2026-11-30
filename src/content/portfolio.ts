@@ -1535,12 +1535,12 @@ export type Skill = (typeof SKILL_GROUPS)[number]["skills"][number];
 
 export const EXPERIENCE = [
   {
-    title: "Web Developer Internship",
-    org: "ETEC & KruITSolution",
+    title: "Web Developer Intern",
+    org: "ETEC & KRU IT Solution",
     period: "Jul 2026 – Present",
     detail: "Phnom Penh, Cambodia",
     summary:
-      "Hands-on training with a development team at ETEC and KruITSolution. I learned and shipped the frontend first, earned its certificate, and have now moved into a backend role, building REST APIs with the team.",
+      "Interning with a team at ETEC & KRU IT Solution. I started on the frontend, earned its certificate, and have now moved to the backend, building REST APIs with the backend team.",
     frontend: [
       "Built UI dashboards and connected them to live REST APIs.",
       "Shipped through Git and GitHub with feature branches, clear commits and pull requests.",
@@ -1548,6 +1548,7 @@ export const EXPERIENCE = [
     backend: [
       "Building REST APIs alongside the backend team.",
       "Agreeing API requirements with teammates and sharing ideas in team discussions.",
+      "Following the team's GitHub workflow: feature branches, pull requests and reviews.",
     ],
   },
   {
@@ -1555,12 +1556,11 @@ export const EXPERIENCE = [
     org: "1st Place · Team of 4",
     period: "Sep 2026",
     detail: "Norton University · Department of Computer Studies",
-    summary: "My team of four built the Diabetes Expert System and entered it in the competition.",
+    summary: "My team of four built the Diabetes Expert System, entered it in the competition and won 1st place.",
     points: [
       "A bilingual (Khmer/English) clinical assistant that screens for early signs of diabetes.",
       "A health check-up: users enter their health details, see their possible risk level and get a personal care plan.",
       "Every result is explained by the rules behind it, so users understand and trust the outcome.",
-      "Built with React, Flask and PostgreSQL, with secure sign-in and role-based access.",
     ],
   },
 ] as const;

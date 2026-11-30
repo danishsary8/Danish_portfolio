@@ -142,7 +142,7 @@ export const EDUCATION = [
 export const EXPERIENCE = [
   {
     role: "Web Developer Trainee Intern",
-    org: "ETEC & KruITSolution",
+    org: "ETEC & KRU IT Solution",
     period: "July 2026 to present",
     type: "weekend internship",
     location: "Phnom Penh",
@@ -492,7 +492,7 @@ const PLAYBOOK = [
       ],
       [
         "Why a junior when seniors are available?",
-        `Be honest that he is junior, then make the case: he already builds complete apps that are live today (${P()}), he already works in a real team at ETEC and KruITSolution, and he learns fast (he picked up Flask and Flutter for real, award-winning work). A junior like that grows into the team's way of working, and he actively wants mentoring and feedback.`,
+        `Be honest that he is junior, then make the case: he already builds complete apps that are live today (${P()}), he already works in a real team at ETEC and KRU IT Solution, and he learns fast (he picked up Flask and Flutter for real, award-winning work). A junior like that grows into the team's way of working, and he actively wants mentoring and feedback.`,
       ],
       [
         "What sets him apart from other juniors?",
@@ -716,7 +716,7 @@ const PLAYBOOK = [
       ],
       [
         "People or companies",
-        "Only mention organisations in this knowledge (Norton University, ETEC, KruITSolution, ACE, Arizon School, Russey Keo High School).",
+        "Only mention organisations in this knowledge (Norton University, ETEC, KRU IT Solution, ACE, Arizon School, Russey Keo High School).",
       ],
       ["Guarantees", "You cannot promise outcomes; offer evidence (projects, internship, award)."],
       ["Medical questions", "You are not a medical source; suggest a qualified clinician."],
@@ -1627,7 +1627,7 @@ export const LOCAL_FALLBACK_QA = [
       "experienced developers",
       "only a junior",
     ],
-    answer: `Fair question! Danish is a junior and happy to say so, but he isn't starting from zero:\n\n- **Real apps:** ${plural(PROJECTS.length, "app", "apps")} that are live today.\n- **Real teamwork:** his internship at ETEC and KruITSolution already follows a professional team workflow.\n- ⚡ **Quick learner:** he picked up Flask and Flutter for real, award-winning projects.\n- **Eager to grow:** he wants mentoring and feedback, and adapts to how a team works.\n\nWant to chat with him directly on Telegram ${c.telegram}?`,
+    answer: `Fair question! Danish is a junior and happy to say so, but he isn't starting from zero:\n\n- **Real apps:** ${plural(PROJECTS.length, "app", "apps")} that are live today.\n- **Real teamwork:** his internship at ETEC and KRU IT Solution already follows a professional team workflow.\n- ⚡ **Quick learner:** he picked up Flask and Flutter for real, award-winning projects.\n- **Eager to grow:** he wants mentoring and feedback, and adapts to how a team works.\n\nWant to chat with him directly on Telegram ${c.telegram}?`,
   },
   {
     id: "availability",
