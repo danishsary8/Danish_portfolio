@@ -1,12 +1,5 @@
 import type { CSSProperties } from "react";
-import {
-  ArrowRight,
-  BadgeCheck,
-  GitPullRequest,
-  LayoutDashboard,
-  MessagesSquare,
-  Trophy,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, GitPullRequest, LayoutDashboard, Trophy } from "lucide-react";
 import { EXPERIENCE } from "@/content/portfolio";
 import { OrgLogo } from "./OrgLogo";
 import { CertificateThumb } from "./CertificateThumb";
@@ -19,7 +12,7 @@ const [INTERN, AWARD] = EXPERIENCE;
 // 2026 at a glance: where each milestone sits along the year (0–100% of the strip).
 const MILESTONES = [
   { at: 0, date: "Jul 2026", label: "Internship starts · Frontend" },
-  { at: 45, date: "Sep 2026", label: "AI competition · 1st place", gold: true },
+  { at: 45, date: "Sep 2026", label: "Project competition · 1st place", gold: true },
   { at: 72, date: "Oct 2026", label: "Frontend certified" },
   { at: 100, date: "Now", label: "Backend · building REST APIs", live: true },
 ] as const;
@@ -89,7 +82,7 @@ export function Experience() {
         {/* Internship: header, then the two stages side by side */}
         <Reveal as="li" className="slide-from-left">
           <article className="exp-card tactile squircle [--r:28px] overflow-hidden bg-surface-2">
-            <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 px-5 sm:px-8 pb-6 pt-6 sm:pt-7">
+            <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6 px-5 sm:px-8 pb-4 pt-5 sm:pt-6">
               <div className="flex w-full items-center justify-between sm:w-auto">
                 <div className="flex shrink-0 items-center">
                   <OrgLogo org="etec" size={52} />
@@ -110,10 +103,10 @@ export function Experience() {
                 <p className="mt-1 text-[14px] text-fg-muted">
                   <span className="font-medium text-fg">{INTERN.org}</span> · {INTERN.detail}
                 </p>
-                <p className="mt-3 max-w-[66ch] text-pretty text-[15.5px] leading-[1.6] text-fg-muted">
+                <p className="mt-2 max-w-[66ch] text-pretty text-[15px] leading-[1.55] text-fg-muted">
                   {INTERN.summary}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Skills used">
+                <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills used">
                   {WORKED_WITH.map((w) => (
                     <span
                       key={w}
@@ -133,11 +126,11 @@ export function Experience() {
               </span>
             </header>
 
-            <div className="grid gap-4 px-5 sm:px-8 pb-6 sm:pb-8 lg:grid-cols-2">
+            <div className="grid gap-3 px-5 sm:px-8 pb-5 sm:pb-6 lg:grid-cols-2">
               {/* Frontend: done, with its certificate */}
               <section
                 aria-label="Frontend stage"
-                className="flex flex-col rounded-[20px] border border-line bg-surface-1 px-5 py-4 sm:px-6 sm:py-5"
+                className="flex flex-col rounded-[20px] border border-line bg-surface-1 px-5 py-4"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2.5">
@@ -163,7 +156,7 @@ export function Experience() {
                 <p className="mt-1.5 font-mono text-[12px] tabular-nums text-fg-subtle">
                   Jul – Oct 2026
                 </p>
-                <ul className="mb-4 mt-3 grid gap-2">
+                <ul className="mb-3 mt-2 grid gap-1.5">
                   {INTERN.frontend.map((p) => (
                     <li key={p} className="flex gap-3 text-[14px] leading-[1.5] text-fg">
                       <span
@@ -174,12 +167,12 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex items-center gap-4 border-t border-line pt-4">
+                <div className="mt-auto flex items-center gap-3 border-t border-line pt-3">
                   <CertificateThumb
                     src={certInternship}
                     width={1600}
                     height={1119}
-                    size={92}
+                    size={56}
                     tilt={-3}
                     title="Certificate of Completion: Web Frontend Development"
                     caption="KRU IT Solution with ETEC Center · Granted October 15, 2026"
@@ -194,7 +187,7 @@ export function Experience() {
               {/* Backend: in progress */}
               <section
                 aria-label="Backend stage"
-                className="flex flex-col rounded-[20px] border border-[color-mix(in_oklab,#34C759_35%,transparent)] bg-[color-mix(in_oklab,#34C759_6%,var(--surface-2))] px-5 py-4 sm:px-6 sm:py-5"
+                className="flex flex-col rounded-[20px] border border-[color-mix(in_oklab,#34C759_35%,transparent)] bg-[color-mix(in_oklab,#34C759_6%,var(--surface-2))] px-5 py-4"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2.5">
@@ -219,9 +212,9 @@ export function Experience() {
                 <p className="mt-1.5 font-mono text-[12px] tabular-nums text-fg-subtle">
                   Nov 2026 – now
                 </p>
-                <ul className="mb-4 mt-3 grid gap-2">
+                <ul className="mb-3 mt-2 grid gap-1.5">
                   {INTERN.backend.map((p) => (
-                    <li key={p} className="flex gap-3 text-[15px] leading-[1.55] text-fg">
+                    <li key={p} className="flex gap-3 text-[14px] leading-[1.5] text-fg">
                       <span
                         aria-hidden="true"
                         className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#34C759]"
@@ -230,14 +223,6 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex items-center gap-3 border-t border-line pt-4 text-[13px] text-fg-muted">
-                  <MessagesSquare
-                    aria-hidden="true"
-                    strokeWidth={1.75}
-                    className="h-4 w-4 text-fg-subtle"
-                  />
-                  Frontend experience helps me design APIs that are easy to use
-                </div>
               </section>
             </div>
           </article>
@@ -303,7 +288,7 @@ export function Experience() {
 
               <ul className="mt-3 grid gap-1.5">
                 {AWARD.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-[15px] leading-[1.55] text-fg">
+                  <li key={p} className="flex gap-3 text-[14px] leading-[1.5] text-fg">
                     <span
                       aria-hidden="true"
                       className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
