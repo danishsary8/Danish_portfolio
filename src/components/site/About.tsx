@@ -23,7 +23,7 @@ const INTERNSHIP_STEPS = [
   },
   {
     stage: "Backend",
-    detail: "Building server APIs and databases with the backend team",
+    detail: "Building APIs and databases with the backend team",
     period: "Nov 2026 – Present",
     active: true,
   },
