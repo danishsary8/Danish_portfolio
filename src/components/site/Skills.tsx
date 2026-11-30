@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Clock, MessagesSquare, Puzzle, Shuffle, Users, Waves, Zap } from "lucide-react";
+import { Clock, MessagesSquare, Puzzle, Shuffle, Users, ScanSearch, Zap } from "lucide-react";
 import { SKILL_GROUPS } from "@/content/portfolio";
 import { Reveal, SectionHeader } from "./Reveal";
 import { SkillIcon, themedSkillColor } from "./SkillIcon";
@@ -12,7 +12,7 @@ const SOFT_SKILLS = [
   { name: "Problem-solving", icon: Puzzle, hue: "#F59E0B" },
   { name: "Communication", icon: MessagesSquare, hue: "#EC4899" },
   { name: "Time management", icon: Clock, hue: "#8B5CF6" },
-  { name: "Flexibility", icon: Waves, hue: "#06B6D4" },
+  { name: "Attention to detail", icon: ScanSearch, hue: "#06B6D4" },
   { name: "Fast learner", icon: Zap, hue: "#22C55E" },
 ] as const;
 
@@ -24,7 +24,7 @@ const CORE = [
 ] as const;
 
 // Official full-colour logos (Devicon, MIT), same pinned source as the Hero and About.
-// Tools without a Devicon mark (REST APIs, SQL, Cloudinary) keep the brand-coloured icon.
+// Tools without a Devicon mark (REST APIs, SQL, Render, Neon) keep the brand-coloured icon.
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
 const LOGO: Record<string, string> = {
   JavaScript: "javascript/javascript-original",
@@ -51,9 +51,12 @@ const LOGO: Record<string, string> = {
   Docker: "docker/docker-original",
   Postman: "postman/postman-original",
   "VS Code": "vscode/vscode-original",
+  Vercel: "vercel/vercel-original",
+  Firebase: "firebase/firebase-original",
+  Cloudflare: "cloudflare/cloudflare-original",
 };
 // Black marks that need flipping to stay visible on the dark theme.
-const INVERT_IN_DARK = new Set(["Flask", "GitHub", "Next.js"]);
+const INVERT_IN_DARK = new Set(["Flask", "GitHub", "Next.js", "Vercel"]);
 
 /** Real logo when Devicon has one; the brand-coloured icon otherwise or if the image fails. */
 function Logo({ name, size }: { name: string; size: string }) {

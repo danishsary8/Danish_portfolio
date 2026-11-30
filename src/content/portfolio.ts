@@ -1519,11 +1519,11 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Databases",
-    skills: ["PostgreSQL", "Supabase", "Oracle"],
+    skills: ["PostgreSQL", "Supabase", "Neon", "Oracle"],
   },
   {
     title: "Tools & DevOps",
-    skills: ["Git", "GitHub", "Docker", "Postman", "Cloudinary", "VS Code"],
+    skills: ["Git", "GitHub", "Docker", "Postman", "Vercel", "Render", "Cloudflare", "Firebase"],
   },
   {
     title: "Also used",

@@ -389,7 +389,7 @@ function ComponentsSection() {
               users · books · orders · order_items
             </TabsContent>
             <TabsContent value="stack" className="font-mono text-[12.5px] text-fg-subtle">
-              Laravel · React · PostgreSQL · Cloudinary
+              Laravel · React · PostgreSQL · Vercel
             </TabsContent>
           </Tabs>
         </div>
