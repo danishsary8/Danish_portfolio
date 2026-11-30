@@ -18,7 +18,6 @@ import { Label } from "@/components/ui/label";
 import { VariableProximity } from "@/components/ui/VariableProximity";
 import { NAV_LINKS, PROFILE } from "@/content/portfolio";
 import { CV_HREF } from "@/lib/cv-link";
-import { useLocalTime } from "@/lib/use-local-time";
 import { Reveal, SECTION } from "./Reveal";
 
 const FOCUS =
@@ -304,7 +303,6 @@ function ContactForm() {
 }
 
 export function Contact() {
-  const time = useLocalTime(PROFILE.timezone);
   const hasCv = CV_HREF !== "#" && CV_HREF !== "";
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -333,20 +331,17 @@ export function Contact() {
           </Reveal>
         </div>
         <Reveal index={2} className="slide-from-right">
-          <div className="contact-card squircle [--r:22px] w-full max-w-[280px] sm:w-[264px] p-5">
-            <p className="inline-flex items-center gap-2 text-[13px] font-medium text-fg">
+          <div className="contact-card squircle [--r:22px] w-full max-w-[300px] sm:w-[280px] px-5 py-4">
+            <p className="inline-flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.01em] text-fg">
               <span
                 aria-hidden="true"
-                className="about-live-dot relative h-2 w-2 rounded-full bg-[#34C759]"
+                className="about-live-dot relative h-2.5 w-2.5 rounded-full bg-[#34C759]"
               />
               Available for full-time work
             </p>
-            <p className="mt-4 font-mono text-[34px] font-medium leading-none tabular-nums tracking-[-0.02em] text-fg">
-              {time ?? "--:--"}
-            </p>
-            <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-fg-subtle">
+            <p className="mt-2 flex items-center gap-1.5 text-[13px] text-fg-muted">
               <MapPin aria-hidden="true" strokeWidth={1.75} className="h-3.5 w-3.5" />
-              Phnom Penh · {PROFILE.timezoneLabel} (UTC+7)
+              Phnom Penh, Cambodia · {PROFILE.timezoneLabel} (UTC+7)
             </p>
           </div>
         </Reveal>
@@ -473,7 +468,7 @@ export function SiteFooter() {
             </a>
 
             <p className="mt-3.5 max-w-[42ch] text-[14.5px] leading-[1.6] text-fg-muted">
-              Junior Fullstack Web Developer and 4th-year Software Development student at Norton
+              Junior Full-Stack Web Developer and 4th-year Software Development student at Norton
               University. Building reliable web applications with clean code, secure Laravel REST
               APIs, and PostgreSQL.
             </p>

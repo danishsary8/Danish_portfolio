@@ -6,11 +6,15 @@ import { useTheme } from "@/lib/use-theme";
 import { PillNav } from "@/components/ui/PillNav";
 import { SlingButton } from "@/components/ui/SlingButton";
 import { MobileBottomNav } from "./MobileBottomNav";
+import { installAnchorScroll } from "@/lib/anchor-scroll";
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.href.slice(1));
 
 function useActiveSection() {
   const [active, setActive] = useState<string>("");
+
+  // Long in-page jumps skip most of the distance instantly, then glide (no slow trip through the deck).
+  useEffect(() => installAnchorScroll(), []);
 
   useEffect(() => {
     const allIds = ["home", ...SECTION_IDS];
