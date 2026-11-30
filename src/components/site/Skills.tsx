@@ -102,6 +102,7 @@ const SOURCE: Record<string, string> = {
   Flask: "Expert system",
   "Node.js": "Sport shop",
   "Next.js": "PitchKH",
+  Firebase: "Sign-in",
 };
 
 const group = (title: string) => SKILL_GROUPS.find((g) => g.title === title)!;
@@ -218,7 +219,7 @@ export function Skills() {
         <GroupCell title="Back-End" i={2} className="col-span-12 lg:col-span-4" />
         <GroupCell title="Databases" i={3} className="col-span-12 lg:col-span-3" />
         <GroupCell title="Tools & DevOps" i={4} className="col-span-12 lg:col-span-3" />
-        <Cell i={5} className="col-span-12 lg:col-span-5">
+        <Cell i={5} className="col-span-12 lg:col-span-4">
           <h3 className="text-[15px] font-medium tracking-[-0.01em] text-fg">Soft skills</h3>
           {/* div list (not ul/li): the Skills test counts one svg per tech skill li */}
           <div role="list" className="mt-3 flex flex-wrap gap-2">
@@ -243,7 +244,7 @@ export function Skills() {
         <GroupCell
           title="Also used"
           i={6}
-          className="col-span-12 lg:col-span-4"
+          className="col-span-12 lg:col-span-5"
           note="Learned at uni, used in projects."
         />
       </Reveal>

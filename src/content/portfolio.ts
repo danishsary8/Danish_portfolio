@@ -1523,11 +1523,11 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Tools & DevOps",
-    skills: ["Git", "GitHub", "Docker", "Postman", "Vercel", "Render", "Cloudflare", "Firebase"],
+    skills: ["Git", "GitHub", "Docker", "Postman", "Vercel", "Render", "Cloudflare"],
   },
   {
     title: "Also used",
-    skills: ["Python", "Java", "Flutter", "Flask", "Node.js", "Next.js"],
+    skills: ["Python", "Java", "Flutter", "Flask", "Node.js", "Next.js", "Firebase"],
   },
 ] as const;
 
