@@ -95,7 +95,7 @@ React 19 · TanStack Start + TanStack Router (file routes in `src/routes/`) · T
 ## Git and deploys
 
 - **Work directly on `main`** (owner request): no feature branches, no pull requests. When a change is done and verified (see the checklist above), commit and push to `main`.
-- The live site is Vercel project `danish-portfolio` (https://danish-portfolio-nine.vercel.app). It redeploys automatically on every push to `main`, in about 30 seconds.
+- The live site is Vercel project `danish-portfolio` (https://sarydanish.vercel.app (old address danish-portfolio-nine.vercel.app still works)). It redeploys automatically on every push to `main`, in about 30 seconds.
 - The repo was created from Lovable. Never force-push, rebase, amend or squash pushed commits. The Lovable project is currently not syncing from this repo, so its preview is stale.
 - Keep `index.html` out of the repo root: Nitro would use it as the renderer template and Vercel would serve an empty page.
 
