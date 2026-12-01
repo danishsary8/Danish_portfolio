@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Award, Check, FileText, Github, Sparkles } from "lucide-react";
 import {
   Dialog,
@@ -63,13 +63,47 @@ function ProjectVisual({ project, onOpen }: { project: Project; onOpen?: (p: Pro
   );
 }
 
+/** Phones only: "2 / 7" plus dots under the swipe row; tap a dot to jump. */
+function MobilePager({
+  count,
+  index,
+  onGo,
+}: {
+  count: number;
+  index: number;
+  onGo: (i: number) => void;
+}) {
+  return (
+    <div className="mt-4 flex items-center justify-between lg:hidden">
+      <p className="font-mono text-[12.5px] tabular-nums text-fg-muted">
+        {index + 1} / {count} <span className="text-fg-subtle">· swipe for more</span>
+      </p>
+      <div className="flex items-center gap-1.5">
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Show project ${i + 1}`}
+            onClick={() => onGo(i)}
+            className="grid h-6 w-4 place-items-center"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-colors duration-200 ${i === index ? "w-4 bg-fg" : "w-1.5 bg-fg-subtle/40"}`}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function StackChips({ stack }: { stack: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label="Built with">
-      {stack.map((s) => (
+      {stack.map((s, i) => (
         <li
           key={s}
-          className="squircle [--r:8px] inline-flex h-7 items-center gap-1.5 border border-[var(--line-strong)] bg-surface-1 px-2.5 text-[12.5px] font-medium text-fg transition-colors duration-150 hover:border-[color-mix(in_oklab,var(--chip)_35%,var(--line-strong))] hover:text-fg"
+          className={`${i >= 4 ? "max-lg:hidden " : ""}squircle [--r:8px] inline-flex h-7 items-center gap-1.5 border border-[var(--line-strong)] bg-surface-1 px-2.5 text-[12.5px] font-medium text-fg transition-colors duration-150 hover:border-[color-mix(in_oklab,var(--chip)_35%,var(--line-strong))] hover:text-fg`}
           style={{ "--chip": themedSkillColor(s) } as CSSProperties}
         >
           {hasSkillIcon(s) ? (
@@ -78,13 +112,18 @@ function StackChips({ stack }: { stack: string[] }) {
           {s}
         </li>
       ))}
+      {stack.length > 4 ? (
+        <li className="squircle [--r:8px] inline-flex h-7 items-center px-2.5 text-[12.5px] font-medium text-fg-muted lg:hidden">
+          +{stack.length - 4} more
+        </li>
+      ) : null}
     </ul>
   );
 }
 
 function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 max-lg:grid max-lg:w-full max-lg:grid-cols-2">
       <a
         href={project.liveUrl}
         target="_blank"
@@ -94,7 +133,7 @@ function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) =
             ? `${project.title} source on GitHub`
             : `Visit ${project.title} (live site)`
         }
-        className={`btn-apple btn-apple-secondary group/live inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
+        className={`btn-apple btn-apple-secondary group/live inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
       >
         {project.notLive ? "GitHub" : "Live site"}
         <ArrowUpRight
@@ -107,7 +146,7 @@ function Actions({ project, onOpen }: { project: Project; onOpen: (p: Project) =
         type="button"
         onClick={() => onOpen(project)}
         aria-label={`${project.title}: view details`}
-        className={`btn-apple btn-apple-primary group/details inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
+        className={`btn-apple btn-apple-primary group/details inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold ${FOCUS}`}
       >
         View details
         <ArrowRight
@@ -126,7 +165,9 @@ function ProjectTitle({ project, size }: { project: Project; size: "lg" | "md" }
       <p className="text-[14.5px] font-medium text-fg-muted">{project.kind}</p>
       <h3
         className={`mt-2 flex flex-wrap items-center gap-3 font-semibold tracking-[-0.03em] text-fg ${
-          size === "lg" ? "text-[30px] leading-[1.1] lg:text-[34px]" : "text-[24px] leading-[1.15]"
+          size === "lg"
+            ? "text-[26px] leading-[1.1] sm:text-[30px] lg:text-[34px]"
+            : "text-[24px] leading-[1.15]"
         }`}
       >
         {project.title}
@@ -185,31 +226,34 @@ function DeckCard({
   (cardStyle as Record<string, string>)["--card-h"] =
     `min(640px, calc(100dvh - ${104 + index * 18 + 24}px))`;
   return (
-    <li className={`lg:sticky ${last ? "" : "pb-10 lg:pb-[48vh]"}`} style={slotStyle}>
+    <li
+      className={`max-lg:w-[86%] max-lg:max-w-[420px] max-lg:shrink-0 max-lg:snap-center lg:sticky ${last ? "" : "lg:pb-[48vh]"}`}
+      style={slotStyle}
+    >
       <article
-        className={`${last ? "" : "deck-card"} ${buries ? "deck-buries" : ""} group project-card tactile frame-float squircle [--r:28px] bg-surface-2 p-5 sm:p-7 lg:flex lg:h-[var(--card-h)] lg:items-center lg:p-9`}
+        className={`${last ? "" : "deck-card"} ${buries ? "deck-buries" : ""} group project-card tactile frame-float squircle [--r:28px] bg-surface-2 p-4 sm:p-7 max-lg:h-full lg:flex lg:h-[var(--card-h)] lg:items-center lg:p-9`}
         style={cardStyle}
       >
         <span aria-hidden="true" className="project-card-line" />
-        <Reveal className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        <Reveal className="grid w-full items-center gap-5 sm:gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
           <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
             <ProjectVisual project={project} onOpen={onOpen} />
           </div>
           <div className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>
             <ProjectTitle project={project} size="lg" />
             {project.ai ? (
-              <p className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3 py-1.5 text-[14px] font-semibold text-[#6d4fd6] dark:text-[#b9a6ff]">
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-2.5 py-1 text-[12.5px] leading-snug font-semibold sm:mt-4 sm:px-3 sm:py-1.5 sm:text-[14px] text-[#6d4fd6] dark:text-[#b9a6ff]">
                 <Sparkles aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
                 {project.ai}
               </p>
             ) : null}
-            <p className="mt-4 text-pretty text-[16.5px] leading-[1.65] text-fg/85">
+            <p className="mt-3 text-pretty text-[15px] leading-[1.6] text-fg/85 max-lg:line-clamp-3 sm:mt-4 sm:text-[16.5px] sm:leading-[1.65]">
               {project.summary}
             </p>
-            <div className="mt-6">
+            <div className="mt-4 sm:mt-6">
               <StackChips stack={project.stack} />
             </div>
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 sm:mt-7 sm:gap-4">
               <Actions project={project} onOpen={onOpen} />
               <span className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-fg-muted">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
@@ -335,6 +379,26 @@ function ProjectDetails({ project }: { project: Project }) {
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  // Phones: which card of the swipe row is in view.
+  const listRef = useRef<HTMLOListElement>(null);
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      const first = el.children[0] as HTMLElement | undefined;
+      if (!first) return;
+      const step = first.offsetWidth + 12;
+      setSlide(Math.max(0, Math.min(ORDER.length - 1, Math.round(el.scrollLeft / step))));
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+  const goTo = (i: number) => {
+    const el = listRef.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (el && card) el.scrollTo({ left: card.offsetLeft - 20, behavior: "smooth" });
+  };
   const [dialogOpen, setDialogOpen] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -354,9 +418,11 @@ export function Projects() {
         lede="Products I designed, built and shipped, from full e-commerce platforms to an award-winning clinical assistant."
       />
 
+      {/* Phones: a swipeable row of cards (own layout); desktop: the pinned deck. */}
       <ol
+        ref={listRef}
         aria-label="Projects"
-        className="lg:after:block lg:after:h-[34vh] lg:after:content-['']"
+        className="scrollbar-none max-lg:-mx-5 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:items-stretch max-lg:gap-3 max-lg:overflow-x-auto max-lg:scroll-px-5 max-lg:px-5 max-lg:pb-3 max-lg:pt-1 lg:after:block lg:after:h-[34vh] lg:after:content-['']"
         style={
           {
             timelineScope: ORDER.slice(0, -1)
@@ -376,6 +442,7 @@ export function Projects() {
           />
         ))}
       </ol>
+      <MobilePager count={ORDER.length} index={slide} onGo={goTo} />
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent

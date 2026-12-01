@@ -117,7 +117,7 @@ export function Hero() {
                 height={40}
                 className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover object-[50%_45%] ring-1 ring-[var(--edge)] lg:hidden"
               />
-              <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-[14px] sm:rounded-full min-h-7 py-1 px-3 text-[11px] sm:text-[12px] leading-none select-none">
+              <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none">
                 <span className="inline-flex items-center gap-2">
                   <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
                     <span className="absolute inset-0 rounded-full bg-gold opacity-60 motion-safe:animate-ping motion-safe:[animation-duration:2.6s] motion-safe:[animation-iteration-count:3]" />
@@ -128,7 +128,7 @@ export function Hero() {
                 <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
                 <span className="font-medium text-fg-muted">{PROFILE.location.split(",")[0]}</span>
                 <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
-                <span className="inline-flex items-center gap-1.5 text-fg-muted">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-fg-muted">
                   <SplitFlapText
                     text={time ?? "--:--:--"}
                     padTo={8}
@@ -181,7 +181,7 @@ export function Hero() {
             </h1>
 
             {/* Role & Academic degree subtitle */}
-            <div className="enter mt-3 sm:mt-4" style={step(2)}>
+            <div className="enter mt-4 sm:mt-4" style={step(2)}>
               <p className="text-[20px] sm:text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
                 Junior Full-Stack Web Developer
               </p>
@@ -198,7 +198,7 @@ export function Hero() {
             </div>
 
             {/* Pitch: fluid editorial typography with balanced optical ragging */}
-            <div className="enter mt-3.5 sm:mt-4.5 max-w-[32em] lg:max-w-[38em]" style={step(3)}>
+            <div className="enter mt-5 sm:mt-4.5 max-w-[32em] lg:max-w-[38em]" style={step(3)}>
               <p className="text-[16px] sm:text-[19px] font-medium leading-[1.45] tracking-[-0.015em] text-fg text-balance">
                 Hands-on experience building reliable{" "}
                 <span className="whitespace-nowrap font-semibold">full-stack</span> web apps that
@@ -209,7 +209,7 @@ export function Hero() {
 
             {/* CTAs as physical keys */}
             <div
-              className="enter mt-5 sm:mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
+              className="enter mt-7 sm:mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
               style={step(4)}
             >
               <a
@@ -275,7 +275,7 @@ export function Hero() {
             </div>
 
             {/* Core stack: React Bits LogoLoop of brand chips */}
-            <div className="enter mt-7 sm:mt-8 max-w-[560px]" style={step(5.5)}>
+            <div className="enter mt-9 sm:mt-8 max-w-[560px]" style={step(5.5)}>
               <div className="flex items-center gap-2 text-[13px] font-medium text-fg-subtle">
                 <span>Core stack</span>
                 <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
