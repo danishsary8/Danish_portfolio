@@ -158,14 +158,16 @@ function loadSession() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed?.messages) || parsed.messages.length === 0) return null;
-    const ok = parsed.messages.filter(
-      (m) =>
-        m &&
-        !m.streaming &&
-        typeof m.text === "string" &&
-        m.text &&
-        (m.sender === "user" || m.sender === "bot"),
-    );
+    const ok = parsed.messages
+      .filter(
+        (m) =>
+          m &&
+          !m.streaming &&
+          typeof m.text === "string" &&
+          m.text &&
+          (m.sender === "user" || m.sender === "bot"),
+      )
+      .map((m) => (m.kind === "welcome" ? { ...m, text: JARVIS_WELCOME } : m));
     return ok.length ? ok : null;
   } catch {
     return null;
@@ -609,7 +611,7 @@ export function JarvisChat({ open, onClose, triggerRef, avatar, onBusyChange, on
           {
             id: botId,
             sender: "bot",
-            text: "Something went wrong on my side. Please try again, or reach Danish directly on Telegram @sarydanish.",
+            text: "Sorry about that! 😅 Something hiccuped on my side — please try again, or message Danish directly on Telegram @sarydanish.",
             time,
             source: "local",
             followUps: [

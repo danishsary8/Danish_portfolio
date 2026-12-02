@@ -259,6 +259,57 @@ export function detectLanguage(text) {
   return "";
 }
 
+const BRIEF_RE =
+  /\b(short|shorter|brief|briefly|tldr|tl;dr|quick|quickly|1 sentence|one sentence|two sentences|2 sentences|in short|concise|summarize|summary|just tell me)\b|ខ្លី|សង្ខេប|简短|简单说/i;
+const DETAILED_RE =
+  /\b(detail|details|detailed|in depth|in-depth|deep dive|elaborate|explain more|full story|more info|tell me everything|thorough)\b|លម្អិត|详细/i;
+const BULLETS_RE = /\b(bullet|bullets|bullet points|list|key points)\b|ជាចំណុច/i;
+const COMPARE_RE = /\b(compare|comparison|vs\.?|versus|difference between|differences)\b|ប្រៀបធៀប|对比/i;
+
+/**
+ * Listens to how the visitor wants Jarvis to respond (length and format).
+ * Latest message wins; otherwise remembers a preference from the last 2 user turns.
+ * @returns {{ length: "brief"|"normal"|"detailed", format: "bullets"|"compare"|"auto" }}
+ */
+export function detectResponseStyle(history, userText) {
+  const recentUsers = [
+    userText,
+    ...(history || [])
+      .filter((m) => m?.sender === "user")
+      .slice(-2)
+      .reverse()
+      .map((m) => m.text),
+  ];
+
+  let length = "normal";
+  for (const msg of recentUsers) {
+    if (BRIEF_RE.test(msg)) {
+      length = "brief";
+      break;
+    }
+    if (DETAILED_RE.test(msg)) {
+      length = "detailed";
+      break;
+    }
+  }
+
+  let format = "auto";
+  if (COMPARE_RE.test(userText)) format = "compare";
+  else if (BULLETS_RE.test(userText)) format = "bullets";
+
+  return { length, format };
+}
+
+/** Cleans up accidental model formatting quirks (extra blank lines, leading "Jarvis:" prefix). */
+export function cleanReplyText(text) {
+  return String(text || "")
+    .replace(/^\s*(?:\*{0,2})jarvis(?:\*{0,2})\s*:\s*/i, "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .trim();
+}
+
 const MODE_HINT = {
   technical: "technical (clear, concise, accurate tools and real details — 2 to 4 short sentences)",
   recruiter: "recruiter or hiring (polite, crisp, evidence-led — 2 to 4 short sentences, give the next step)",
@@ -309,7 +360,7 @@ function pickOne(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-function siteSignal({ mode, isFirstReply, language, edges }) {
+function siteSignal({ mode, style, isFirstReply, language, edges }) {
   const today = new Date().toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
@@ -319,11 +370,25 @@ function siteSignal({ mode, isFirstReply, language, edges }) {
   const lang = language
     ? `The visitor's latest message is in ${language}: write the whole reply and the chips line in ${language}.`
     : "Reply in the language of the visitor's latest message.";
+  const lengthRule =
+    style?.length === "brief"
+      ? "The visitor asked for a very short reply: answer in 1–2 crisp sentences max (under 35 words)."
+      : style?.length === "detailed"
+        ? "The visitor asked for more detail: give a clear, well-structured answer with short paragraphs or crisp bullets — still easy to scan."
+        : "Keep the reply fairly short, meaningful and readable: 2–3 short sentences or 3–4 crisp bullets (around 35–75 words).";
+  const formatRule =
+    style?.format === "bullets"
+      ? "Format this reply as clean, scannable bullet points."
+      : style?.format === "compare"
+        ? "Compare the items clearly side by side using concise bullets so the differences stand out."
+        : null;
   const lines = [
     "# SITE SIGNAL (auto-generated for this request)",
     `- Today in Phnom Penh: ${today}.`,
     `- ${lang}`,
     `- Likely visitor mode: ${MODE_HINT[mode] ?? MODE_HINT.unclear}. Treat it as a hint; the visitor's words win.`,
+    `- Length preference: ${lengthRule}`,
+    ...(formatRule ? [`- Format preference: ${formatRule}`] : []),
     `- ${isFirstReply ? "This is the visitor's first question. The site's welcome message already introduced you, so do not introduce yourself again; answer it directly." : "The conversation is under way; continue it naturally and never re-introduce yourself."}`,
   ];
   lines.push(
@@ -388,23 +453,32 @@ export function visibleText(raw) {
   return s.replace(CHIPS_PARTIAL_TAIL, "").trimEnd();
 }
 
-/** Splits a finished reply into its visible text and the chips Gemini proposed. */
+/** Splits a finished reply into its visible text and the deduplicated chips Gemini proposed. */
 export function splitChips(raw) {
   const s = String(raw || "");
   const m = CHIPS_MARKER.exec(s);
-  if (!m) return { text: s.trim(), chips: [] };
+  if (!m) return { text: cleanReplyText(s), chips: [] };
   const line = s.slice(m.index + m[0].length).split(/\r?\n/)[0] ?? "";
-  const chips = line
-    .split("|")
-    .map((c) =>
-      c
-        .replace(/^[\s\-*•\d.)"'“”]+/, "")
-        .replace(/["'“”\s]+$/, "")
-        .replace(/\p{Extended_Pictographic}\uFE0F?/gu, "")
-        .trim(),
-    )
-    .filter((c) => c.length >= 3 && c.length <= 90 && !/\[\[|https?:\/\//i.test(c));
-  return { text: s.slice(0, m.index).trim(), chips };
+  const seen = new Set();
+  const chips = [];
+  for (const part of line.split("|")) {
+    const cleaned = part
+      .replace(/^[\s\-*•\d.)"'“”]+/, "")
+      .replace(/["'“”\s]+$/, "")
+      .replace(/\p{Extended_Pictographic}\uFE0F?/gu, "")
+      .trim();
+    const key = cleaned.toLowerCase().replace(/[?!.]+$/g, "");
+    if (
+      cleaned.length >= 3 &&
+      cleaned.length <= 90 &&
+      !/\[\[|https?:\/\//i.test(cleaned) &&
+      !seen.has(key)
+    ) {
+      seen.add(key);
+      chips.push(cleaned);
+    }
+  }
+  return { text: cleanReplyText(s.slice(0, m.index)), chips };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -445,7 +519,16 @@ export function parseSseEvent(block) {
  * `firstTokenMs` bounds the wait for the first piece; after that STREAM_IDLE_MS applies.
  * If the stream stalls or drops after text arrived, it ends quietly (the text is kept).
  */
-async function* geminiPieces({ model, contents, system, key, signal, firstTokenMs, noThinking }) {
+async function* geminiPieces({
+  model,
+  contents,
+  system,
+  key,
+  signal,
+  firstTokenMs,
+  noThinking,
+  maxOutputTokens = 440,
+}) {
   const controller = new AbortController();
   let timer = null;
   let timedOut = false;
@@ -464,8 +547,8 @@ async function* geminiPieces({ model, contents, system, key, signal, firstTokenM
     else signal.addEventListener("abort", onOuterAbort, { once: true });
   }
 
-  // Balanced temperature and compact token cap: fresh, polite and concise replies.
-  const generation_config = { temperature: 0.75, topP: 0.9, maxOutputTokens: 500 };
+  // Balanced temperature and adaptive token cap: fresh, polite and concise replies.
+  const generation_config = { temperature: 0.75, topP: 0.9, maxOutputTokens };
   const thinking = noThinking ? undefined : thinkingFor(model);
   if (thinking) generation_config.thinkingConfig = thinking;
 
@@ -724,7 +807,7 @@ export function shouldShowContactCard({ topic, userText, replyText }) {
   return (
     CONTACT_TOPICS.has(topic) ||
     CONTACT_INTENT.test(userText || "") ||
-    /@sarydanish|danishsary4@gmail\.com/i.test(replyText || "")
+    /@sarydanish|danishsary4@gmail\.com|linkedin\.com\/in\/sarydanish/i.test(replyText || "")
   );
 }
 
@@ -768,6 +851,9 @@ export async function* streamJarvisResponse(history = [], onChunk, { signal } = 
   const question = sanitizeInput(lastUser >= 0 ? all[lastUser].text : "");
   const prior = lastUser >= 0 ? all.slice(0, lastUser) : all;
   const mode = detectVisitorMode(prior, question);
+  const style = detectResponseStyle(prior, question);
+  const maxOutputTokens =
+    style.length === "brief" ? 260 : style.length === "detailed" ? 750 : 440;
 
   let shown = "";
   const emit = (text, source) => {
@@ -806,6 +892,7 @@ export async function* streamJarvisResponse(history = [], onChunk, { signal } = 
       {
         text: siteSignal({
           mode,
+          style,
           isFirstReply: !prior.some((m) => m?.sender === "user"),
           language: detectLanguage(question),
           edges: previousReplyEdges(prior),
@@ -835,6 +922,7 @@ export async function* streamJarvisResponse(history = [], onChunk, { signal } = 
               signal,
               firstTokenMs,
               noThinking,
+              maxOutputTokens,
             })) {
               raw += piece;
               const visible = visibleText(raw);

@@ -19,8 +19,10 @@ const INLINE_RE = new RegExp(
     "([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,})", // 5 email
     "(@sarydanish\\b)", // 6 telegram handle
     "((?:www\\.)?github\\.com\\/danishsary8\\b)", // 7 github (no scheme)
-    "(\\b0\\d{2}[ -]?\\d{3}[ -]?\\d{3}\\b)", // 8 phone
-    "(\\*[^*\\s][^*\\n]*?\\*)", // 9 italic
+    "((?:www\\.)?linkedin\\.com\\/in\\/sarydanish\\/?)", // 8 linkedin (no scheme)
+    "((?:www\\.)?facebook\\.com\\/danish\\.sary\\.5\\/?)", // 9 facebook (no scheme)
+    "(\\b0\\d{2}[ -]?\\d{3}[ -]?\\d{3}\\b)", // 10 phone
+    "(\\*[^*\\s][^*\\n]*?\\*)", // 11 italic
   ].join("|"),
   "g",
 );
@@ -92,7 +94,7 @@ export function renderInline(text, keyPrefix = "i", animate = false) {
     if (m.index > last) pushText(text.slice(last, m.index));
     const key = `${keyPrefix}-${n++}`;
     const before = out.length;
-    const [token, code, bold, mdLink, url, email, tg, gh, phone, italic] = m;
+    const [token, code, bold, mdLink, url, email, tg, gh, li, fb, phone, italic] = m;
 
     if (code) {
       out.push(
@@ -187,6 +189,28 @@ export function renderInline(text, keyPrefix = "i", animate = false) {
           label="Danish on GitHub"
         >
           github.com/danishsary8
+        </Badge>,
+      );
+    } else if (li) {
+      out.push(
+        <Badge
+          key={key}
+          href="https://www.linkedin.com/in/sarydanish/"
+          icon={ExternalLink}
+          label="Danish on LinkedIn"
+        >
+          linkedin.com/in/sarydanish
+        </Badge>,
+      );
+    } else if (fb) {
+      out.push(
+        <Badge
+          key={key}
+          href="https://www.facebook.com/danish.sary.5"
+          icon={ExternalLink}
+          label="Danish on Facebook"
+        >
+          facebook.com/danish.sary.5
         </Badge>,
       );
     } else if (phone) {
@@ -345,7 +369,7 @@ export function stabilizeStreaming(text) {
     return head;
   }
   // Contact details, URLs and handles become badges only once complete: hold back the last token.
-  tail = tail.replace(/(^|\s)(?:https?:|www\.|github\.|@|\S*@|0\d)\S*$/, "$1");
+  tail = tail.replace(/(^|\s)(?:https?:|www\.|github\.|linkedin\.|facebook\.|@|\S*@|0\d)\S*$/, "$1");
   // A link whose label or URL is still arriving: show the label as plain text.
   tail = tail.replace(/\[([^\]\n]*)\]\([^)\s]*$/, "$1").replace(/\[([^\]\n]*)$/, "$1");
   // Unclosed bold, code or italic: close it for now, so the text is styled from its first word

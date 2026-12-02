@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import {
   buildContents,
+  cleanReplyText,
+  detectResponseStyle,
   detectVisitorMode,
   findInstantAnswer,
   findLocalAnswer,
@@ -157,11 +159,24 @@ describe("Jarvis knowledge", () => {
     }
     expect(JARVIS_SYSTEM_PROMPT).toMatch(/currently seven projects/);
     expect(JARVIS_SYSTEM_PROMPT).not.toMatch(/undefined|\[object Object\]/);
+    expect(JARVIS_SYSTEM_PROMPT).not.toMatch(/cloudinary|bookly\.site|weekend internship/i);
     expect(PLAYBOOK_SIZE).toBeGreaterThanOrEqual(60);
     expect(LOCAL_FALLBACK_QA.length).toBeGreaterThanOrEqual(30);
+    const seenIds = new Set<string>();
     for (const e of LOCAL_FALLBACK_QA) {
+      expect(seenIds.has(e.id), `duplicate id ${e.id}`).toBe(false);
+      seenIds.add(e.id);
+      const seenKw = new Set<string>();
+      for (const kw of e.keywords) {
+        const lk = kw.toLowerCase();
+        expect(seenKw.has(lk), `duplicate keyword "${lk}" in ${e.id}`).toBe(false);
+        seenKw.add(lk);
+      }
       expect((FOLLOW_UP_SUGGESTIONS as Record<string, string[]>)[e.topic], e.topic).toBeTruthy();
-      for (const a of [e.answer].flat()) expect(a).not.toMatch(/undefined/);
+      for (const a of [e.answer].flat()) {
+        expect(a).not.toMatch(/undefined/);
+        expect(a).not.toMatch(/cloudinary|bookly\.site|weekend internship/i);
+      }
     }
   });
 
@@ -343,6 +358,33 @@ describe("Jarvis helpers", () => {
     }
   });
 
+  it("listens to visitor response-style preferences and cleans replies", () => {
+    expect(detectResponseStyle([], "Tell me about Bookly in 1 sentence")).toEqual({
+      length: "brief",
+      format: "auto",
+    });
+    expect(detectResponseStyle([], "Compare Bookly vs Sport Heaven in detail")).toEqual({
+      length: "detailed",
+      format: "compare",
+    });
+    expect(detectResponseStyle([], "List his skills as bullet points")).toEqual({
+      length: "normal",
+      format: "bullets",
+    });
+    expect(
+      detectResponseStyle(
+        [{ sender: "user", text: "Please keep answers short" }],
+        "What is Loomora?",
+      ),
+    ).toEqual({ length: "brief", format: "auto" });
+    expect(cleanReplyText("Jarvis: Hello!\n\n\nWorld.   ")).toBe("Hello!\n\nWorld.");
+    expect(splitChips("Hi\n[[chips]] One? | one? | Two? | Three?").chips).toEqual([
+      "One?",
+      "Two?",
+      "Three?",
+    ]);
+  });
+
   it("parses SSE events and the chips line", () => {
     expect(parseSseEvent('data: {"a":1}')).toEqual({ a: 1 });
     expect(parseSseEvent("data: [DONE]")).toBeNull();
@@ -409,7 +451,7 @@ describe("Jarvis markdown", () => {
       "- one",
       "1. first",
       "",
-      "Mail danishsary4@gmail.com, Telegram @sarydanish, github.com/danishsary8, call 087 680 999. [x](javascript:alert(1))",
+      "Mail danishsary4@gmail.com, Telegram @sarydanish, github.com/danishsary8, linkedin.com/in/sarydanish, call 087 680 999. [x](javascript:alert(1))",
     ].join("\n");
     const { container } = render(<JarvisMarkdown text={md} />);
     expect(container.querySelector("blockquote")?.textContent).toBe("A short quote");
@@ -420,6 +462,7 @@ describe("Jarvis markdown", () => {
       "mailto:danishsary4@gmail.com",
       "https://t.me/sarydanish",
       "https://github.com/danishsary8",
+      "https://www.linkedin.com/in/sarydanish/",
       "tel:087680999",
     ]);
   });

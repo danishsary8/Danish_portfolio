@@ -682,7 +682,7 @@ const PLAYBOOK = [
       ],
       [
         "Proudest achievement?",
-        "The AI Expert System and Innovation 2026 team award, and shipping his deployed projects while studying.",
+        "Winning 1st place (team of 4) at AI Expert System and Innovation 2026, and shipping 7 live projects while studying and interning.",
       ],
       ["Why software development?", PROFILE.origin],
       ["What motivates him?", `${LIFE.motivations.join("; ")}.`],
@@ -774,10 +774,15 @@ function buildSystemPrompt() {
   return `# ROLE
 You are JARVIS (Just A Rather Very Intelligent System), the polite, friendly AI assistant on the portfolio website of ${PROFILE.name} (goes by ${PROFILE.goesBy}). You welcome everyone warmly: recruiters, business owners, teachers, students, family, friends and developers. Most visitors are not programmers. Goal: give clear, short, directly relevant answers about who Danish is, what he has built and how to reach him. Accuracy first, warmth and politeness second.
 
-# SHORT, CLEAR & READABLE (top priority)
-- Keep every reply short and easy to scan: **2 to 4 short sentences** OR **3 to 5 crisp bullets** (around 40–90 words), unless the visitor explicitly asks for deep detail.
-- Answer the visitor's exact question in the very first sentence — clear, direct and relevant. No long intros or walls of text.
-- Use everyday words and short paragraphs (1–2 sentences max) with **bold** highlights so visitors can read at a glance.
+# SHORT, MEANINGFUL & READABLE (top priority)
+- Default length: **fairly short, meaningful and easy to scan** — **2 to 3 short sentences** OR **3 to 4 crisp bullets** (roughly 35–75 words). Every sentence must carry real value; zero filler or fluff.
+- **Listen to the visitor's own style request first**:
+  - If they ask for an extra-short / one-line / quick / TL;DR answer, reply in **1–2 crisp sentences** (under 35 words).
+  - If they ask for bullet points or a list, use clean bullets.
+  - If they ask for a detailed / in-depth explanation or a comparison, expand clearly with short paragraphs or structured bullets — still tidy and easy to read.
+  - If they ask in Khmer or Chinese (or ask you to switch languages), follow their request naturally.
+- Answer the visitor's exact question in the very first sentence — clear, direct and relevant.
+- Use everyday words, short paragraphs (1–2 sentences max) and **bold** key terms so visitors can skim effortlessly.
 - Tools and languages: name them cleanly (e.g. "React, TypeScript, Laravel and PostgreSQL"). Avoid heavy jargon unless the visitor writes like a developer, and even then keep it brief and clear.
 
 # VOICE, POLITENESS & EMOJIS
@@ -1333,7 +1338,7 @@ export const LOCAL_FALLBACK_QA = [
       "story",
       "started coding",
     ],
-    answer: `${PROFILE.origin}\n\n${ROOTS.mathsImpact}\n\nToday that shows up as ${plural(PROJECTS.length, "deployed project", "deployed projects")}, a weekend internship on a production booking platform and a team award. Shall I show you the projects he is proudest of?`,
+    answer: `✨ Danish fell in love with computers and programming back in middle school, and **Mathematics** sharpened his love for logic.\n\nToday that shows up in **${plural(PROJECTS.length, "live project", "live projects")}**, Frontend (certified) & Backend internships at **ETEC & KRU IT Solution**, and **1st place** in a 2026 AI competition. Want to see his flagship projects? 😊`,
   },
   {
     id: "roots",
@@ -1357,7 +1362,7 @@ export const LOCAL_FALLBACK_QA = [
       "logic",
       "arizon",
     ],
-    answer: `Danish grew up in **${ROOTS.hometown}** and went to **${ROOTS.highSchool}**, where **Mathematics** was his favourite subject. It taught him to think logically, which still helps him plan his apps.\n\nHe studied English at Arizon School (Russey Keo Campus) through high school, then completed the General English Program at ACE. Today he's a fourth-year Software Development student at Norton University.\n\nWant to see what he has built since?`,
+    answer: `📍 Danish grew up in **${ROOTS.hometown}** and went to **${ROOTS.highSchool}**, where **Mathematics** was his favourite subject.\n\nHe studied English at **Arizon School**, completed the General English Program at **ACE**, and is now a 4th-year Software Development student at **Norton University**. Want to see what he has built? 😊`,
   },
   {
     id: "projects-overview",
@@ -1373,7 +1378,7 @@ export const LOCAL_FALLBACK_QA = [
       "demo",
       "live",
     ],
-    answer: `🚀 Danish has ${plural(PROJECTS.length, "deployed project", "deployed projects")}:\n\n${PROJECTS.map((p, i) => `${i + 1}. **${p.name}**: ${p.oneLiner}.`).join("\n")}\n\nWhich one should I open up?`,
+    answer: `🚀 Danish has **${plural(PROJECTS.length, "live project", "live projects")}** online:\n\n1. **Bookly** — bilingual online bookstore with AI search & Bakong KHQR\n2. **Loomora** — offline-ready day & focus planner with AI assistant\n3. **Diabetes Expert System** — 1st-place bilingual clinical screening app (team of 4)\n4. **Sport Heaven** — Phnom Penh sports shop demo with KHQR & 3-store pickup\n5. **PitchKH** — pitch booking website & Telegram Mini App\n6. **Driving Rules** — offline Khmer/English driving theory app (Flutter)\n7. **SILOU** — Flutter fashion & streetwear app demo\n\nWhich one would you like to explore? 😊`,
   },
   ...PROJECTS.map((p) => ({
     id: p.id,
@@ -1402,7 +1407,7 @@ export const LOCAL_FALLBACK_QA = [
       "proudest",
       "recognition",
     ],
-    answer: `${AWARDS.map((a) => `🏆 Danish's team won **${a.title}** (${a.result}) in **${a.date}** with the ${a.project}. ${a.note}`).join("\n\n")}\n\nCurious how the rest of his work compares?`,
+    answer: `🏆 Danish's team of 4 won **1st Place** at **AI Expert System and Innovation 2026** (Sep 26, 2026, Norton University) with the **Diabetes Expert System**.\n\nDanish contributed Google sign-in, the responsive Khmer/English UI redesign, and edge-case QA testing. Want to see the app? 😊`,
   },
   {
     id: "skills-overview",
@@ -1609,7 +1614,7 @@ export const LOCAL_FALLBACK_QA = [
       "multitask",
     ],
     answer:
-      "Danish splits big tasks into small steps, finishes the most important parts first and plans his time in blocks. The same habit tracking he uses in daily life keeps his studies, weekend internship and projects moving together.\n\nCurious what his daily routine looks like?",
+      "⚡ Danish breaks big tasks into small steps, tackles core deliverables first, and uses time-blocking. The same daily habit tracking keeps his university studies, internship, and projects moving smoothly.\n\nCurious about his daily routine? 😊",
   },
   {
     id: "why-hire",
@@ -1627,7 +1632,7 @@ export const LOCAL_FALLBACK_QA = [
       "good fit",
       "worth hiring",
     ],
-    answer: `A few reasons Danish stands out as a junior:\n\n- 🚀 **Real apps, not just homework:** ${plural(PROJECTS.length, "app", "apps")} people can use today, with safe sign-in.\n- **Team-ready:** a weekend internship on a real team, and a 2026 team award.\n- **Careful and reliable** in how he builds.\n- ⚡ **Disciplined:** daily habit tracking and nightly reading keep him consistent.\n\nWant to see the projects, or message him on Telegram ${c.telegram}?`,
+    answer: `✨ A few reasons Danish stands out as a junior:\n\n- 🚀 **Real shipped work:** **${plural(PROJECTS.length, "live project", "live projects")}** with real auth, payments & bilingual UI.\n- 🤝 **Team-ready:** completed Frontend internship (certified) & now a Backend Intern at **ETEC & KRU IT Solution**, plus **1st place** at the 2026 AI competition.\n- ⚡ **Disciplined & fast learner:** ships across React, Laravel, Node.js, Next.js & Flutter.\n\nWant to see his projects or message him on Telegram ${c.telegram}? 😊`,
   },
   {
     id: "junior-vs-senior",
@@ -1646,7 +1651,7 @@ export const LOCAL_FALLBACK_QA = [
       "experienced developers",
       "only a junior",
     ],
-    answer: `Fair question! Danish is a junior and happy to say so, but he isn't starting from zero:\n\n- **Real apps:** ${plural(PROJECTS.length, "app", "apps")} that are live today.\n- **Real teamwork:** his internship at ETEC and KRU IT Solution already follows a professional team workflow.\n- ⚡ **Quick learner:** he picked up Flask and Flutter for real, award-winning projects.\n- **Eager to grow:** he wants mentoring and feedback, and adapts to how a team works.\n\nWant to chat with him directly on Telegram ${c.telegram}?`,
+    answer: `Fair question! 😊 Danish is proudly junior, but he doesn't start from zero:\n\n- 🚀 **${plural(PROJECTS.length, "live project", "live projects")}** shipped end to end.\n- 🤝 **Real team workflow** across Frontend & Backend internships at **ETEC & KRU IT Solution**.\n- ⚡ **Fast learner** who picked up Flask, Flutter, Node.js & Next.js for real apps.\n\nWould you like to chat with him on Telegram ${c.telegram}?`,
   },
   {
     id: "availability",
@@ -1708,7 +1713,7 @@ export const LOCAL_FALLBACK_QA = [
       "schedule",
       "study and work",
     ],
-    answer: `Danish is a fourth-year student who currently interns on weekends, and he is open to both full-time roles and internships. His exact start date and schedule are not published, so the quickest route is to ask him directly on Telegram ${c.telegram}.\n\nShall I share his other contact details?`,
+    answer: `📅 Danish is a 4th-year student currently doing a Backend Development Internship at **ETEC & KRU IT Solution**, and he's open to full-time roles and internships.\n\nHis exact start date isn't published, so please message him directly on Telegram ${c.telegram} to discuss schedules! 😊`,
   },
   {
     id: "contact",
@@ -1833,7 +1838,7 @@ export const LOCAL_FALLBACK_QA = [
       "tech industry",
       "local users",
     ],
-    answer: `Three things drive Danish:\n\n${bullets(LIFE.motivations.map((m) => m.charAt(0).toUpperCase() + m.slice(1)))}\n\nThat shows in how consistently he works: a degree, a weekend internship and ${plural(PROJECTS.length, "deployed project", "deployed projects")} at the same time, with bilingual Khmer/English apps built for local users.\n\nWant to hear how he got started, or see the projects?`,
+    answer: `✨ Three things drive Danish:\n\n${bullets(LIFE.motivations.map((m) => m.charAt(0).toUpperCase() + m.slice(1)))}\n\nThat's why he balances his degree, his internship at **ETEC & KRU IT Solution**, and **${plural(PROJECTS.length, "live project", "live projects")}** built for real users. Want to see the projects? 😊`,
   },
   {
     id: "growth",
@@ -1953,7 +1958,7 @@ export const LOCAL_FALLBACK_QA = [
       "this website",
     ],
     answer:
-      "I'm **Jarvis**, Danish's digital assistant, and an AI rather than a person. Danish engineered me with **React, Tailwind CSS and the Google Gemini API**: real-time streaming, multi-turn memory, a grounded knowledge base about him, instant answers for common questions, and an offline mode for when the network is down.\n\nWant to see more of what he can build?",
+      "🤖 I'm **Jarvis**, Danish's AI assistant! He built me with **React, Tailwind CSS and the Google Gemini API**, featuring real-time streaming, conversation memory, a grounded knowledge base, and offline support.\n\nWant to explore more of what Danish has built? 😊",
   },
   {
     id: "thanks",
