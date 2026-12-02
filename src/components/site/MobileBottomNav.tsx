@@ -16,17 +16,17 @@ const ITEMS = [
 ];
 
 export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const rowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Top tab bar: appears once the header (name + theme toggle) has scrolled away,
+    // Top tab bar: shown on the first screen (above the name + theme toggle),
     // hides while reading downward, comes back on a small scroll up.
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       const d = y - last;
-      if (y < 300) setVisible(false);
+      if (y < 120) setVisible(true);
       else if (d < -6) setVisible(true);
       else if (d > 6) setVisible(false);
       if (Math.abs(d) > 6) last = y;

@@ -87,7 +87,7 @@ export function SiteNav() {
   return (
     <>
       <header
-        className={`absolute md:fixed inset-x-0 top-0 z-50 px-4 py-3 sm:px-6 sm:py-3.5 md:px-4 lg:px-8 transition-[background-color,border-color,box-shadow] duration-200 pointer-events-none ${
+        className={`absolute md:fixed inset-x-0 top-0 z-50 px-5 py-3 max-md:pt-[70px] sm:px-6 sm:py-3.5 md:px-4 lg:px-8 transition-[background-color,border-color,box-shadow] duration-200 pointer-events-none ${
           scrolled
             ? "bg-transparent md:bg-bg/85 md:backdrop-blur-md md:border-b md:border-line/40 md:shadow-xs"
             : "bg-transparent"
