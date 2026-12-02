@@ -20,7 +20,17 @@ export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
   const rowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 300);
+    // Top tab bar: appears once the header (name + theme toggle) has scrolled away,
+    // hides while reading downward, comes back on a small scroll up.
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const d = y - last;
+      if (y < 300) setVisible(false);
+      else if (d < -6) setVisible(true);
+      else if (d > 6) setVisible(false);
+      if (Math.abs(d) > 6) last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -37,8 +47,8 @@ export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
   return (
     <nav
       aria-label="Mobile Navigation"
-      className={`fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom,0px))] z-40 flex justify-center md:hidden transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
+      className={`fixed inset-x-3 top-[calc(10px+env(safe-area-inset-top,0px))] z-40 flex justify-center md:hidden transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-[calc(100%+16px)] opacity-0"
       }`}
     >
       <div
