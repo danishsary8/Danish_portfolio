@@ -2389,3 +2389,22 @@
   opacity: 0.85;
   pointer-events: none;
 }
+
+/* Phones: slideshow-style reveals. Each block rises in like the next slide
+   (longer travel, slight scale), and side slides use a shorter run so nothing
+   pokes past the screen edge. Reduced motion keeps the fade only. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not([data-visible]) {
+    transform: translateY(28px) scale(0.97);
+  }
+  .js [data-reveal] {
+    transition-duration: 650ms;
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .js [data-reveal].slide-from-left:not([data-visible]) {
+    transform: translateX(-24px) scale(0.98);
+  }
+  .js [data-reveal].slide-from-right:not([data-visible]) {
+    transform: translateX(24px) scale(0.98);
+  }
+}

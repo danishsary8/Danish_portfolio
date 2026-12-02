@@ -56,7 +56,7 @@ export function Reveal({ children, as: Tag = "div", index = 0, className }: Reve
 }
 
 /** Shared section frame: same width and rhythm as the Hero. */
-export const SECTION = "mx-auto w-full max-w-[1180px] px-5 py-24 sm:px-6 lg:py-32";
+export const SECTION = "mx-auto w-full max-w-[1180px] px-5 py-20 sm:px-6 sm:py-24 lg:py-32";
 
 /** Title left, one-line summary right (desktop). The heading carries the weight; no eyebrow. */
 export function SectionHeader({ id, title, lede }: { id: string; title: string; lede?: string }) {

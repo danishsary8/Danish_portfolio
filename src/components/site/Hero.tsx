@@ -209,12 +209,12 @@ export function Hero() {
 
             {/* CTAs as physical keys */}
             <div
-              className="enter mt-7 sm:mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
+              className="enter mt-7 sm:mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
               style={step(4)}
             >
               <a
                 href={`mailto:${PROFILE.email}`}
-                className={`btn-apple skeuo-key-ink group inline-flex h-11 sm:h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 sm:px-6 text-[13px] sm:text-[14px] font-medium tracking-[-0.01em] select-none ${FOCUS}`}
+                className={`btn-apple skeuo-key-ink group col-span-2 inline-flex h-12 sm:h-11 text-[15px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 sm:px-6 sm:text-[14px] font-medium tracking-[-0.01em] select-none ${FOCUS}`}
               >
                 <Mail
                   aria-hidden="true"
@@ -260,7 +260,7 @@ export function Hero() {
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
                   title="GitHub profile"
-                  className={`btn-apple skeuo-key group inline-flex h-11 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-medium sm:h-11 sm:w-11 sm:px-0 ${FOCUS}`}
+                  className={`btn-apple skeuo-key group col-span-2 inline-flex h-11 items-center gap-2 rounded-full text-[13.5px] font-medium max-sm:justify-self-start max-sm:!h-9 max-sm:!border-transparent max-sm:!bg-transparent max-sm:!bg-none max-sm:!px-0 max-sm:text-fg-muted max-sm:!shadow-none sm:w-11 sm:justify-center sm:px-0 ${FOCUS}`}
                 >
                   <span className="inline-flex transition-transform duration-300 ease-[var(--ease-out)] group-hover:-rotate-[8deg] group-hover:scale-110 motion-reduce:transition-none">
                     <AnimatedGithubIcon
@@ -269,7 +269,7 @@ export function Hero() {
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="sm:hidden font-medium">GitHub</span>
+                  <span className="sm:hidden font-medium underline decoration-line-strong underline-offset-4">GitHub · danishsary8 ↗</span>
                 </a>
               ) : null}
             </div>
