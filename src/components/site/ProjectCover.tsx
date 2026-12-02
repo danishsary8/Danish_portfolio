@@ -341,7 +341,7 @@ export function ProjectCover({
               className={`absolute right-[-5%] top-[30%] w-[66%] [perspective:1400px] @max-md:top-[44%] ${lift}`}
             >
               <div className="origin-right [transform:rotateY(-14deg)_rotateX(4deg)]">
-                <Window url="bookly.site">
+                <Window url="booklykh.vercel.app">
                   <div className="relative overflow-hidden">
                     <Shot
                       src={ASSETS.projects.booklyShot("book")}

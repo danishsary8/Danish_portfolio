@@ -1709,7 +1709,7 @@ export function BooklyCaseStudy({ project, header }: { project: Project; header:
           name={project.title}
           url={
             project.id === "bookly"
-              ? "bookly.site"
+              ? "booklykh.vercel.app"
               : project.notLive
                 ? `${project.title} · demo`
                 : new URL(project.liveUrl).host

@@ -81,7 +81,7 @@ describe("Projects", () => {
     expect(within(dialog).getByRole("heading", { name: "Bookly" })).toBeInTheDocument();
     expect(within(dialog).getByRole("link", { name: "Open the live Bookly site" })).toHaveAttribute(
       "href",
-      "https://bookly.site/",
+      "https://booklykh.vercel.app/",
     );
     expect(within(dialog).getByRole("link", { name: "Bookly source on GitHub" })).toHaveAttribute(
       "href",

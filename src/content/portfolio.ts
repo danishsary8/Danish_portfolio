@@ -154,7 +154,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React", "TypeScript", "Laravel", "PostgreSQL", "Tailwind CSS", "REST APIs"],
     hosting: "Vercel · Render · Supabase",
-    liveUrl: "https://bookly.site/",
+    liveUrl: "https://booklykh.vercel.app/",
     demoUrl: "https://bookly-frontend-five.vercel.app/",
     githubUrl: "https://github.com/danishsary8/bookly_frontend",
     repos: [
@@ -182,7 +182,7 @@ export const PROJECTS: Project[] = [
         "A bookshop made for Cambodia. Khmer on every page, prices in riel or dollars, AI search that understands what you mean, and you pay the way people here pay.",
       facts: [
         { label: "Role", value: "Solo, full-stack" },
-        { label: "Status", value: "bookly.site · demo on Vercel" },
+        { label: "Status", value: "booklykh.vercel.app · demo on Vercel" },
         { label: "Languages", value: "English · ខ្មែរ" },
         { label: "Payments", value: "KHQR · Cash" },
       ],
