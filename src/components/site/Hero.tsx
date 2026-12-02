@@ -105,90 +105,114 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:min-h-[100dvh] lg:content-center lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:pb-10 lg:pt-[86px] xl:grid-cols-[minmax(0,1fr)_285px] xl:gap-12 min-[90rem]:grid-cols-[minmax(0,1fr)_290px] min-[90rem]:gap-14">
           {/* Left column */}
           <div className="min-w-0">
-            <div className="max-md:relative max-md:-mx-3 max-md:rounded-[28px] max-md:border max-md:border-gold/20 max-md:bg-surface-2/40 max-md:px-3 max-md:pb-5 max-md:pt-[118px] max-md:shadow-[var(--elev-1)]">
-              <img
-                src={ASSETS.profile.photo}
-                alt=""
-                width={112}
-                height={112}
-                className="enter absolute right-3 top-3 h-[104px] w-[104px] rounded-full object-cover object-[50%_40%] ring-4 ring-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_30px_-6px_rgba(56,148,255,0.55)] md:hidden"
-              />
-              {/* Status + Phnom Penh time (split-flap telemetry) - placed cleanly above name */}
-              <div
-                className="enter mb-3 sm:mb-4.5 flex items-center gap-2.5 sm:gap-3"
-                style={step(0)}
-              >
-                <img
-                  src={ASSETS.profile.photo}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover object-[50%_45%] ring-1 ring-[var(--edge)] max-md:hidden lg:hidden"
-                />
-                <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none">
-                  <span className="inline-flex items-center gap-2">
-                    <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
-                      <span className="absolute inset-0 rounded-full bg-gold max-md:bg-[#34C759] opacity-60 motion-safe:animate-ping motion-safe:[animation-duration:2.6s] motion-safe:[animation-iteration-count:3]" />
-                      <span className="relative h-1.5 w-1.5 rounded-full bg-gold max-md:bg-[#34C759]" />
-                    </span>
-                    <span className="font-medium text-fg">Available for Full-time Work</span>
-                  </span>
-                  <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
-                  <span className="font-medium text-fg-muted">
-                    {PROFILE.location.split(",")[0]}
-                  </span>
-                  <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
-                  <span className="hidden sm:inline-flex items-center gap-1.5 text-fg-muted">
-                    <SplitFlapText
-                      text={time ?? "--:--:--"}
-                      padTo={8}
-                      charset="0123456789"
-                      intro={false}
-                      loop={false}
-                      tileStyle="minimal"
-                      tileColor="transparent"
-                      textColor="var(--fg)"
-                      fontSize={11.5}
-                      gap={0}
-                      tileRadius={0}
-                      flipsPerChar={1}
-                      flipDuration={0.06}
-                      stagger={0}
-                      glare={0}
-                      depth={0}
-                      className="hero-clock skeuo-well rounded-[5px] px-1 py-0.5"
-                      style={{ fontFamily: "var(--font-sans)", fontWeight: 500, letterSpacing: 0 }}
+            <div className="max-md:relative max-md:-mx-3 max-md:rounded-[28px] max-md:border max-md:border-gold/20 max-md:bg-surface-2/40 max-md:px-3 max-md:pb-5 max-md:pt-4 max-md:shadow-[var(--elev-1)]">
+              {/* Phones: photo left, name + status beside it (owner sample). */}
+              <div className="max-md:mb-4 max-md:flex max-md:items-center max-md:gap-4">
+                <span className="enter relative shrink-0 md:hidden">
+                  <img
+                    src={ASSETS.profile.photo}
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="h-[88px] w-[88px] max-[379px]:h-[76px] max-[379px]:w-[76px] rounded-full object-cover object-[50%_40%] ring-4 ring-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_26px_-8px_rgba(56,148,255,0.55)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0.5 right-0.5 h-5 w-5 rounded-full border-[3px] border-white bg-[#34C759] dark:border-surface-2"
+                  />
+                </span>
+                <div className="flex min-w-0 flex-col">
+                  {/* Status + Phnom Penh time (split-flap telemetry) - placed cleanly above name */}
+                  <div
+                    className="enter mb-3 sm:mb-4.5 flex items-center gap-2.5 sm:gap-3 max-md:order-2 max-md:mb-0 max-md:mt-1.5"
+                    style={step(0)}
+                  >
+                    <img
+                      src={ASSETS.profile.photo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover object-[50%_45%] ring-1 ring-[var(--edge)] max-md:hidden lg:hidden"
                     />
-                    <span className="font-mono text-[11.5px] text-fg-subtle">
-                      {PROFILE.timezoneLabel}
+                    <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none max-md:!min-h-0 max-md:!border-0 max-md:!bg-none max-md:!bg-transparent max-md:!p-0 max-md:!shadow-none max-md:!backdrop-blur-none max-md:text-[13.5px] max-[379px]:!gap-x-1.5 max-[379px]:!flex-nowrap max-[379px]:!text-[12px]">
+                      <span className="inline-flex items-center gap-2">
+                        <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
+                          <span className="absolute inset-0 rounded-full bg-gold max-md:bg-[#34C759] opacity-60 motion-safe:animate-ping motion-safe:[animation-duration:2.6s] motion-safe:[animation-iteration-count:3]" />
+                          <span className="relative h-1.5 w-1.5 rounded-full bg-gold max-md:bg-[#34C759]" />
+                        </span>
+                        <span className="font-medium text-fg">
+                          Available for <span className="max-md:hidden">Full-time Work</span>
+                          <span className="md:hidden">work</span>
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-3 w-px bg-line-strong max-md:block sm:block"
+                      />
+                      <span className="font-medium text-fg-muted">
+                        {PROFILE.location.split(",")[0]}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-3 w-px bg-line-strong sm:block"
+                      />
+                      <span className="hidden sm:inline-flex items-center gap-1.5 text-fg-muted">
+                        <SplitFlapText
+                          text={time ?? "--:--:--"}
+                          padTo={8}
+                          charset="0123456789"
+                          intro={false}
+                          loop={false}
+                          tileStyle="minimal"
+                          tileColor="transparent"
+                          textColor="var(--fg)"
+                          fontSize={11.5}
+                          gap={0}
+                          tileRadius={0}
+                          flipsPerChar={1}
+                          flipDuration={0.06}
+                          stagger={0}
+                          glare={0}
+                          depth={0}
+                          className="hero-clock skeuo-well rounded-[5px] px-1 py-0.5"
+                          style={{
+                            fontFamily: "var(--font-sans)",
+                            fontWeight: 500,
+                            letterSpacing: 0,
+                          }}
+                        />
+                        <span className="font-mono text-[11.5px] text-fg-subtle">
+                          {PROFILE.timezoneLabel}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Big Name: commanding architectural scale with gold split accent */}
+                  <h1
+                    id="hero-title"
+                    aria-label="Sary Danish"
+                    className="max-md:order-1 max-md:!text-[clamp(26px,7.6vw,32px)] uppercase whitespace-nowrap text-[clamp(32px,8.6vw,52px)] sm:text-[62px] lg:text-[68px] xl:text-[74px] font-bold tracking-[-0.038em] leading-[1.04] select-none"
+                  >
+                    <span className="enter inline-block text-gold" style={step(1)}>
+                      <ShinyText
+                        text="Sary"
+                        color={dark ? "#c9973a" : "#b0822d"}
+                        shineColor={dark ? "#f7e3b2" : "#f5dfa0"}
+                        speed={4.5}
+                        delay={1.5}
+                        shineWidth={35}
+                        easing="smooth"
+                        trigger="loop"
+                        pauseOnHover
+                      />
+                    </span>{" "}
+                    <span className="enter inline-block text-fg" style={step(1.3)}>
+                      Danish
                     </span>
-                  </span>
+                  </h1>
                 </div>
               </div>
-
-              {/* Big Name: commanding architectural scale with gold split accent */}
-              <h1
-                id="hero-title"
-                aria-label="Sary Danish"
-                className="uppercase whitespace-nowrap text-[clamp(32px,8.6vw,52px)] sm:text-[62px] lg:text-[68px] xl:text-[74px] font-bold tracking-[-0.038em] leading-[1.04] select-none"
-              >
-                <span className="enter inline-block text-gold" style={step(1)}>
-                  <ShinyText
-                    text="Sary"
-                    color={dark ? "#c9973a" : "#b0822d"}
-                    shineColor={dark ? "#f7e3b2" : "#f5dfa0"}
-                    speed={4.5}
-                    delay={1.5}
-                    shineWidth={35}
-                    easing="smooth"
-                    trigger="loop"
-                    pauseOnHover
-                  />
-                </span>{" "}
-                <span className="enter inline-block text-fg" style={step(1.3)}>
-                  Danish
-                </span>
-              </h1>
 
               {/* Role & Academic degree subtitle */}
               <div className="enter mt-4 sm:mt-4" style={step(2)}>
