@@ -373,7 +373,7 @@ export const PROJECTS = [
     engineering: [
       "660+ API tests and 260+ shop tests passing in CI",
     ],
-    links: [["Live demo store", "https://sport-castle.vercel.app/"]],
+    links: [["Live demo store", "https://sportheaven.vercel.app/"]],
     notes: ["It is a live demo store, not a real business."],
     keywords: [
       "sport heaven",

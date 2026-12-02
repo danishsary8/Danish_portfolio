@@ -795,7 +795,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
     hosting: "Vercel · Render",
-    liveUrl: "https://sport-castle.vercel.app/",
+    liveUrl: "https://sportheaven.vercel.app/",
     githubUrl: "https://github.com/danishsary8/sport-heaven",
     repos: [
       { label: "Shop", url: "https://github.com/danishsary8/sport-heaven" },
