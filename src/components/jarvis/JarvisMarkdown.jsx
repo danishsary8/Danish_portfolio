@@ -6,7 +6,7 @@ import { ExternalLink, Github, Mail, Phone, Send } from "lucide-react";
  *
  * Blocks: headers (#..####), bullet lists (- * •), numbered lists, paragraphs.
  * Inline: **bold**, *italic*, `code`, [label](url), bare URLs, and auto-linked contact details:
- *   danishsary4@gmail.com -> mailto badge    @sarydanish      -> t.me badge
+ *   danishsary3@gmail.com -> mailto badge    @sarydanish      -> t.me badge
  *   github.com/danishsary8 -> GitHub badge   087 680 999      -> tel badge
  */
 

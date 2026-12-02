@@ -27,7 +27,7 @@ export const KNOWLEDGE_UPDATED = "2026-12-02";
 export const CONTACT = {
   telegram: "@sarydanish",
   telegramUrl: "https://t.me/sarydanish",
-  email: "danishsary4@gmail.com",
+  email: "danishsary3@gmail.com",
   phone: "087 680 999",
   phoneHref: "tel:087680999",
   github: "github.com/danishsary8",

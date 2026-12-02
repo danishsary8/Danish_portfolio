@@ -35,7 +35,7 @@ describe("Hero", () => {
     expect(screen.getByText(/Phnom Penh/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Email me/ })).toHaveAttribute(
       "href",
-      "mailto:danishsary4@gmail.com",
+      "mailto:danishsary3@gmail.com",
     );
     expect(screen.getByRole("link", { name: /View projects/ })).toHaveAttribute(
       "href",
@@ -122,9 +122,9 @@ describe("Experience and education", () => {
 describe("Contact", () => {
   it("offers email, GitHub, Telegram, and the CV", () => {
     render(<Contact />);
-    expect(screen.getByRole("link", { name: "danishsary4@gmail.com" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "danishsary3@gmail.com" })).toHaveAttribute(
       "href",
-      "mailto:danishsary4@gmail.com",
+      "mailto:danishsary3@gmail.com",
     );
     expect(screen.getByRole("button", { name: /Copy email address/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /github.com\/danishsary8/ })).toHaveAttribute(
