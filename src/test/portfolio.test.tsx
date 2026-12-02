@@ -98,7 +98,7 @@ describe("Projects", () => {
 
   it("marks the award-winning project", () => {
     render(<Projects />);
-    expect(screen.getByLabelText("Award winner")).toBeInTheDocument();
+    expect(screen.getByText(/1st Place 2026 Award/)).toBeInTheDocument();
   });
 });
 

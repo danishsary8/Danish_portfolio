@@ -171,16 +171,6 @@ function ProjectTitle({ project, size }: { project: Project; size: "lg" | "md" }
         }`}
       >
         {project.title}
-        {project.award ? (
-          <span
-            role="img"
-            aria-label="Award winner"
-            title={project.award}
-            className="icon-tile-gold squircle [--r:8px] inline-grid h-7 w-7 place-items-center"
-          >
-            <Award aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
-          </span>
-        ) : null}
       </h3>
     </div>
   );

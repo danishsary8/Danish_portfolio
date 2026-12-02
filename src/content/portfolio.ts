@@ -598,7 +598,7 @@ export const PROJECTS: Project[] = [
     title: "Diabetes Expert System",
     coverLine: "Early diabetes screening, in two languages",
     kind: "Clinical assistant · Team project",
-    ai: "Expert system: 59 rules that explain every result",
+    ai: "Explainable AI screening · 1st Place 2026 Award",
     summary:
       "A bilingual English/Khmer tool for early diabetes screening: patients answer simple questions, a rule engine explains the result, doctors send a care plan, and a chat assistant answers questions. I added Google sign-in, UI work and tests.",
     highlights: [
