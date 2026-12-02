@@ -107,14 +107,14 @@ export function Hero() {
           <div className="min-w-0">
             <div className="max-md:relative max-md:-mx-3 max-md:rounded-[28px] max-md:border max-md:border-gold/20 max-md:bg-surface-2/40 max-md:px-3 max-md:pb-6 max-md:pt-5 max-md:shadow-[var(--elev-1)]">
               {/* Phones: photo left, name + status beside it (owner sample). */}
-              <div className="max-md:mb-6 max-md:flex max-md:items-center max-md:gap-4">
+              <div className="max-md:mb-6 max-md:flex max-md:items-start max-md:gap-4">
                 <span className="enter relative shrink-0 md:hidden">
                   <img
                     src={ASSETS.profile.photo}
                     alt=""
                     width={96}
                     height={96}
-                    className="h-[88px] w-[88px] max-[379px]:h-[76px] max-[379px]:w-[76px] rounded-full object-cover object-[50%_40%] ring-4 ring-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_26px_-8px_rgba(56,148,255,0.55)]"
+                    className="h-[88px] w-[88px] max-[379px]:h-[76px] max-[379px]:w-[76px] rounded-full object-cover object-[50%_62%] ring-4 ring-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_26px_-8px_rgba(56,148,255,0.55)]"
                   />
                   <span
                     aria-hidden="true"
