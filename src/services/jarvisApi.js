@@ -260,10 +260,10 @@ export function detectLanguage(text) {
 }
 
 const MODE_HINT = {
-  technical: "technical (lean into patterns, schemas and security practices)",
-  recruiter: "recruiter or hiring (crisp, evidence-led, give the next step)",
-  casual: "casual (warm and witty; blend his drive with his active life)",
-  unclear: "unclear (short balanced answer)",
+  technical: "technical (clear, concise, accurate tools and real details — 2 to 4 short sentences)",
+  recruiter: "recruiter or hiring (polite, crisp, evidence-led — 2 to 4 short sentences, give the next step)",
+  casual: "casual (warm, polite and friendly with 1–2 emojis — 2 to 3 short sentences)",
+  unclear: "unclear (short, polite, helpful answer in 2 to 3 sentences)",
 };
 
 /** First and last sentence of Jarvis's previous reply, for the anti-repetition rule. */
@@ -464,8 +464,8 @@ async function* geminiPieces({ model, contents, system, key, signal, firstTokenM
     else signal.addEventListener("abort", onOuterAbort, { once: true });
   }
 
-  // Higher temperature: fresh wording every time instead of the same scripted reply.
-  const generation_config = { temperature: 0.95, topP: 0.95, maxOutputTokens: 1000 };
+  // Balanced temperature and compact token cap: fresh, polite and concise replies.
+  const generation_config = { temperature: 0.75, topP: 0.9, maxOutputTokens: 500 };
   const thinking = noThinking ? undefined : thinkingFor(model);
   if (thinking) generation_config.thinkingConfig = thinking;
 
