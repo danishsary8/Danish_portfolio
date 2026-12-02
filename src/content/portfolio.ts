@@ -3,7 +3,7 @@ import { ASSETS } from "@/lib/assets";
 export const PROFILE = {
   name: "Sary Danish",
   shortName: "Danish",
-  role: "Junior Full-Stack Web Developer",
+  role: "Junior Full-Stack Developer",
   location: "Phnom Penh, Cambodia",
   // Owner-supplied personal details (shown in the profile modal only).
   address: "Russey Keo, Phnom Penh",

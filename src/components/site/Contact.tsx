@@ -468,7 +468,7 @@ export function SiteFooter() {
             </a>
 
             <p className="mt-3.5 max-w-[42ch] text-[14.5px] leading-[1.6] text-fg-muted">
-              Junior Full-Stack Web Developer and 4th-year Software Development student at Norton
+              Junior Full-Stack Developer and 4th-year Software Development student at Norton
               University. Building reliable web applications with clean code, secure Laravel REST
               APIs, and PostgreSQL.
             </p>

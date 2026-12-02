@@ -22,7 +22,7 @@ describe("Hero", () => {
     render(<Hero />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sary Danish");
     // Role line under the name plus the portrait card's role capsule (owner: same title in both).
-    expect(screen.getAllByText("Junior Full-Stack Web Developer")).toHaveLength(2);
+    expect(screen.getAllByText("Junior Full-Stack Developer")).toHaveLength(2);
     expect(screen.getByRole("link", { name: /Telegram: @sarydanish/ })).toHaveAttribute(
       "href",
       "https://t.me/sarydanish",

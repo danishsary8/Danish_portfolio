@@ -105,9 +105,9 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:min-h-[100dvh] lg:content-center lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:pb-10 lg:pt-[86px] xl:grid-cols-[minmax(0,1fr)_285px] xl:gap-12 min-[90rem]:grid-cols-[minmax(0,1fr)_290px] min-[90rem]:gap-14">
           {/* Left column */}
           <div className="min-w-0">
-            <div className="max-md:relative max-md:-mx-3 max-md:rounded-[28px] max-md:border max-md:border-gold/20 max-md:bg-surface-2/40 max-md:px-3 max-md:pb-5 max-md:pt-4 max-md:shadow-[var(--elev-1)]">
+            <div className="max-md:relative max-md:-mx-3 max-md:rounded-[28px] max-md:border max-md:border-gold/20 max-md:bg-surface-2/40 max-md:px-3 max-md:pb-6 max-md:pt-5 max-md:shadow-[var(--elev-1)]">
               {/* Phones: photo left, name + status beside it (owner sample). */}
-              <div className="max-md:mb-4 max-md:flex max-md:items-center max-md:gap-4">
+              <div className="max-md:mb-6 max-md:flex max-md:items-center max-md:gap-4">
                 <span className="enter relative shrink-0 md:hidden">
                   <img
                     src={ASSETS.profile.photo}
@@ -124,7 +124,7 @@ export function Hero() {
                 <div className="flex min-w-0 flex-col">
                   {/* Status + Phnom Penh time (split-flap telemetry) - placed cleanly above name */}
                   <div
-                    className="enter mb-3 sm:mb-4.5 flex items-center gap-2.5 sm:gap-3 max-md:order-2 max-md:mb-0 max-md:mt-1.5"
+                    className="enter mb-3 sm:mb-4.5 flex items-center gap-2.5 sm:gap-3 max-md:order-2 max-md:mb-0 max-md:mt-2.5"
                     style={step(0)}
                   >
                     <img
@@ -134,22 +134,22 @@ export function Hero() {
                       height={40}
                       className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover object-[50%_45%] ring-1 ring-[var(--edge)] max-md:hidden lg:hidden"
                     />
-                    <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none max-md:!min-h-0 max-md:!border-0 max-md:!bg-none max-md:!bg-transparent max-md:!p-0 max-md:!shadow-none max-md:!backdrop-blur-none max-md:text-[13.5px] max-[379px]:!gap-x-1.5 max-[379px]:!flex-nowrap max-[379px]:!text-[12px]">
+                    <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none max-md:!min-h-0 max-md:!border-0 max-md:!bg-none max-md:!bg-transparent max-md:!p-0 max-md:!shadow-none max-md:!backdrop-blur-none max-md:!flex-col max-md:!items-start max-md:!gap-y-1.5 max-md:text-[13.5px] max-[379px]:!text-[12.5px]">
                       <span className="inline-flex items-center gap-2">
                         <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
                           <span className="absolute inset-0 rounded-full bg-gold max-md:bg-[#34C759] opacity-60 motion-safe:animate-ping motion-safe:[animation-duration:2.6s] motion-safe:[animation-iteration-count:3]" />
                           <span className="relative h-1.5 w-1.5 rounded-full bg-gold max-md:bg-[#34C759]" />
                         </span>
                         <span className="font-medium text-fg">
-                          Available for <span className="max-md:hidden">Full-time Work</span>
-                          <span className="md:hidden">work</span>
+                          <span className="max-md:hidden">Available for Full-time Work</span>
+                          <span className="md:hidden">Looking for full-time work</span>
                         </span>
                       </span>
                       <span
                         aria-hidden="true"
-                        className="hidden h-3 w-px bg-line-strong max-md:block sm:block"
+                        className="hidden h-3 w-px bg-line-strong md:block"
                       />
-                      <span className="font-medium text-fg-muted">
+                      <span className="font-medium text-fg-muted max-md:pl-3.5">
                         {PROFILE.location.split(",")[0]}
                       </span>
                       <span
@@ -215,11 +215,11 @@ export function Hero() {
               </div>
 
               {/* Role & Academic degree subtitle */}
-              <div className="enter mt-4 sm:mt-4" style={step(2)}>
+              <div className="enter mt-4 max-md:mt-0 sm:mt-4" style={step(2)}>
                 <p className="text-[20px] sm:text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
-                  Junior Full-Stack Web Developer
+                  Junior Full-Stack Developer
                 </p>
-                <div className="mt-2">
+                <div className="mt-2 max-md:mt-3.5">
                   <span className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/[0.08] px-2.5 py-1 text-[13.5px] sm:text-[14.5px] font-medium text-fg">
                     <GraduationCap
                       aria-hidden="true"
@@ -232,7 +232,10 @@ export function Hero() {
               </div>
 
               {/* Pitch: fluid editorial typography with balanced optical ragging */}
-              <div className="enter mt-5 sm:mt-4.5 max-w-[32em] lg:max-w-[38em]" style={step(3)}>
+              <div
+                className="enter mt-5 max-md:mt-6 sm:mt-4.5 max-w-[32em] lg:max-w-[38em]"
+                style={step(3)}
+              >
                 <p className="text-[16px] sm:text-[19px] font-medium leading-[1.45] tracking-[-0.015em] text-fg text-balance">
                   Hands-on experience building reliable{" "}
                   <span className="whitespace-nowrap font-semibold">full-stack</span> web apps that
