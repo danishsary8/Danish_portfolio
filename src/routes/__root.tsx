@@ -1,3 +1,4 @@
+import { SEO_META } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -89,39 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "author", content: "Sary Danish" },
-      { title: "Sary Danish — Junior Web Developer | Phnom Penh, Cambodia" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Sary Danish, fourth-year Software Development student at Norton University in Phnom Penh, Cambodia. Building real web applications with React, Laravel, and PostgreSQL.",
-      },
-      {
-        property: "og:title",
-        content: "Sary Danish — Junior Web Developer | Phnom Penh, Cambodia",
-      },
-      {
-        property: "og:description",
-        content:
-          "Portfolio of Sary Danish, fourth-year Software Development student at Norton University in Phnom Penh, Cambodia. Building real web applications with React, Laravel, and PostgreSQL.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "en_US" },
-      { property: "og:image", content: "/og-image.jpg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Sary Danish — Junior Web Developer Portfolio" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "Sary Danish — Junior Web Developer | Phnom Penh, Cambodia",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "Portfolio of Sary Danish, fourth-year Software Development student at Norton University in Phnom Penh, Cambodia. Building real web applications with React, Laravel, and PostgreSQL.",
-      },
-      { name: "twitter:image", content: "/og-image.jpg" },
-      { name: "twitter:image:alt", content: "Sary Danish — Junior Web Developer Portfolio" },
+      ...SEO_META,
       { name: "theme-color", content: "#FBFBFA", media: "(prefers-color-scheme: light)" },
       { name: "theme-color", content: "#0A0A0B", media: "(prefers-color-scheme: dark)" },
     ],

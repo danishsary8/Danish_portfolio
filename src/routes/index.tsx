@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SEO_META, SITE_URL } from "@/lib/seo";
 import { SiteNav } from "@/components/site/SiteNav";
 import { PortfolioBackground } from "@/components/site/PortfolioBackground";
 import { Hero } from "@/components/site/Hero";
@@ -9,23 +10,10 @@ import { Experience } from "@/components/site/Experience";
 import { Education } from "@/components/site/Education";
 import { Contact, SiteFooter } from "@/components/site/Contact";
 
-const TITLE = "Sary Danish — Junior Web Developer | Phnom Penh, Cambodia";
-const DESCRIPTION =
-  "Portfolio of Sary Danish, fourth-year Software Development student at Norton University in Phnom Penh, Cambodia. Building real web applications with React, Laravel, and PostgreSQL.";
-
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "en_US" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
+    meta: SEO_META,
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: Index,
 });
