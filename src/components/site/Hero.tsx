@@ -101,7 +101,7 @@ export function Hero() {
         className="absolute inset-0 -z-10 pointer-events-none opacity-[0.28] dark:opacity-[0.16] [background-image:radial-gradient(var(--fg-subtle)_0.75px,transparent_0.75px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_42%,#000_45%,transparent_100%)]"
       />
 
-      <div className="mx-auto w-full max-w-[1120px] px-4 pt-[104px] pb-14 sm:px-6 sm:pt-[104px] sm:pb-16 lg:py-0">
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-[104px] pb-14 sm:px-6 sm:pt-[104px] sm:pb-16 lg:py-0">
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:min-h-[100dvh] lg:content-center lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:pb-10 lg:pt-[86px] xl:grid-cols-[minmax(0,1fr)_285px] xl:gap-12 min-[90rem]:grid-cols-[minmax(0,1fr)_290px] min-[90rem]:gap-14">
           {/* Left column */}
           <div className="min-w-0">

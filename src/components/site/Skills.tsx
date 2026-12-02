@@ -174,7 +174,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="mx-auto flex w-full max-w-[1180px] flex-col justify-center px-5 py-24 sm:px-6 lg:min-h-[calc(100dvh-88px)] lg:py-6 [&>div:first-child]:lg:mb-6"
+      className="mx-auto flex w-full max-w-[1180px] flex-col justify-center px-5 py-20 sm:px-6 sm:py-24 lg:min-h-[calc(100dvh-88px)] lg:py-6 [&>div:first-child]:lg:mb-6"
     >
       <SectionHeader
         id="skills-title"

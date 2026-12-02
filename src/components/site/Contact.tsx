@@ -309,7 +309,7 @@ export function Contact() {
   return (
     <section ref={sectionRef} id="contact" aria-labelledby="contact-title" className={SECTION}>
       {/* Hook: headline (weight follows the pointer), lede, live status + local time */}
-      <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <Reveal>
             <h2
@@ -347,7 +347,7 @@ export function Contact() {
         </Reveal>
       </div>
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         {/* Contact list: every way to reach me, one tap each */}
         <Reveal index={3} className="slide-from-left">
           <div className="contact-card squircle [--r:26px] h-full overflow-hidden">

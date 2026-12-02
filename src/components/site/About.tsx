@@ -108,7 +108,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative isolate overflow-x-clip mx-auto flex w-full max-w-[1180px] flex-col justify-center px-5 py-24 sm:px-6 lg:min-h-[calc(100dvh-88px)] lg:py-6"
+      className="relative isolate overflow-x-clip mx-auto flex w-full max-w-[1180px] flex-col justify-center px-5 py-20 sm:px-6 sm:py-24 lg:min-h-[calc(100dvh-88px)] lg:py-6"
     >
       <div
         aria-hidden="true"
