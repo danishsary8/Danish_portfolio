@@ -101,110 +101,121 @@ export function Hero() {
         className="absolute inset-0 -z-10 pointer-events-none opacity-[0.28] dark:opacity-[0.16] [background-image:radial-gradient(var(--fg-subtle)_0.75px,transparent_0.75px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_42%,#000_45%,transparent_100%)]"
       />
 
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-[104px] max-md:!pt-[148px] pb-14 sm:px-6 sm:pt-[104px] sm:pb-16 lg:py-0">
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-[104px] max-md:!pt-[92px] pb-14 sm:px-6 sm:pt-[104px] sm:pb-16 lg:py-0">
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:min-h-[100dvh] lg:content-center lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:pb-10 lg:pt-[86px] xl:grid-cols-[minmax(0,1fr)_285px] xl:gap-12 min-[90rem]:grid-cols-[minmax(0,1fr)_290px] min-[90rem]:gap-14">
           {/* Left column */}
           <div className="min-w-0">
-            {/* Status + Phnom Penh time (split-flap telemetry) - placed cleanly above name */}
-            <div
-              className="enter mb-3 sm:mb-4.5 flex items-center gap-2.5 sm:gap-3"
-              style={step(0)}
-            >
+            <div className="max-md:relative max-md:-mx-3 max-md:rounded-[28px] max-md:border max-md:border-gold/20 max-md:bg-surface-2/40 max-md:px-3 max-md:pb-5 max-md:pt-[118px] max-md:shadow-[var(--elev-1)]">
               <img
                 src={ASSETS.profile.photo}
                 alt=""
-                width={40}
-                height={40}
-                className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover object-[50%_45%] ring-1 ring-[var(--edge)] lg:hidden"
+                width={112}
+                height={112}
+                className="enter absolute right-3 top-3 h-[104px] w-[104px] rounded-full object-cover object-[50%_40%] ring-4 ring-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_30px_-6px_rgba(56,148,255,0.55)] md:hidden"
               />
-              <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none">
-                <span className="inline-flex items-center gap-2">
-                  <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
-                    <span className="absolute inset-0 rounded-full bg-gold opacity-60 motion-safe:animate-ping motion-safe:[animation-duration:2.6s] motion-safe:[animation-iteration-count:3]" />
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-gold" />
-                  </span>
-                  <span className="font-medium text-fg">Available for Full-time Work</span>
-                </span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
-                <span className="font-medium text-fg-muted">{PROFILE.location.split(",")[0]}</span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-fg-muted">
-                  <SplitFlapText
-                    text={time ?? "--:--:--"}
-                    padTo={8}
-                    charset="0123456789"
-                    intro={false}
-                    loop={false}
-                    tileStyle="minimal"
-                    tileColor="transparent"
-                    textColor="var(--fg)"
-                    fontSize={11.5}
-                    gap={0}
-                    tileRadius={0}
-                    flipsPerChar={1}
-                    flipDuration={0.06}
-                    stagger={0}
-                    glare={0}
-                    depth={0}
-                    className="hero-clock skeuo-well rounded-[5px] px-1 py-0.5"
-                    style={{ fontFamily: "var(--font-sans)", fontWeight: 500, letterSpacing: 0 }}
-                  />
-                  <span className="font-mono text-[11.5px] text-fg-subtle">
-                    {PROFILE.timezoneLabel}
-                  </span>
-                </span>
-              </div>
-            </div>
-
-            {/* Big Name: commanding architectural scale with gold split accent */}
-            <h1
-              id="hero-title"
-              aria-label="Sary Danish"
-              className="uppercase whitespace-nowrap text-[clamp(32px,8.6vw,52px)] sm:text-[62px] lg:text-[68px] xl:text-[74px] font-bold tracking-[-0.038em] leading-[1.04] select-none"
-            >
-              <span className="enter inline-block text-gold" style={step(1)}>
-                <ShinyText
-                  text="Sary"
-                  color={dark ? "#c9973a" : "#b0822d"}
-                  shineColor={dark ? "#f7e3b2" : "#f5dfa0"}
-                  speed={4.5}
-                  delay={1.5}
-                  shineWidth={35}
-                  easing="smooth"
-                  trigger="loop"
-                  pauseOnHover
+              {/* Status + Phnom Penh time (split-flap telemetry) - placed cleanly above name */}
+              <div
+                className="enter mb-3 sm:mb-4.5 flex items-center gap-2.5 sm:gap-3"
+                style={step(0)}
+              >
+                <img
+                  src={ASSETS.profile.photo}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover object-[50%_45%] ring-1 ring-[var(--edge)] max-md:hidden lg:hidden"
                 />
-              </span>{" "}
-              <span className="enter inline-block text-fg" style={step(1.3)}>
-                Danish
-              </span>
-            </h1>
-
-            {/* Role & Academic degree subtitle */}
-            <div className="enter mt-4 sm:mt-4" style={step(2)}>
-              <p className="text-[20px] sm:text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
-                Junior Full-Stack Web Developer
-              </p>
-              <div className="mt-2">
-                <span className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/[0.08] px-2.5 py-1 text-[13.5px] sm:text-[14.5px] font-medium text-fg">
-                  <GraduationCap
-                    aria-hidden="true"
-                    strokeWidth={1.9}
-                    className="h-4 w-4 text-gold shrink-0"
-                  />
-                  <span>4th-year Software Development student</span>
-                </span>
+                <div className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 glass-pill rounded-full min-h-8 py-1.5 px-3.5 text-[12px] leading-none select-none">
+                  <span className="inline-flex items-center gap-2">
+                    <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
+                      <span className="absolute inset-0 rounded-full bg-gold max-md:bg-[#34C759] opacity-60 motion-safe:animate-ping motion-safe:[animation-duration:2.6s] motion-safe:[animation-iteration-count:3]" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-gold max-md:bg-[#34C759]" />
+                    </span>
+                    <span className="font-medium text-fg">Available for Full-time Work</span>
+                  </span>
+                  <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
+                  <span className="font-medium text-fg-muted">
+                    {PROFILE.location.split(",")[0]}
+                  </span>
+                  <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-fg-muted">
+                    <SplitFlapText
+                      text={time ?? "--:--:--"}
+                      padTo={8}
+                      charset="0123456789"
+                      intro={false}
+                      loop={false}
+                      tileStyle="minimal"
+                      tileColor="transparent"
+                      textColor="var(--fg)"
+                      fontSize={11.5}
+                      gap={0}
+                      tileRadius={0}
+                      flipsPerChar={1}
+                      flipDuration={0.06}
+                      stagger={0}
+                      glare={0}
+                      depth={0}
+                      className="hero-clock skeuo-well rounded-[5px] px-1 py-0.5"
+                      style={{ fontFamily: "var(--font-sans)", fontWeight: 500, letterSpacing: 0 }}
+                    />
+                    <span className="font-mono text-[11.5px] text-fg-subtle">
+                      {PROFILE.timezoneLabel}
+                    </span>
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* Pitch: fluid editorial typography with balanced optical ragging */}
-            <div className="enter mt-5 sm:mt-4.5 max-w-[32em] lg:max-w-[38em]" style={step(3)}>
-              <p className="text-[16px] sm:text-[19px] font-medium leading-[1.45] tracking-[-0.015em] text-fg text-balance">
-                Hands-on experience building reliable{" "}
-                <span className="whitespace-nowrap font-semibold">full-stack</span> web apps that
-                solve <span className="whitespace-nowrap font-semibold">real-world</span>{" "}
-                problems&nbsp;— from idea to working software.
-              </p>
+              {/* Big Name: commanding architectural scale with gold split accent */}
+              <h1
+                id="hero-title"
+                aria-label="Sary Danish"
+                className="uppercase whitespace-nowrap text-[clamp(32px,8.6vw,52px)] sm:text-[62px] lg:text-[68px] xl:text-[74px] font-bold tracking-[-0.038em] leading-[1.04] select-none"
+              >
+                <span className="enter inline-block text-gold" style={step(1)}>
+                  <ShinyText
+                    text="Sary"
+                    color={dark ? "#c9973a" : "#b0822d"}
+                    shineColor={dark ? "#f7e3b2" : "#f5dfa0"}
+                    speed={4.5}
+                    delay={1.5}
+                    shineWidth={35}
+                    easing="smooth"
+                    trigger="loop"
+                    pauseOnHover
+                  />
+                </span>{" "}
+                <span className="enter inline-block text-fg" style={step(1.3)}>
+                  Danish
+                </span>
+              </h1>
+
+              {/* Role & Academic degree subtitle */}
+              <div className="enter mt-4 sm:mt-4" style={step(2)}>
+                <p className="text-[20px] sm:text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
+                  Junior Full-Stack Web Developer
+                </p>
+                <div className="mt-2">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/[0.08] px-2.5 py-1 text-[13.5px] sm:text-[14.5px] font-medium text-fg">
+                    <GraduationCap
+                      aria-hidden="true"
+                      strokeWidth={1.9}
+                      className="h-4 w-4 text-gold shrink-0"
+                    />
+                    <span>4th-year Software Development student</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Pitch: fluid editorial typography with balanced optical ragging */}
+              <div className="enter mt-5 sm:mt-4.5 max-w-[32em] lg:max-w-[38em]" style={step(3)}>
+                <p className="text-[16px] sm:text-[19px] font-medium leading-[1.45] tracking-[-0.015em] text-fg text-balance">
+                  Hands-on experience building reliable{" "}
+                  <span className="whitespace-nowrap font-semibold">full-stack</span> web apps that
+                  solve <span className="whitespace-nowrap font-semibold">real-world</span>{" "}
+                  problems&nbsp;— from idea to working software.
+                </p>
+              </div>
             </div>
 
             {/* CTAs as physical keys */}
@@ -214,7 +225,7 @@ export function Hero() {
             >
               <a
                 href={`mailto:${PROFILE.email}`}
-                className={`btn-apple skeuo-key-ink group col-span-2 inline-flex h-12 sm:h-11 text-[15px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 sm:px-6 sm:text-[14px] font-medium tracking-[-0.01em] select-none ${FOCUS}`}
+                className={`btn-apple skeuo-key-ink group col-span-2 max-md:!border-transparent max-md:!bg-[linear-gradient(90deg,#4cc3ff_0%,#3b6fe0_50%,#25185f_100%)] max-md:!text-white max-md:!shadow-[0_10px_24px_-10px_rgba(59,111,224,0.8)] inline-flex h-12 sm:h-11 text-[15px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 sm:px-6 sm:text-[14px] font-medium tracking-[-0.01em] select-none ${FOCUS}`}
               >
                 <Mail
                   aria-hidden="true"
@@ -269,7 +280,9 @@ export function Hero() {
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="sm:hidden font-medium underline decoration-line-strong underline-offset-4">GitHub · danishsary8 ↗</span>
+                  <span className="sm:hidden font-medium underline decoration-line-strong underline-offset-4">
+                    GitHub · danishsary8 ↗
+                  </span>
                 </a>
               ) : null}
             </div>
@@ -308,7 +321,7 @@ export function Hero() {
           >
             {/* Editorial quote and handwritten signature above the card - anchored with a subtle gold hairline */}
             <div className="w-full pr-0.5 text-left">
-              <blockquote className="border-l-2 border-gold/65 pl-3 text-pretty text-fg/80 text-[11.5px] sm:text-[12px] font-normal leading-[1.45] tracking-[-0.01em]">
+              <blockquote className="border-l-2 border-gold/65 pl-3 max-md:rounded-2xl max-md:border max-md:border-l-2 max-md:border-line max-md:border-l-gold/65 max-md:bg-surface-2/70 max-md:p-4 max-md:italic max-md:shadow-[var(--elev-1)] text-pretty text-fg/80 text-[11.5px] sm:text-[12px] font-normal leading-[1.45] tracking-[-0.01em]">
                 <span
                   aria-hidden="true"
                   className="font-serif text-[16px] leading-none text-gold font-normal mr-1 select-none"

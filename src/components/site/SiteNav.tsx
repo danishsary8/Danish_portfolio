@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { FileText, Moon, Sun } from "lucide-react";
+import { FileText, Menu, Moon, Sun, X } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/content/portfolio";
 import { CV_HREF, getCvLinkProps } from "@/lib/cv-link";
 import { useTheme } from "@/lib/use-theme";
 import { PillNav } from "@/components/ui/PillNav";
 import { SlingButton } from "@/components/ui/SlingButton";
-import { MobileBottomNav } from "./MobileBottomNav";
 import { installAnchorScroll } from "@/lib/anchor-scroll";
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.href.slice(1));
@@ -69,6 +68,26 @@ export function SiteNav() {
   const { dark, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  // Phones: the header stays fixed, hides while reading down and returns on a small scroll up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const d = y - last;
+      if (y < 80) setHidden(false);
+      else if (d > 6) setHidden(true);
+      else if (d < -6) setHidden(false);
+      if (Math.abs(d) > 6) last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    if (hidden) setMenuOpen(false);
+  }, [hidden]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -87,11 +106,11 @@ export function SiteNav() {
   return (
     <>
       <header
-        className={`absolute md:fixed inset-x-0 top-0 z-50 px-5 py-3 max-md:pt-[70px] sm:px-6 sm:py-3.5 md:px-4 lg:px-8 transition-[background-color,border-color,box-shadow] duration-200 pointer-events-none ${
+        className={`fixed inset-x-0 top-0 z-50 px-5 py-3 sm:px-6 sm:py-3.5 md:px-4 lg:px-8 transition-[background-color,border-color,box-shadow,transform] duration-200 max-md:duration-300 pointer-events-none ${
           scrolled
-            ? "bg-transparent md:bg-bg/85 md:backdrop-blur-md md:border-b md:border-line/40 md:shadow-xs"
+            ? "bg-bg/85 backdrop-blur-md border-b border-line/40 shadow-xs"
             : "bg-transparent"
-        }`}
+        } ${hidden && !menuOpen ? "max-md:-translate-y-full" : ""}`}
       >
         <nav
           aria-label="Primary"
@@ -107,7 +126,13 @@ export function SiteNav() {
             >
               <span
                 aria-hidden="true"
-                className="nav-wordmark font-poster text-[17px] font-extrabold uppercase leading-none tracking-[0.14em] sm:text-[18px]"
+                className="font-poster text-[22px] font-extrabold leading-none tracking-[-0.03em] text-fg md:hidden"
+              >
+                <span className="text-gold">SARY</span> DANISH
+              </span>
+              <span
+                aria-hidden="true"
+                className="nav-wordmark max-md:hidden font-poster text-[17px] font-extrabold uppercase leading-none tracking-[0.14em] sm:text-[18px]"
               >
                 {PROFILE.shortName}
               </span>
@@ -154,38 +179,97 @@ export function SiteNav() {
               </div>
             ) : null}
 
-            {/* ReactBits SlingButton Theme Toggle */}
-            <SlingButton
-              onSend={toggle}
-              ariaLabel={themeLabel}
-              size={38}
-              strokeWidth={2}
-              padColor="var(--sl-c-pad)"
-              iconColor="var(--sl-c-icon)"
-              accentColor="var(--gold)"
-              wellColor="var(--sl-c-well)"
-              bandColor="var(--sl-c-band)"
-              shadow="var(--sl-c-shadow)"
-              flight={70}
-              particles={8}
-              className="group"
+            {/* Phones: sun / moon switch + section menu (owner sample). */}
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={dark ? "Light mode (dark mode is on)" : "Dark mode (light mode is on)"}
+              className="relative flex h-10 items-center gap-1 rounded-full border border-line bg-surface-1/80 p-1 shadow-xs md:hidden"
             >
-              {/* Both icons render; CSS picks one from the `dark` class so the first paint is right. */}
-              <Sun
-                className="hidden h-4.5 w-4.5 text-fg transition-transform duration-300 group-hover:rotate-12 group-hover:text-gold dark:block"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-              <Moon
-                className="h-4.5 w-4.5 text-fg transition-transform duration-300 group-hover:rotate-12 group-hover:text-gold dark:hidden"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </SlingButton>
+              <span className="grid h-8 w-9 place-items-center rounded-full bg-surface-2 text-fg shadow-sm dark:bg-transparent dark:text-fg-subtle dark:shadow-none">
+                <Sun className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className="grid h-8 w-9 place-items-center rounded-full text-fg-subtle dark:bg-surface-2 dark:text-fg dark:shadow-sm">
+                <Moon className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="grid h-11 w-11 place-items-center rounded-full text-fg md:hidden"
+            >
+              {menuOpen ? (
+                <X className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
+              ) : (
+                <Menu className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
+              )}
+            </button>
+
+            {/* ReactBits SlingButton Theme Toggle */}
+            <div className="hidden md:block">
+              <SlingButton
+                onSend={toggle}
+                ariaLabel={themeLabel}
+                size={38}
+                strokeWidth={2}
+                padColor="var(--sl-c-pad)"
+                iconColor="var(--sl-c-icon)"
+                accentColor="var(--gold)"
+                wellColor="var(--sl-c-well)"
+                bandColor="var(--sl-c-band)"
+                shadow="var(--sl-c-shadow)"
+                flight={70}
+                particles={8}
+                className="group"
+              >
+                {/* Both icons render; CSS picks one from the `dark` class so the first paint is right. */}
+                <Sun
+                  className="hidden h-4.5 w-4.5 text-fg transition-transform duration-300 group-hover:rotate-12 group-hover:text-gold dark:block"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <Moon
+                  className="h-4.5 w-4.5 text-fg transition-transform duration-300 group-hover:rotate-12 group-hover:text-gold dark:hidden"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+              </SlingButton>
+            </div>
           </div>
         </nav>
+        {menuOpen ? (
+          <div
+            id="mobile-menu"
+            className="pointer-events-auto mt-2 rounded-[24px] border border-line bg-surface-2 p-2 shadow-float md:hidden"
+          >
+            <ul>
+              {NAV_LINKS.map((link) => {
+                const on = active === link.href.slice(1);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={on ? "page" : undefined}
+                      className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-[16px] font-semibold text-fg ${on ? "bg-surface-1" : ""}`}
+                    >
+                      {link.label}
+                      {on ? (
+                        <span className="text-[12.5px] font-medium text-fg-subtle">
+                          you're here
+                        </span>
+                      ) : null}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
       </header>
-      <MobileBottomNav activeSection={active} />
     </>
   );
 }
