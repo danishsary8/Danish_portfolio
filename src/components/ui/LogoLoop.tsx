@@ -822,6 +822,7 @@ const createEngine = (root, track, config, setLayout) => {
   };
 
   const onScroll = () => {
+    if (!st.visible) return;
     const now = performance.now();
     const y = window.scrollY;
     if (st.scrollT && now > st.scrollT) {

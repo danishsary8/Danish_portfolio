@@ -22,6 +22,7 @@ export function PortfolioBackground() {
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
+      style={{ contain: "strict" }}
     >
       {/* Dark Theme Ambient Gradient Layer (Rich twilight obsidian / charcoal / radiant warm bronze) */}
       <div

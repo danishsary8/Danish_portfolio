@@ -23,7 +23,9 @@ export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
     // Top tab bar: shown on the first screen (above the name + theme toggle),
     // hides while reading downward, comes back on a small scroll up.
     let last = window.scrollY;
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const y = window.scrollY;
       const d = y - last;
       if (y < 120) setVisible(true);
@@ -31,9 +33,15 @@ export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
       else if (d > 6) setVisible(false);
       if (Math.abs(d) > 6) last = y;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {

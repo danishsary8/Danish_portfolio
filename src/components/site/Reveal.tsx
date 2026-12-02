@@ -7,12 +7,31 @@ type RevealProps = {
   className?: string;
 };
 
+let sharedObserver: IntersectionObserver | null = null;
+
+function getRevealObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || !("IntersectionObserver" in window)) return null;
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset["visible"] = "";
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "40px 0px -20px 0px" },
+    );
+  }
+  return sharedObserver;
+}
+
 /**
- * Fades content in when it scrolls into view, and replays every time you scroll down to it
- * again (slideshow feel): once the block has left the screen downward it resets, so the next
- * pass plays the transition again. Blocks above the viewport stay shown, so scrolling up never
- * reveals half-hidden content. Without JS nothing is hidden: the hidden state only applies
- * under `html.js`.
+ * Reveals content smoothly once as it scrolls into view, using a single shared
+ * IntersectionObserver. Once revealed, blocks stay visible so fast scrolling up
+ * or down never causes elements to disappear, flicker, or replay heavy slideshows.
+ * Without JS nothing is hidden: the hidden state only applies under `html.js`.
  */
 export function Reveal({ children, as: Tag = "div", index = 0, className }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
@@ -20,32 +39,13 @@ export function Reveal({ children, as: Tag = "div", index = 0, className }: Reve
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) {
+    const observer = getRevealObserver();
+    if (!observer) {
       el.dataset["visible"] = "";
       return;
     }
-    const show = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) el.dataset["visible"] = "";
-      },
-      { rootMargin: "-30px 0px -50px 0px" },
-    );
-    // Reset once the block has left the viewport in either direction (scrolling down or scrolling up),
-    // so returning to it from either direction always triggers the entrance transition.
-    const reset = new IntersectionObserver(
-      ([entry]) => {
-        if (entry && !entry.isIntersecting) {
-          delete el.dataset["visible"];
-        }
-      },
-      { rootMargin: "20px 0px 20px 0px" },
-    );
-    show.observe(el);
-    reset.observe(el);
-    return () => {
-      show.disconnect();
-      reset.disconnect();
-    };
+    observer.observe(el);
+    return () => observer.unobserve(el);
   }, []);
 
   return (

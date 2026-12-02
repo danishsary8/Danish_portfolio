@@ -118,14 +118,16 @@ export function OrbitImages({
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!isPaused()) phase = (phase + (dt / duration) * TAU) % TAU;
-      itemRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const p = place(phase + (i / n) * TAU, rx, ry, tilt, depth);
-        el.style.transform = styleFor(p).transform as string;
-        el.style.opacity = String(p.opacity.toFixed(3));
-        el.style.zIndex = p.front > 0.5 ? "3" : "1";
-      });
+      if (!isPaused() && !document.hidden) {
+        phase = (phase + (dt / duration) * TAU) % TAU;
+        itemRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const p = place(phase + (i / n) * TAU, rx, ry, tilt, depth);
+          el.style.transform = styleFor(p).transform as string;
+          el.style.opacity = String(p.opacity.toFixed(3));
+          el.style.zIndex = p.front > 0.5 ? "3" : "1";
+        });
+      }
       raf = visible ? requestAnimationFrame(frame) : 0;
     };
 

@@ -40,24 +40,29 @@ function useActiveSection() {
 
     els.forEach((el) => io.observe(el));
 
-    const handleScroll = () => {
-      const aboutEl = document.getElementById("about");
+    const aboutEl = document.getElementById("about");
+    let raf = 0;
+    const checkTop = () => {
+      raf = 0;
       if (aboutEl) {
-        const rect = aboutEl.getBoundingClientRect();
-        if (rect.top > window.innerHeight * 0.45) {
+        if (aboutEl.getBoundingClientRect().top > window.innerHeight * 0.45) {
           setActive("");
         }
       } else if (window.scrollY < 200) {
         setActive("");
       }
     };
+    const handleScroll = () => {
+      if (!raf) raf = requestAnimationFrame(checkTop);
+    };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    checkTop();
 
     return () => {
       io.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -71,30 +76,33 @@ export function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  // Phones: the header stays fixed, hides while reading down and returns on a small scroll up.
+  // Single rAF-throttled scroll handler for both header tint and mobile hide-on-scroll.
   useEffect(() => {
     let last = window.scrollY;
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const y = window.scrollY;
+      setScrolled(y > 8);
       const d = y - last;
       if (y < 80) setHidden(false);
       else if (d > 6) setHidden(true);
       else if (d < -6) setHidden(false);
       if (Math.abs(d) > 6) last = y;
     };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
   useEffect(() => {
     if (hidden) setMenuOpen(false);
   }, [hidden]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const themeLabel = dark ? "Switch to light theme" : "Switch to dark theme";
 

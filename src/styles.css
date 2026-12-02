@@ -1179,21 +1179,18 @@
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-/* Scroll reveal: only hidden once the inline head script has marked JS as available. */
+/* Scroll reveal: compositor-only opacity + subtle translate for smooth 60/120fps scrolling. */
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(8px);
-  filter: blur(4px);
   transition:
-    opacity 500ms var(--ease-out),
-    transform 500ms var(--ease-out),
-    filter 500ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 50ms);
+    opacity 340ms var(--ease-out),
+    transform 340ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 35ms);
 }
 .js [data-reveal][data-visible] {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1661,6 +1658,8 @@
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .deck-card {
       position: relative;
+      contain: layout paint;
+      backface-visibility: hidden;
       transform-origin: 50% 0%;
       animation: deck-recede linear both;
       animation-timeline: var(--deck-tl);
@@ -1701,7 +1700,7 @@
 }
 .mask-rise > span {
   display: inline-block;
-  transition: transform 700ms var(--ease-out);
+  transition: transform 420ms var(--ease-out);
 }
 .js [data-reveal]:not([data-visible]) .mask-rise > span {
   transform: translateY(105%);
@@ -1829,31 +1828,29 @@
 }
 @keyframes scroll-reveal-word {
   from {
-    opacity: 0.16;
-    filter: blur(4px);
+    opacity: 0.22;
   }
   to {
     opacity: 1;
-    filter: blur(0);
   }
 }
 
-/* About slideshow: columns slide in from opposite sides, like a slide transition. */
+/* Subtle horizontal entrance (kept short and calm so fast scrolling stays smooth). */
 .js [data-reveal].slide-from-left:not([data-visible]) {
-  transform: translateX(-48px);
+  transform: translateX(-16px);
 }
 .js [data-reveal].slide-from-right:not([data-visible]) {
-  transform: translateX(48px);
+  transform: translateX(16px);
 }
 .js [data-reveal].slide-from-left,
 .js [data-reveal].slide-from-right {
-  transition-duration: 700ms;
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transition-duration: 380ms;
+  transition-delay: calc(var(--i, 0) * 45ms);
 }
 /* "Right now" track: the backend bar draws in once its widget is revealed. */
 .about-track-fill {
   transform-origin: left center;
-  transition: transform 900ms var(--ease-out) 250ms;
+  transition: transform 550ms var(--ease-out) 120ms;
 }
 .js [data-reveal]:not([data-visible]) .about-track-fill {
   transform: scaleX(0);
@@ -1971,14 +1968,13 @@
     box-shadow 220ms var(--ease-out);
 }
 .js [data-reveal][data-visible] .skills-cell {
-  animation: skills-cell-in 600ms var(--ease-out) backwards;
-  animation-delay: calc(var(--i) * 80ms + 80ms);
+  animation: skills-cell-in 380ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 40ms + 40ms);
 }
 @keyframes skills-cell-in {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
-    filter: blur(4px);
+    transform: translateY(10px);
   }
 }
 .skills-core-name::after {
@@ -2105,16 +2101,16 @@
   transform: scaleX(0);
 }
 .js [data-reveal] .exp-timeline-fill {
-  transition: transform 1200ms var(--ease-out) 150ms;
+  transition: transform 650ms var(--ease-out) 100ms;
 }
 .js [data-reveal][data-visible] .exp-milestone {
-  animation: exp-pop 500ms var(--ease-out) backwards;
-  animation-delay: calc(var(--i) * 300ms + 150ms);
+  animation: exp-pop 320ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 120ms + 100ms);
 }
 @keyframes exp-pop {
   from {
     opacity: 0;
-    filter: blur(3px);
+    transform: translateY(6px);
   }
 }
 .exp-award-wash {
@@ -2187,8 +2183,8 @@
 }
 .js [data-reveal] .edu-track-line {
   transform: scaleX(0);
-  transition: transform 900ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 120ms + 150ms);
+  transition: transform 550ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms + 100ms);
 }
 .js [data-reveal][data-visible] .edu-track-line {
   transform: none;
@@ -2390,21 +2386,19 @@
   pointer-events: none;
 }
 
-/* Phones: slideshow-style reveals. Each block rises in like the next slide
-   (longer travel, slight scale), and side slides use a shorter run so nothing
-   pokes past the screen edge. Reduced motion keeps the fade only. */
+/* Phones: light, crisp reveals with minimal travel so fast touch scrolling stays smooth. */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .js [data-reveal]:not([data-visible]) {
-    transform: translateY(28px) scale(0.97);
+    transform: translateY(12px);
   }
   .js [data-reveal] {
-    transition-duration: 650ms;
-    transition-delay: calc(var(--i, 0) * 70ms);
+    transition-duration: 340ms;
+    transition-delay: calc(var(--i, 0) * 30ms);
   }
   .js [data-reveal].slide-from-left:not([data-visible]) {
-    transform: translateX(-24px) scale(0.98);
+    transform: translateX(-12px);
   }
   .js [data-reveal].slide-from-right:not([data-visible]) {
-    transform: translateX(24px) scale(0.98);
+    transform: translateX(12px);
   }
 }
