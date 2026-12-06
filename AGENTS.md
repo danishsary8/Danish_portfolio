@@ -261,7 +261,7 @@ All components must draw strictly from these authentic biographical facts. Never
 - **Developer:** Sary Danish (goes by Danish)
 - **Role:** Junior Web Developer / 4th-Year Software Development Student at Norton University
 - **Location:** Phnom Penh, Cambodia (`ICT UTC+7`)
-- **Email:** `danishsary4@gmail.com`
+- **Email:** `danishsary3@gmail.com`
 - **GitHub:** `https://github.com/danishsary8`
 - **Telegram:** `@sarydanish`
 - **Address:** Russey Keo, Phnom Penh
