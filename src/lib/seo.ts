@@ -3,7 +3,7 @@
 export const SITE_URL = "https://sarydanish.vercel.app";
 export const SEO_TITLE = "Sary Danish — Junior Full-Stack Developer | Phnom Penh";
 export const SEO_DESCRIPTION =
-  "Junior Full-Stack Developer and 4th-year Software Development student at Norton University, looking for full-time work in Phnom Penh. 7 projects built with React, TypeScript, Laravel and PostgreSQL: secure REST APIs, KHQR payments, AI features and English/Khmer apps. 1st place, Norton project competition 2026. Email: danishsary4@gmail.com";
+  "Junior Full-Stack Developer and 4th-year Software Development student at Norton University, looking for full-time work in Phnom Penh. 7 projects built with React, TypeScript, Laravel and PostgreSQL: secure REST APIs, KHQR payments, AI features and English/Khmer apps. 1st place, Norton project competition 2026.";
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 const OG_ALT =
   "Sary Danish, Junior Full-Stack Developer in Phnom Penh: React, TypeScript, Laravel, PostgreSQL";
