@@ -423,7 +423,7 @@ export function Contact() {
                   icon={<FileText className="h-5 w-5" strokeWidth={1.75} />}
                   tint="#6B6B75"
                   label="Résumé"
-                  note="PDF · 4 pages"
+                  note="PDF · 1 page"
                   href={CV_HREF}
                   external
                   value="Download CV"
