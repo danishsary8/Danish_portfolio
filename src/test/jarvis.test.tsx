@@ -136,7 +136,7 @@ describe("Jarvis knowledge", () => {
   it("compiles a grounded prompt that cross-references contacts, stack and new facts", () => {
     for (const s of [
       "@sarydanish",
-      "danishsary3@gmail.com",
+      "danishsary4@gmail.com",
       "087 680 999",
       "github.com/danishsary8",
     ]) {
@@ -451,7 +451,7 @@ describe("Jarvis markdown", () => {
       "- one",
       "1. first",
       "",
-      "Mail danishsary3@gmail.com, Telegram @sarydanish, github.com/danishsary8, linkedin.com/in/sarydanish, call 087 680 999. [x](javascript:alert(1))",
+      "Mail danishsary4@gmail.com, Telegram @sarydanish, github.com/danishsary8, linkedin.com/in/sarydanish, call 087 680 999. [x](javascript:alert(1))",
     ].join("\n");
     const { container } = render(<JarvisMarkdown text={md} />);
     expect(container.querySelector("blockquote")?.textContent).toBe("A short quote");
@@ -459,7 +459,7 @@ describe("Jarvis markdown", () => {
     expect(container.querySelector("ul li")?.textContent).toBe("one");
     expect(container.querySelector("ol li")?.textContent).toBe("first");
     expect(Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual([
-      "mailto:danishsary3@gmail.com",
+      "mailto:danishsary4@gmail.com",
       "https://t.me/sarydanish",
       "https://github.com/danishsary8",
       "https://www.linkedin.com/in/sarydanish/",
@@ -471,7 +471,7 @@ describe("Jarvis markdown", () => {
     expect(stabilizeStreaming("Uses **Rea")).toBe("Uses **Rea**");
     expect(stabilizeStreaming("Uses **")).toBe("Uses");
     expect(stabilizeStreaming("Reads *Atomic Hab")).toBe("Reads *Atomic Hab*");
-    expect(stabilizeStreaming("Email danishsary3@gm")).toBe("Email ");
+    expect(stabilizeStreaming("Email danishsary4@gm")).toBe("Email ");
     expect(stabilizeStreaming("See [the PDF](/sary-d")).toBe("See the PDF");
     expect(stabilizeStreaming("Run `npm")).toBe("Run `npm`");
     expect(stabilizeStreaming("- one\n- ")).toBe("- one\n");

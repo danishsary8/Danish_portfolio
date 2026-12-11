@@ -12,7 +12,7 @@ export const PROFILE = {
   goal: "My ambition is to become a skilled engineer who builds something new: complete, real-world applications that solve real problems and are genuinely useful to people, contributing fresh ideas both as part of a team and on my own.",
   timezone: "Asia/Phnom_Penh",
   timezoneLabel: "ICT",
-  email: "danishsary3@gmail.com",
+  email: "danishsary4@gmail.com",
   phone: "087 680 999",
   github: "https://github.com/danishsary8",
   githubHandle: "danishsary8",

@@ -12,7 +12,7 @@ The application is engineered as a high-craft single-page editorial interface co
 
 - **Developer:** Sary Danish (Danish)
 - **Location:** Phnom Penh, Cambodia (`ICT UTC+7`)
-- **Email:** `danishsary3@gmail.com`
+- **Email:** `danishsary4@gmail.com`
 - **GitHub:** [https://github.com/danishsary8](https://github.com/danishsary8)
 - **Degree:** B.S. in Software Development, Norton University (2023 – Expected 2027)
 - **Honors:** Winner of AI Expert System Competition 2026, Norton University

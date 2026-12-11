@@ -28,7 +28,7 @@ Not yet on the site. Use only when Danish asks. Certificate images were shared i
 ## To do later (remind Danish)
 - **Contact form → Web3Forms key (not done yet, owner will deploy later).** The form code is ready
   (`src/components/site/Contact.tsx`). Until the key is set it falls back to opening the email app.
-  Steps: get a free key at https://web3forms.com with danishsary3@gmail.com → Vercel project
+  Steps: get a free key at https://web3forms.com with danishsary4@gmail.com → Vercel project
   `danish-portfolio` → Settings → Environment Variables → `VITE_WEB3FORMS_KEY` = key (Production,
   Preview, Development) → Redeploy → send one test message and check Gmail.
 - Update the CV PDF to match the site: TypeScript and SQL in skills, ACE 2024 – 2026,

@@ -807,7 +807,7 @@ export function shouldShowContactCard({ topic, userText, replyText }) {
   return (
     CONTACT_TOPICS.has(topic) ||
     CONTACT_INTENT.test(userText || "") ||
-    /@sarydanish|danishsary3@gmail\.com|linkedin\.com\/in\/sarydanish/i.test(replyText || "")
+    /@sarydanish|danishsary4@gmail\.com|linkedin\.com\/in\/sarydanish/i.test(replyText || "")
   );
 }
 
