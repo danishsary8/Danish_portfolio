@@ -86,7 +86,7 @@ export function PortraitCard({ onView }: { onView: () => void }) {
       onClick={onCardClick}
       onPointerEnter={preloadBadgeFaces}
       title={flipped ? "Click to flip back" : "Click to flip"}
-      className="card-portrait-shadow relative h-[410px] w-full max-w-[276px] sm:max-w-[280px] cursor-pointer select-none rounded-[24px] perspective-[1400px]"
+      className="relative h-[410px] w-full max-w-[276px] sm:max-w-[280px] cursor-pointer select-none rounded-[24px] perspective-[1400px]"
     >
       <div
         className={`relative h-full w-full transform-3d transition-transform duration-[700ms] ease-[var(--ease-in-out)] motion-reduce:transition-none ${
@@ -140,6 +140,11 @@ const CARD_DATA = [
 function CardBack() {
   return (
     <div className="card-stock card-portrait-shadow relative flex h-full w-full flex-col overflow-hidden rounded-[24px] text-left text-white">
+      {/* Hairline specular rim kept as an inner overlay so it never overrides card-portrait-shadow. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_0_0_1px_rgba(255,255,255,0.05)]"
+      />
       {/* Magnetic stripe, edge to edge. */}
       <div aria-hidden="true" className="card-magstripe mt-3 h-8.5 w-full shrink-0" />
 
