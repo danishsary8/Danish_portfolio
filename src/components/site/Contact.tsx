@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -442,7 +442,8 @@ export function Contact() {
 }
 
 export function SiteFooter() {
-  const currentYear = new Date().getFullYear();
+  // Match the static document during hydration, even across New Year.
+  const currentYear = useHydrated() ? new Date().getFullYear() : import.meta.env.BUILD_YEAR;
 
   return (
     <footer className="relative border-t border-line bg-surface-1/60 overflow-hidden">

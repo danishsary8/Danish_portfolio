@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
-import { JarvisChat } from "@/components/JarvisChat";
+type ChatPanel = typeof import("@/components/JarvisChat").JarvisChat;
 
 export type BotState = "idle" | "listening" | "greeting" | "ready";
 
@@ -9,7 +9,8 @@ const SEEN_KEY = "jarvis-seen-v1";
 
 export function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const [JarvisChat, setPanel] = useState<ChatPanel | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isThinking, setIsThinking] = useState(false);
   const [unread, setUnread] = useState(false);
@@ -18,7 +19,7 @@ export function ChatbotWidget() {
   const isOpenRef = useRef(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    // Session storage is unavailable during SSR.
     try {
       if (!window.sessionStorage.getItem(SEEN_KEY)) setUnread(true);
     } catch {
@@ -30,7 +31,26 @@ export function ChatbotWidget() {
     isOpenRef.current = isOpen;
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen || JarvisChat) return;
+    let cancelled = false;
+    import("@/components/JarvisChat").then(
+      (mod) => {
+        if (!cancelled) setPanel(() => mod.JarvisChat);
+      },
+      () => {
+        if (cancelled) return;
+        setLoadFailed(true);
+        setIsOpen(false);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, JarvisChat]);
+
   const handleToggle = () => {
+    setLoadFailed(false);
     setIsOpen((prev) => !prev);
     if (unread) {
       setUnread(false);
@@ -64,7 +84,9 @@ export function ChatbotWidget() {
   return (
     <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom,0px))] right-3.5 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end pointer-events-none select-none">
       {/* Jarvis chat window (client only; stays mounted so a pending reply survives closing) */}
-      {isMounted && (
+      {loadFailed && <span role="alert">Chat unavailable. Tap to retry.</span>}
+      {isOpen && !JarvisChat && <span role="status">Loading Jarvis…</span>}
+      {JarvisChat && (
         <JarvisChat
           open={isOpen}
           onClose={handleClose}

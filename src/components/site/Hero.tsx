@@ -54,6 +54,7 @@ function StackChip({ tech }: { tech: string }) {
     >
       {logo ? (
         <img
+          fetchPriority="low"
           src={logo.src}
           alt=""
           width={16}
@@ -110,6 +111,7 @@ export function Hero() {
               <div className="max-md:mb-6 max-md:flex max-md:items-center max-md:gap-4">
                 <span className="enter relative shrink-0 md:hidden">
                   <img
+                    fetchPriority="high"
                     src={ASSETS.profile.photo}
                     alt=""
                     width={96}
@@ -128,6 +130,7 @@ export function Hero() {
                     style={step(0)}
                   >
                     <img
+                      fetchPriority="high"
                       src={ASSETS.profile.photo}
                       alt=""
                       width={40}

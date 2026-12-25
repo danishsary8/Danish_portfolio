@@ -5,6 +5,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useHydrated,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -14,6 +15,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ChatbotWidget } from "@/components/site/ChatbotWidget";
+
+const fontCss =
+  "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600..800&family=Allura&display=swap";
 
 const primaryBtn =
   "press inline-flex h-10 items-center justify-center rounded-control bg-fg px-4 text-[14px] font-medium text-bg transition-[transform,opacity] duration-150 hover:opacity-90";
@@ -101,10 +105,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600..800&family=Allura&display=swap",
-      },
       // SD monogram icons (owner request; replaced the Lovable favicon).
       { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
@@ -118,10 +118,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const fontsEnabled = useHydrated();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* Fetch immediately without blocking paint. Keep fonts available without JS. */}
+        <link rel="preload" as="style" href={fontCss} />
+        {fontsEnabled && <link rel="stylesheet" href={fontCss} />}
+        <noscript>
+          <link rel="stylesheet" href={fontCss} />
+        </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='dark'){d.classList.add('dark');}}catch(e){}})();`,

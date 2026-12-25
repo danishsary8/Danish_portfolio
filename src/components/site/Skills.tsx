@@ -80,6 +80,8 @@ function Logo({ name, size }: { name: string; size: string }) {
       {path && !failed ? (
         <img
           ref={img}
+          loading="lazy"
+          fetchPriority="low"
           src={`${DEVICON}/${path}.svg`}
           alt=""
           decoding="async"
