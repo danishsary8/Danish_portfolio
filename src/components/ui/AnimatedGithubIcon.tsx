@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, useMemo, type ComponentType } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { SiGithub } from "react-icons/si";
-import githubLottieData from "@/assets/github-lottie.json";
 import { useTheme } from "@/lib/use-theme";
 
 interface AnimatedGithubIconProps {
@@ -14,7 +13,7 @@ export function AnimatedGithubIcon({
   dark: propDark,
   "aria-hidden": ariaHidden = true,
 }: AnimatedGithubIconProps) {
-  const [LottieComponent, setLottieComponent] = useState<ComponentType<any> | null>(null);
+  const [animation, setAnimation] = useState<typeof import("./github-animation") | null>(null);
   const [inView, setInView] = useState(false);
   const probe = useRef<HTMLSpanElement>(null);
   const { dark: contextDark } = useTheme();
@@ -34,12 +33,12 @@ export function AnimatedGithubIcon({
   }, []);
 
   useEffect(() => {
-    if (!inView || LottieComponent) return;
+    if (!inView || animation) return;
     let active = true;
-    import("lottie-react")
+    import("./github-animation")
       .then((mod) => {
         if (active) {
-          setLottieComponent(() => mod.Lottie);
+          setAnimation(mod);
         }
       })
       .catch(() => {
@@ -48,12 +47,15 @@ export function AnimatedGithubIcon({
     return () => {
       active = false;
     };
-  }, [inView, LottieComponent]);
+  }, [inView, animation]);
+
+  const githubLottieData = animation?.data;
 
   // Adapt the Lottie fill color according to theme
   // In dark theme: bright white [1, 1, 1, 1]
   // In light theme: rich dark [0.07, 0.07, 0.07, 1]
   const animationData = useMemo(() => {
+    if (!githubLottieData) return null;
     try {
       const cloned = JSON.parse(JSON.stringify(githubLottieData));
       const targetColor = isDark ? [1, 1, 1, 1] : [0.07, 0.07, 0.07, 1];
@@ -67,9 +69,9 @@ export function AnimatedGithubIcon({
     } catch {
       return githubLottieData;
     }
-  }, [isDark]);
+  }, [isDark, githubLottieData]);
 
-  const Lottie = LottieComponent;
+  const Lottie = animation?.LottieLight;
   const live = Boolean(Lottie && inView);
 
   // One stable wrapper, so the observer keeps watching the same element when the icon swaps.

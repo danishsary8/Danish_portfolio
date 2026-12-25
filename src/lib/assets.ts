@@ -6,7 +6,6 @@
  */
 
 import photo from "@/assets/danish-photo.jpg";
-import { DANISH_PHOTO_DATA_URI } from "@/assets/danish-photo.base64";
 import chatbotIcon from "@/assets/chatbot.png";
 import signature from "@/assets/signature.png";
 import signatureTransparent from "@/assets/signature-transparent.png";
@@ -63,7 +62,7 @@ export const ASSETS = {
     alt: "Sary Danish AI Assistant",
   },
   profile: {
-    photo: DANISH_PHOTO_DATA_URI || photo,
+    photo,
     photoUrl: photo,
     alt: "Sary Danish — Junior Full-Stack Developer & Software Development Student",
     // Owner's handwritten signature (blue ink on white), used on the hero card back.

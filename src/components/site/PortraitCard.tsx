@@ -152,6 +152,7 @@ function CardBack() {
       <div className="px-4 pt-2">
         <div className="card-sigpanel relative h-11 overflow-hidden rounded-[4px]">
           <img
+            fetchPriority="low"
             src={ASSETS.profile.signature}
             alt={`Signature of ${PROFILE.name}`}
             width={1024}
@@ -252,6 +253,7 @@ function CardFront({ onView }: { onView: () => void }) {
     >
       <figure className="absolute inset-0 m-0 whitespace-normal text-left">
         <img
+          fetchPriority="high"
           src={ASSETS.profile.photo}
           alt={`Portrait of ${PROFILE.name}`}
           width={680}
