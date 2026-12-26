@@ -32,8 +32,8 @@ Keep these interactions out of the public page cache.
 
 ## Reproduce
 
-From the repository root with Node 24 and npm 11, use the existing installation or run
-`npm install --no-save`. The original lockfile lacks two peer entries for npm ci.
+From the repository root with Node 24.15+ and npm 11, use the existing installation or run
+`npm ci`.
 
 ```sh
 npx tsc --noEmit && npm test -- --run

@@ -167,7 +167,16 @@ function loadSession() {
           m.text &&
           (m.sender === "user" || m.sender === "bot"),
       )
-      .map((m) => (m.kind === "welcome" ? { ...m, text: JARVIS_WELCOME } : m));
+      .slice(-MAX_STORED_MESSAGES)
+      .map((m, index) => ({
+        ...m,
+        id: typeof m.id === "string" && m.id ? m.id : `restored-${index}`,
+        text: m.kind === "welcome" ? JARVIS_WELCOME : m.text,
+        time: typeof m.time === "string" ? m.time : "",
+        followUps: Array.isArray(m.followUps)
+          ? m.followUps.filter((question) => typeof question === "string" && question.trim())
+          : [],
+      }));
     return ok.length ? ok : null;
   } catch {
     return null;

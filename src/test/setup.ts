@@ -66,7 +66,7 @@ if (typeof Element !== "undefined") {
 }
 
 if (typeof HTMLCanvasElement !== "undefined") {
-  (HTMLCanvasElement.prototype as any).getContext = () => ({
+  const getContext = () => ({
     fillRect: () => {},
     clearRect: () => {},
     getImageData: () => ({ data: [] }),
@@ -94,4 +94,5 @@ if (typeof HTMLCanvasElement !== "undefined") {
     fillStyle: "",
     strokeStyle: "",
   });
+  Object.assign(HTMLCanvasElement.prototype, { getContext });
 }
