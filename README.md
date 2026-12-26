@@ -155,18 +155,18 @@ Project screenshots are registered in `src/lib/assets.ts` and managed via CDN as
 
 ### Prerequisites
 
-- Node.js `v20.x` or later (or Bun `v1.1+`)
+- Node.js 24.15+ on the 24.x line (tested with 24.22.3)
 - npm or bun package manager
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/danishsary8/portfolio.git
-cd portfolio
+git clone https://github.com/danishsary8/Danish_portfolio.git
+cd Danish_portfolio
 
 # Install dependencies
-npm install
+npm ci
 ```
 
 ### Development Server
@@ -179,7 +179,7 @@ npm run dev
 ### Automated Test Suite
 
 ```bash
-# Run full Vitest regression suite (all 14 tests)
+# Run full Vitest regression suite
 npm test
 ```
 

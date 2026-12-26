@@ -43,7 +43,15 @@ export const CONTACT = {
 };
 
 /** The stack Danish leads with. Repeated in several prompt sections on purpose. */
-export const CORE_STACK = ["React", "TypeScript", "Laravel", "PostgreSQL", "Supabase", "Docker", "Flutter"];
+export const CORE_STACK = [
+  "React",
+  "TypeScript",
+  "Laravel",
+  "PostgreSQL",
+  "Supabase",
+  "Docker",
+  "Flutter",
+];
 
 export const PROFILE = {
   name: "Sary Danish",
@@ -195,26 +203,40 @@ export const SKILLS = [
   { area: "Databases", items: ["PostgreSQL", "Supabase", "Neon", "Oracle"] },
   {
     area: "Tools & Hosting",
-    items: ["Git", "GitHub", "Docker", "Postman", "Vercel", "Render", "Netlify", "Cloudflare", "VS Code"],
+    items: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "Vercel",
+      "Render",
+      "Netlify",
+      "Cloudflare",
+      "VS Code",
+    ],
   },
   {
     area: "Also used in projects",
-    items: ["Python", "Flask", "Java", "Flutter", "Dart", "Node.js", "Express", "Next.js", "Firebase"],
+    items: [
+      "Python",
+      "Flask",
+      "Java",
+      "Flutter",
+      "Dart",
+      "Node.js",
+      "Express",
+      "Next.js",
+      "Firebase",
+    ],
   },
-  { area: "Sign-in & Security", items: ["JWT", "OTP", "Google OAuth", "Firebase Auth", "Staff 2FA"] },
+  {
+    area: "Sign-in & Security",
+    items: ["JWT", "OTP", "Google OAuth", "Firebase Auth", "Staff 2FA"],
+  },
 ];
 
 /** Tools Danish has NOT used professionally. Jarvis must never claim them. */
-export const NOT_ON_CV = [
-  "Vue",
-  "Angular",
-  "Redux",
-  "AWS",
-  "Azure",
-  "Kubernetes",
-  "Rust",
-  "Go",
-];
+export const NOT_ON_CV = ["Vue", "Angular", "Redux", "AWS", "Azure", "Kubernetes", "Rust", "Go"];
 
 /**
  * Projects, most important first. To add one, copy an entry.
@@ -228,7 +250,8 @@ export const PROJECTS = [
     oneLiner:
       "a bilingual Khmer/English online bookstore for Cambodia with AI book search, Bakong KHQR & cash checkout, live order tracking, staff dashboards and Telegram alerts",
     stack: ["React", "TypeScript", "Laravel", "PostgreSQL", "Tailwind CSS", "REST APIs"],
-    hosting: "Frontend on Vercel, Laravel API on Render, database on Supabase, private ebook files on Cloudflare R2",
+    hosting:
+      "Frontend on Vercel, Laravel API on Render, database on Supabase, private ebook files on Cloudflare R2",
     features: [
       "AI search by meaning and similar-book picks",
       "sign-in with email OTP, Google, Facebook or Telegram, plus staff 2FA",
@@ -276,7 +299,8 @@ export const PROJECTS = [
     id: "loomora",
     name: "Loomora",
     kind: "day and focus planner (installable PWA)",
-    oneLiner: "a day and focus planner that puts to-dos and a weekly routine on one Today screen, with an AI assistant and offline support",
+    oneLiner:
+      "a day and focus planner that puts to-dos and a weekly routine on one Today screen, with an AI assistant and offline support",
     stack: ["React", "TypeScript", "Tailwind CSS", "Laravel", "PostgreSQL"],
     hosting: "Frontend on Vercel, Laravel API on Render, database on Neon",
     features: [
@@ -287,9 +311,7 @@ export const PROJECTS = [
       "Ask Loomora, an AI assistant that suggests to-dos and time blocks for your day",
       "phone reminders (web push) even when the app is closed, plus email verification and Google sign-in",
     ],
-    engineering: [
-      "56 REST API endpoints, 985 frontend tests and 714 backend tests passing in CI",
-    ],
+    engineering: ["56 REST API endpoints, 985 frontend tests and 714 backend tests passing in CI"],
     inspiration:
       "Inspired by Danish's own habit building: he reads *Atomic Habits* every night and tracks his habits daily.",
     links: [["Live app", "https://loomora-craft.vercel.app/"]],
@@ -330,7 +352,8 @@ export const PROJECTS = [
     ],
     role: "Google sign-in, responsive bilingual UI redesign, and edge-case QA testing before the live demo",
     team: true,
-    award: "1st Place (Team of 4) — AI Expert System and Innovation 2026, September 26, 2026 (Norton University)",
+    award:
+      "1st Place (Team of 4) — AI Expert System and Innovation 2026, September 26, 2026 (Norton University)",
     links: [["Live demo", "https://diabetes-expert-system-chi.vercel.app/"]],
     notes: [
       "Team of 4 project: never claim Danish built the whole system or the inference engine alone; highlight his exact role (Google sign-in, bilingual UI redesign, QA testing).",
@@ -360,7 +383,8 @@ export const PROJECTS = [
     id: "sport",
     name: "Sport Heaven",
     kind: "sports shop (full-stack e-commerce demo)",
-    oneLiner: "a Phnom Penh online sports shop for football boots and national-team jerseys, with custom printing, KHQR/card checkout and 3-store pickup",
+    oneLiner:
+      "a Phnom Penh online sports shop for football boots and national-team jerseys, with custom printing, KHQR/card checkout and 3-store pickup",
     stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
     hosting: "Shop on Vercel, Node.js/Express API on Render",
     features: [
@@ -370,9 +394,7 @@ export const PROJECTS = [
       "phone OTP or Google sign-in (Firebase Auth), English and Khmer support",
       "order emails, Telegram updates and a back office for staff across three stores",
     ],
-    engineering: [
-      "660+ API tests and 260+ shop tests passing in CI",
-    ],
+    engineering: ["660+ API tests and 260+ shop tests passing in CI"],
     links: [["Live demo store", "https://sportheaven.vercel.app/"]],
     notes: ["It is a live demo store, not a real business."],
     keywords: [
@@ -391,7 +413,8 @@ export const PROJECTS = [
     id: "pitchkh",
     name: "PitchKH",
     kind: "pitch booking app (Telegram Mini App & web)",
-    oneLiner: "a Khmer/English app and Telegram Mini App to book football, volleyball or tennis pitches across 3 Phnom Penh branches in one minute",
+    oneLiner:
+      "a Khmer/English app and Telegram Mini App to book football, volleyball or tennis pitches across 3 Phnom Penh branches in one minute",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     hosting: "Hosted on Vercel with PostgreSQL on Neon",
     features: [
@@ -421,7 +444,8 @@ export const PROJECTS = [
     id: "driving",
     name: "Driving Rules",
     kind: "Cambodia driving theory learning app (Flutter)",
-    oneLiner: "an offline Khmer/English Flutter app for Cambodia's driving theory exam with 249 questions, road-sign flashcards and timed practice exams",
+    oneLiner:
+      "an offline Khmer/English Flutter app for Cambodia's driving theory exam with 249 questions, road-sign flashcards and timed practice exams",
     stack: ["Flutter", "Dart", "GetX", "GetStorage"],
     hosting: "Web demo on Netlify (phone-first, works offline)",
     features: [
@@ -456,7 +480,8 @@ export const PROJECTS = [
     id: "silou",
     name: "SILOU",
     kind: "fashion & streetwear shopping app (Flutter demo)",
-    oneLiner: "a Flutter fashion and streetwear shopping app for iOS, Android and web with 360° product views, monogram studio and courier tracking",
+    oneLiner:
+      "a Flutter fashion and streetwear shopping app for iOS, Android and web with 360° product views, monogram studio and courier tracking",
     stack: ["Flutter", "Dart", "GetX", "GetStorage"],
     hosting: "Web demo on Netlify",
     features: [
@@ -477,7 +502,11 @@ export const PROJECTS = [
       "flutter app",
       "shopping app",
     ],
-    followUps: ["What is the Driving Rules app?", "Tell me about Sport Heaven", "Tell me about Bookly"],
+    followUps: [
+      "What is the Driving Rules app?",
+      "Tell me about Sport Heaven",
+      "Tell me about Bookly",
+    ],
   },
 ];
 
@@ -590,7 +619,10 @@ const PLAYBOOK = [
         "Laravel and PHP, REST APIs, SQL, plus Flask/Python and Node.js/Express in projects. Java is also on his CV.",
       ],
       ["Databases?", "PostgreSQL (his main one), Supabase, Neon and Oracle."],
-      ["Mobile?", "Flutter and Dart: Driving Rules (offline driving exam app) and SILOU (fashion shopping app demo)."],
+      [
+        "Mobile?",
+        "Flutter and Dart: Driving Rules (offline driving exam app) and SILOU (fashion shopping app demo).",
+      ],
       [
         "Tools and hosting?",
         "Git, GitHub, Docker, Postman, Cloudflare and VS Code; his apps run on Vercel, Render, Netlify and Railway.",
@@ -1233,10 +1265,7 @@ const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 function projectAnswer(p) {
   const topFeatures = p.features.slice(0, 3).join("; ");
-  const rows = [
-    `- ✨ **Highlights:** ${topFeatures}.`,
-    `- 💻 **Stack:** ${p.stack.join(", ")}.`,
-  ];
+  const rows = [`- ✨ **Highlights:** ${topFeatures}.`, `- 💻 **Stack:** ${p.stack.join(", ")}.`];
   if (p.role) rows.push(`- 🤝 **Danish's role:** ${p.role} (team of 4).`);
   if (p.award) rows.push(`- 🏆 **Award:** ${p.award}.`);
   const linkLine = p.links?.length ? `🔗 ${linkList(p.links)}` : "";

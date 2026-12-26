@@ -570,3 +570,25 @@ describe("Jarvis widget", { timeout: 20000 }, () => {
     await waitFor(() => expect(dialog.getAttribute("data-state")).toBe("closed"));
   });
 });
+
+it("keeps usable transcript text when saved chat metadata is malformed", async () => {
+  const messages = [{ id: "a", sender: "bot", text: "Saved reply", time: {}, followUps: "old" }];
+  sessionStorage.setItem("jarvis-chat-v1", JSON.stringify({ messages }));
+  render(<ChatbotWidget />);
+  fireEvent.click(await screen.findByLabelText(/Chat with Jarvis/));
+  expect(await screen.findByText("Saved reply")).toBeInTheDocument();
+});
+
+it("does not emit a response after cancellation before the first chunk", async () => {
+  const controller = new AbortController();
+  controller.abort();
+  const stream = streamJarvisResponse([{ sender: "user", text: "Hello" }], undefined, {
+    signal: controller.signal,
+  });
+  await expect(stream.next()).rejects.toMatchObject({ name: "AbortError" });
+});
+
+it("rejects invalid chunk sizes instead of looping indefinitely", () => {
+  for (const size of [0, -1, 0.5, NaN])
+    expect(() => localChunks("hello", size)).toThrow(RangeError);
+});

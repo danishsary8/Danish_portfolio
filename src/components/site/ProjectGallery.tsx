@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type TouchEvent } from "react";
+import { useCallback, useState, useEffect, useRef, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Lock, Maximize2, X } from "lucide-react";
 import type { Project } from "@/content/portfolio";
 import { GlareHover } from "@/components/ui/GlareHover";
@@ -16,6 +16,10 @@ interface ProjectGalleryProps {
 }
 
 export function ProjectGallery({ project }: ProjectGalleryProps) {
+  return <Gallery key={project.id} project={project} />;
+}
+
+function Gallery({ project }: ProjectGalleryProps) {
   // Aggregate all available images for this project
   const images =
     project.images && project.images.length > 0
@@ -34,28 +38,23 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
 
   const hasMultiple = images.length > 1;
 
-  // Reset current index when project changes
-  useEffect(() => {
-    setCurrentIndex(0);
-    setLightboxOpen(false);
-  }, [project.id]);
-
+  const currentImage = images[currentIndex];
   useEffect(() => {
     const el = imgRef.current;
     if (el && el.complete && el.currentSrc && el.naturalWidth === 0) {
       setFailed((prev) => ({ ...prev, [currentIndex]: true }));
     }
-  }, [currentIndex, images]);
+  }, [currentIndex, currentImage]);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     setDirection("prev");
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
+  }, [images.length]);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setDirection("next");
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
+  }, [images.length]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -64,13 +63,18 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
         setLightboxOpen(false);
         return;
       }
-      if (!hasMultiple) return;
+      if (!hasMultiple || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (
+        e.target instanceof HTMLElement &&
+        (e.target.isContentEditable || e.target.matches("input, textarea, select"))
+      )
+        return;
       if (e.key === "ArrowLeft") prevSlide();
       if (e.key === "ArrowRight") nextSlide();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [hasMultiple, images.length, lightboxOpen]);
+  }, [hasMultiple, lightboxOpen, nextSlide, prevSlide]);
 
   // Touch swipe handling
   const minSwipeDistance = 45;
@@ -88,7 +92,7 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
   };
 
   const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
+    if (touchStart === null || touchEnd === null || !hasMultiple) return;
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;

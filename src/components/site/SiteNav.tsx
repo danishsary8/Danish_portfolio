@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileText, Menu, Moon, Sun, X } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/content/portfolio";
 import { CV_HREF, getCvLinkProps } from "@/lib/cv-link";
@@ -73,6 +73,7 @@ export function SiteNav() {
   const { dark, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection();
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -103,6 +104,23 @@ export function SiteNav() {
   useEffect(() => {
     if (hidden) setMenuOpen(false);
   }, [hidden]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeMenu = () => setMenuOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      closeMenu();
+      menuButton.current?.focus();
+    };
+    desktop.addEventListener("change", closeMenu);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      desktop.removeEventListener("change", closeMenu);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   const themeLabel = dark ? "Switch to light theme" : "Switch to dark theme";
 
@@ -204,6 +222,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
+              ref={menuButton}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}

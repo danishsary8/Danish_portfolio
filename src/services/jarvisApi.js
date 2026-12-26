@@ -115,16 +115,17 @@ export function sanitizeInput(text) {
 }
 
 function wait(ms, signal) {
+  signal?.throwIfAborted();
   return new Promise((resolve, reject) => {
-    const t = setTimeout(resolve, ms);
-    signal?.addEventListener(
-      "abort",
-      () => {
-        clearTimeout(t);
-        reject(new DOMException("aborted", "AbortError"));
-      },
-      { once: true },
-    );
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
   });
 }
 
@@ -264,7 +265,8 @@ const BRIEF_RE =
 const DETAILED_RE =
   /\b(detail|details|detailed|in depth|in-depth|deep dive|elaborate|explain more|full story|more info|tell me everything|thorough)\b|លម្អិត|详细/i;
 const BULLETS_RE = /\b(bullet|bullets|bullet points|list|key points)\b|ជាចំណុច/i;
-const COMPARE_RE = /\b(compare|comparison|vs\.?|versus|difference between|differences)\b|ប្រៀបធៀប|对比/i;
+const COMPARE_RE =
+  /\b(compare|comparison|vs\.?|versus|difference between|differences)\b|ប្រៀបធៀប|对比/i;
 
 /**
  * Listens to how the visitor wants Jarvis to respond (length and format).
@@ -312,7 +314,8 @@ export function cleanReplyText(text) {
 
 const MODE_HINT = {
   technical: "technical (clear, concise, accurate tools and real details — 2 to 4 short sentences)",
-  recruiter: "recruiter or hiring (polite, crisp, evidence-led — 2 to 4 short sentences, give the next step)",
+  recruiter:
+    "recruiter or hiring (polite, crisp, evidence-led — 2 to 4 short sentences, give the next step)",
   casual: "casual (warm, polite and friendly with 1–2 emojis — 2 to 3 short sentences)",
   unclear: "unclear (short, polite, helpful answer in 2 to 3 sentences)",
 };
@@ -649,6 +652,9 @@ async function* geminiPieces({
 
 /** Splits a finished local answer into small word groups for simulated streaming. */
 export function localChunks(text, wordsPerChunk = LOCAL_WORDS_PER_CHUNK) {
+  if (!Number.isSafeInteger(wordsPerChunk) || wordsPerChunk < 1) {
+    throw new RangeError("wordsPerChunk must be a positive integer");
+  }
   const words = String(text).match(/\S+\s*|\s+/g) || [];
   const out = [];
   for (let i = 0; i < words.length; i += wordsPerChunk) {
@@ -840,6 +846,7 @@ function finalise({ text, source, model, userText, history, knownTopic, mode, mo
  * >}
  */
 export async function* streamJarvisResponse(history = [], onChunk, { signal } = {}) {
+  signal?.throwIfAborted();
   const all = Array.isArray(history) ? history : [];
   let lastUser = -1;
   for (let i = all.length - 1; i >= 0; i -= 1) {
@@ -852,8 +859,7 @@ export async function* streamJarvisResponse(history = [], onChunk, { signal } = 
   const prior = lastUser >= 0 ? all.slice(0, lastUser) : all;
   const mode = detectVisitorMode(prior, question);
   const style = detectResponseStyle(prior, question);
-  const maxOutputTokens =
-    style.length === "brief" ? 260 : style.length === "detailed" ? 750 : 440;
+  const maxOutputTokens = style.length === "brief" ? 260 : style.length === "detailed" ? 750 : 440;
 
   let shown = "";
   const emit = (text, source) => {

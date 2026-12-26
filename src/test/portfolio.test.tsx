@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import { Hero } from "@/components/site/Hero";
 import { Skills } from "@/components/site/Skills";
 import { Projects } from "@/components/site/Projects";
+import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { Experience } from "@/components/site/Experience";
 import { Education } from "@/components/site/Education";
 import { Contact, SiteFooter } from "@/components/site/Contact";
@@ -182,4 +183,41 @@ describe("Navigation", () => {
       within(nav).getByRole("button", { name: /Switch to (dark|light) theme/ }),
     ).toBeInTheDocument();
   });
+});
+
+it("closes the mobile menu on Escape and restores focus to its trigger", () => {
+  render(<SiteNav />);
+  const trigger = screen.getByRole("button", { name: "Open menu" });
+  fireEvent.click(trigger);
+  const menu = document.getElementById("mobile-menu")!;
+  within(menu).getAllByRole("link")[0]!.focus();
+  fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  expect(trigger).toHaveFocus();
+});
+
+it("does not carry a failed screenshot into another project", () => {
+  const first = { ...PROJECTS[0]!, images: ["/one.jpg"] };
+  const next = { ...PROJECTS[1]!, images: ["/two.jpg"] };
+  const { container, rerender } = render(<ProjectGallery project={first} />);
+  fireEvent.error(container.querySelector("img")!);
+  rerender(<ProjectGallery project={next} />);
+  expect(container.querySelector("img")).toHaveAttribute("src", "/two.jpg");
+});
+
+it("keeps editor arrows local and accepts a swipe ending at the screen edge", () => {
+  const project = { ...PROJECTS[0]!, images: ["/first.jpg", "/second.jpg"] };
+  const { container } = render(
+    <>
+      <input aria-label="Draft" />
+      <ProjectGallery project={project} />
+    </>,
+  );
+  fireEvent.keyDown(screen.getByLabelText("Draft"), { key: "ArrowRight" });
+  const image = container.querySelector("img")!;
+  expect(image).toHaveAttribute("src", "/first.jpg");
+  fireEvent.touchStart(image, { targetTouches: [{ clientX: 90 }] });
+  fireEvent.touchMove(image, { targetTouches: [{ clientX: 0 }] });
+  fireEvent.touchEnd(image);
+  expect(container.querySelector("img")).toHaveAttribute("src", "/second.jpg");
 });

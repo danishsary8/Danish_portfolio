@@ -143,6 +143,7 @@ function ContactForm() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
     setSubmitted(true);
     if (!name.trim() || !EMAIL_RE.test(email.trim()) || !message.trim()) return;
 
@@ -154,9 +155,12 @@ function ContactForm() {
     }
 
     setStatus("sending");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
@@ -168,7 +172,7 @@ function ContactForm() {
         }),
       });
       const data = (await res.json()) as { success?: boolean };
-      if (!res.ok || !data.success) throw new Error("send failed");
+      if (!res.ok || data.success !== true) throw new Error("send failed");
       setStatus("sent");
       setName("");
       setEmail("");
@@ -176,6 +180,8 @@ function ContactForm() {
       setSubmitted(false);
     } catch {
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
@@ -229,6 +235,7 @@ function ContactForm() {
             name="name"
             autoComplete="name"
             placeholder="Your name"
+            readOnly={status === "sending"}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className={field}
@@ -249,6 +256,7 @@ function ContactForm() {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
+            readOnly={status === "sending"}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={field}
@@ -269,6 +277,7 @@ function ContactForm() {
           name="message"
           rows={5}
           placeholder="What would you like to talk about?"
+          readOnly={status === "sending"}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-invalid={messageError ? true : undefined}
